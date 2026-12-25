@@ -43,9 +43,9 @@ dns:
     - '*.local'
     - '*.localdomain'
     - '*.home.arpa'
-    - 'rule-set:private_domain'
-    - 'rule-set:ntp'
-    - 'rule-set:public_tracker'
+    - 'rule-set:局域网与私有域'
+    - 'rule-set:NTP授时服务'
+    - 'rule-set:BT下载Tracker'
     - 'captive.apple.com'
     - '+.msftconnecttest.com'
     - '+.msftncsi.com'
@@ -89,7 +89,7 @@ dns:
     '*.localdomain': system
     '*.home.arpa': system
 
-    # 代理域名（精确/通配优先级高于下方 rule-set:apple / +.cn）
+    # 代理域名（精确/通配优先级高于下方 rule-set:苹果服务域名 / +.cn）
     'services.googleapis.cn': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
     '+.googleapis.cn': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
     '+.gstatic.com': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
@@ -100,8 +100,8 @@ dns:
     'apple-relay.apple.com': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
     '+.copilot.microsoft.com': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
     'www.bing.com': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
-    'rule-set:apple_tvplus': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
-    'rule-set:apple_intelligence': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
+    'rule-set:AppleTV流媒体': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
+    'rule-set:苹果智能AI': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
 
     # 国内及连通性检测
     'captive.apple.com': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
@@ -125,8 +125,8 @@ dns:
     '+.ooklaserver.net': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
     'speed.cloudflare.com': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
     '+.fast.com': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
-    'rule-set:ip_geo_detect': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
-    'rule-set:speedtest': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
+    'rule-set:IP归属地检测': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
+    'rule-set:网速测试服务': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
 
     # 非 .cn 国内补充（含 fake-ip-filter 直连对齐）
     '+.srv.nintendo.net': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
@@ -150,19 +150,19 @@ dns:
     '+.plex.direct': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
 
     # 直连规则集
-    'rule-set:private_domain': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
-    'rule-set:ntp': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
-    'rule-set:cn': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
-    'rule-set:microsoft_cn': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
-    'rule-set:games_cn': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
-    'rule-set:game_download': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
-    'rule-set:apple_cdn': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
-    'rule-set:apple': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
-    'rule-set:microsoft': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
-    'rule-set:public_tracker': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
+    'rule-set:局域网与私有域': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
+    'rule-set:NTP授时服务': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
+    'rule-set:中国大陆域名': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
+    'rule-set:微软中国服务': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
+    'rule-set:国内游戏平台': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
+    'rule-set:游戏下载CDN': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
+    'rule-set:苹果国内CDN': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
+    'rule-set:苹果服务域名': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
+    'rule-set:微软服务域名': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
+    'rule-set:BT下载Tracker': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
 
 rule-providers:
-  ip_geo_detect:
+  IP归属地检测:
     type: http
     behavior: domain
     format: mrs
@@ -171,35 +171,35 @@ rule-providers:
     interval: 604800
 
   # Sukka Ruleset
-  apple_cdn:
+  苹果国内CDN:
     type: http
     behavior: domain
     format: text
     url: https://ruleset.skk.moe/Clash/domainset/apple_cdn.txt
     path: ./ruleset/sukkaw_apple_cdn.txt
     interval: 604800
-  microsoft_cdn:
+  微软国内CDN:
     type: http
     behavior: classical
     format: text
     url: https://ruleset.skk.moe/Clash/non_ip/microsoft_cdn.txt
     path: ./ruleset/sukkaw_microsoft_cdn.txt
     interval: 604800
-  sukka_direct:
+  Sukka直连规则:
     type: http
     behavior: classical
     format: text
     url: https://ruleset.skk.moe/Clash/non_ip/direct.txt
     path: ./ruleset/sukkaw_direct.txt
     interval: 604800
-  ai_non_ip:
+  AI特征补充:
     type: http
     behavior: classical
     format: text
     url: https://ruleset.skk.moe/Clash/non_ip/ai.txt
     path: ./ruleset/sukkaw_ai_non_ip.txt
     interval: 604800
-  ai_ip:
+  AI语音IP段:
     type: http
     behavior: classical
     format: text
@@ -208,21 +208,21 @@ rule-providers:
     interval: 604800
 
   # MetaCubeX Ruleset
-  private_domain:
+  局域网与私有域:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs
     path: ./ruleset/geosite_private.mrs
     interval: 604800
-  ntp:
+  NTP授时服务:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ntp.mrs
     path: ./ruleset/geosite_ntp.mrs
     interval: 604800
-  ads:
+  全局广告规则:
     type: http
     behavior: domain
     format: mrs
@@ -230,168 +230,168 @@ rule-providers:
     path: ./ruleset/geosite_ads.mrs
     interval: 604800
   # 秋风广告规则（专注国内 App 开屏与广告 SDK）
-  awavenue_ads:
+  秋风去广告:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.mrs
     path: ./ruleset/awavenue_ads.mrs
     interval: 86400
-  cn:
+  中国大陆域名:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs
     path: ./ruleset/geosite_cn.mrs
     interval: 604800
-  cn_ip:
+  中国大陆IP段:
     type: http
     behavior: ipcidr
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs
     path: ./ruleset/geoip_cn.mrs
     interval: 604800
-  gfw:
+  常见代理域名:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/gfw.mrs
     path: ./ruleset/geosite_gfw.mrs
     interval: 604800
-  microsoft_cn:
+  微软中国服务:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft@cn.mrs
     path: ./ruleset/geosite_microsoft_cn.mrs
     interval: 604800
-  games_cn:
+  国内游戏平台:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games@cn.mrs
     path: ./ruleset/geosite_games_cn.mrs
     interval: 604800
-  game_download:
+  游戏下载CDN:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-game-platforms-download.mrs
     path: ./ruleset/geosite_game_download.mrs
     interval: 604800
-  public_tracker:
+  BT下载Tracker:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-public-tracker.mrs
     path: ./ruleset/geosite_public_tracker.mrs
     interval: 604800
-  ai:
+  AI国际域名:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs
     path: ./ruleset/geosite_ai.mrs
     interval: 604800
-  apple_intelligence:
+  苹果智能AI:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-intelligence.mrs
     path: ./ruleset/geosite_apple_intelligence.mrs
     interval: 604800
-  apple_tvplus:
+  AppleTV流媒体:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-tvplus.mrs
     path: ./ruleset/geosite_apple_tvplus.mrs
     interval: 604800
-  communication:
+  海外即时通讯:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-communication.mrs
     path: ./ruleset/geosite_communication.mrs
     interval: 604800
-  social_media:
+  海外社交媒体:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-social-media-!cn.mrs
     path: ./ruleset/geosite_social_media.mrs
     interval: 604800
-  github:
+  GitHub服务:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs
     path: ./ruleset/geosite_github.mrs
     interval: 604800
-  speedtest:
+  网速测试服务:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-speedtest.mrs
     path: ./ruleset/geosite_speedtest.mrs
     interval: 604800
-  youtube:
+  YouTube服务:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs
     path: ./ruleset/geosite_youtube.mrs
     interval: 604800
-  apple:
+  苹果服务域名:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs
     path: ./ruleset/geosite_apple.mrs
     interval: 604800
-  microsoft:
+  微软服务域名:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs
     path: ./ruleset/geosite_microsoft.mrs
     interval: 604800
-  google:
+  谷歌服务域名:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs
     path: ./ruleset/geosite_google.mrs
     interval: 604800
-  tiktok:
+  TikTok服务:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs
     path: ./ruleset/geosite_tiktok.mrs
     interval: 604800
-  games:
+  国际游戏平台:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games.mrs
     path: ./ruleset/geosite_games.mrs
     interval: 604800
-  entertainment:
+  国外流媒体合集:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-entertainment.mrs
     path: ./ruleset/geosite_entertainment.mrs
     interval: 604800
-  telegram_ip:
+  TelegramIP段:
     type: http
     behavior: ipcidr
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs
     path: ./ruleset/geoip_telegram.mrs
     interval: 604800
-  google_ip:
+  谷歌服务IP段:
     type: http
     behavior: ipcidr
     format: mrs
@@ -650,7 +650,7 @@ rules:
 - DOMAIN,dns.pub,🎯 全球直连
 
 # 2. 局域网与语音例外
-- RULE-SET,private_domain,🎯 全球直连
+- RULE-SET,局域网与私有域,🎯 全球直连
 - GEOIP,LAN,🎯 全球直连,no-resolve
 - IP-CIDR,0.0.0.0/8,🎯 全球直连,no-resolve
 - IP-CIDR,10.0.0.0/8,🎯 全球直连,no-resolve
@@ -666,12 +666,12 @@ rules:
 - IP-CIDR6,fe80::/10,🎯 全球直连,no-resolve
 - IP-CIDR6,ff00::/8,🎯 全球直连,no-resolve
 - AND,((NETWORK,UDP),(DST-PORT,123)),🎯 全球直连
-- RULE-SET,ntp,🎯 全球直连
+- RULE-SET,NTP授时服务,🎯 全球直连
 - DOMAIN-SUFFIX,voice.chatgpt.com,🤖 AI服务
 - DOMAIN-SUFFIX,chatgpt.livekit.cloud,🤖 AI服务
 - DOMAIN-SUFFIX,chatgpt.turn.livekit.cloud,🤖 AI服务
 - DOMAIN-REGEX,^chatgpt\.[a-z0-9-]+\.production\.livekit\.cloud$,🤖 AI服务
-- AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,ai_ip)),🤖 AI服务
+- AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,AI语音IP段)),🤖 AI服务
 
 # 3. 广告与 PCDN 拦截
 - AND,((DOMAIN-SUFFIX,apple-dns.net),(DOMAIN-KEYWORD,mask)),REJECT,no-track
@@ -682,8 +682,8 @@ rules:
 - DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT,no-track
 - DOMAIN-SUFFIX,edge.mountaintoys.cn,REJECT,no-track
 - DOMAIN-SUFFIX,szbdyd.com,REJECT,no-track
-- RULE-SET,awavenue_ads,🚫 广告拦截
-- RULE-SET,ads,🚫 广告拦截
+- RULE-SET,秋风去广告,🚫 广告拦截
+- RULE-SET,全局广告规则,🚫 广告拦截
 
 # 4. WebRTC 防泄露
 - PROTOCOL,STUN,REJECT-DROP,no-track
@@ -736,8 +736,8 @@ rules:
 - DOMAIN-SUFFIX,ooklaserver.net,🏎️ 测速工具
 - DOMAIN,speed.cloudflare.com,🏎️ 测速工具
 - DOMAIN-SUFFIX,fast.com,🏎️ 测速工具
-- RULE-SET,ip_geo_detect,🛡️ 自动容灾
-- RULE-SET,speedtest,🏎️ 测速工具
+- RULE-SET,IP归属地检测,🛡️ 自动容灾
+- RULE-SET,网速测试服务,🏎️ 测速工具
 
 # 6. 特例代理与大陆直连
 - DOMAIN,www.bing.com,🛡️ 自动容灾
@@ -746,15 +746,15 @@ rules:
 - DOMAIN,services.googleapis.cn,🔍 谷歌服务
 - DOMAIN-SUFFIX,googleapis.cn,🔍 谷歌服务
 - DOMAIN-SUFFIX,gstatic.com,🔍 谷歌服务
-- RULE-SET,apple_intelligence,🤖 AI服务
-- RULE-SET,apple_tvplus,📺 国外媒体
-- RULE-SET,sukka_direct,🎯 全球直连
-- RULE-SET,microsoft_cdn,🎯 全球直连
-- RULE-SET,microsoft_cn,🎯 全球直连
-- RULE-SET,games_cn,🎯 全球直连
-- RULE-SET,game_download,🎯 全球直连
-- RULE-SET,apple_cdn,🎯 全球直连
-- RULE-SET,public_tracker,🎯 全球直连
+- RULE-SET,苹果智能AI,🤖 AI服务
+- RULE-SET,AppleTV流媒体,📺 国外媒体
+- RULE-SET,Sukka直连规则,🎯 全球直连
+- RULE-SET,微软国内CDN,🎯 全球直连
+- RULE-SET,微软中国服务,🎯 全球直连
+- RULE-SET,国内游戏平台,🎯 全球直连
+- RULE-SET,游戏下载CDN,🎯 全球直连
+- RULE-SET,苹果国内CDN,🎯 全球直连
+- RULE-SET,BT下载Tracker,🎯 全球直连
 - DOMAIN-SUFFIX,115.com,🎯 全球直连
 - DOMAIN-SUFFIX,115cdn.net,🎯 全球直连
 - DOMAIN-SUFFIX,115cdn.org,🎯 全球直连
@@ -769,11 +769,11 @@ rules:
 - DOMAIN-SUFFIX,synology.me,🎯 全球直连
 - DOMAIN-SUFFIX,ug.link,🎯 全球直连
 - DOMAIN-SUFFIX,ugnas.com,🎯 全球直连
-- AND,((NETWORK,UDP),(DST-PORT,443),(NOT,((OR,((RULE-SET,cn),(RULE-SET,cn_ip,no-resolve),(GEOIP,CN,no-resolve)))))),REJECT,no-track
+- AND,((NETWORK,UDP),(DST-PORT,443),(NOT,((OR,((RULE-SET,中国大陆域名),(RULE-SET,中国大陆IP段,no-resolve),(GEOIP,CN,no-resolve)))))),REJECT,no-track
 
 # 7. 海外服务分流
-- RULE-SET,ai,🤖 AI服务
-- RULE-SET,ai_non_ip,🤖 AI服务
+- RULE-SET,AI国际域名,🤖 AI服务
+- RULE-SET,AI特征补充,🤖 AI服务
 - DOMAIN-SUFFIX,jetski-webchannel.googleapis.com,🤖 AI服务
 - DOMAIN-REGEX,^antigravity-.*\.run\.app$,🤖 AI服务
 - DOMAIN,autopush-cloudcode-pa.googleapis.com,🤖 AI服务
@@ -786,11 +786,11 @@ rules:
 - DOMAIN,antigravity.googleapis.com,🤖 AI服务
 - IP-CIDR,160.79.104.0/21,🤖 AI服务,no-resolve
 - IP-CIDR6,2607:6bc0::/32,🤖 AI服务,no-resolve
-- RULE-SET,communication,💬 即时通讯
-- RULE-SET,social_media,📸 社交媒体
-- RULE-SET,github,🐱 GitHub
-- RULE-SET,tiktok,🎵 TikTok
-- RULE-SET,youtube,▶️ YouTube
+- RULE-SET,海外即时通讯,💬 即时通讯
+- RULE-SET,海外社交媒体,📸 社交媒体
+- RULE-SET,GitHub服务,🐱 GitHub
+- RULE-SET,TikTok服务,🎵 TikTok
+- RULE-SET,YouTube服务,▶️ YouTube
 - DOMAIN-SUFFIX,disneyplus.com,📺 国外媒体
 - DOMAIN-SUFFIX,hulu.com,📺 国外媒体
 - DOMAIN-SUFFIX,huluim.com,📺 国外媒体
@@ -814,20 +814,20 @@ rules:
 - DOMAIN,gamer-cds.cdn.hinet.net,📺 国外媒体
 - DOMAIN,gamer2-cds.cdn.hinet.net,📺 国外媒体
 - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,🔍 谷歌服务
-- RULE-SET,google,🔍 谷歌服务
+- RULE-SET,谷歌服务域名,🔍 谷歌服务
 - DOMAIN-SUFFIX,tailscale.com,🛡️ 自动容灾
 - DOMAIN-SUFFIX,ts.net,🛡️ 自动容灾
-- RULE-SET,gfw,🛡️ 自动容灾
-- RULE-SET,apple,🍎 苹果服务
-- RULE-SET,games,🎮 游戏平台
-- RULE-SET,microsoft,🎯 全球直连
+- RULE-SET,常见代理域名,🛡️ 自动容灾
+- RULE-SET,苹果服务域名,🍎 苹果服务
+- RULE-SET,国际游戏平台,🎮 游戏平台
+- RULE-SET,微软服务域名,🎯 全球直连
 
 # 8. 兜底分流
-- RULE-SET,cn,🎯 全球直连
-- RULE-SET,entertainment,📺 国外媒体
-- RULE-SET,ai_ip,🤖 AI服务,no-resolve
-- RULE-SET,telegram_ip,💬 即时通讯,no-resolve
-- RULE-SET,google_ip,🔍 谷歌服务,no-resolve
-- RULE-SET,cn_ip,🎯 全球直连,no-resolve
+- RULE-SET,中国大陆域名,🎯 全球直连
+- RULE-SET,国外流媒体合集,📺 国外媒体
+- RULE-SET,AI语音IP段,🤖 AI服务,no-resolve
+- RULE-SET,TelegramIP段,💬 即时通讯,no-resolve
+- RULE-SET,谷歌服务IP段,🔍 谷歌服务,no-resolve
+- RULE-SET,中国大陆IP段,🎯 全球直连,no-resolve
 - GEOIP,CN,🎯 全球直连,no-resolve
 - MATCH,🐟 漏网之鱼
