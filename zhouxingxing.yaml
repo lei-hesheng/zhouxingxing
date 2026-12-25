@@ -168,7 +168,7 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ip-geo-detect.mrs
     path: ./ruleset/geosite_ip_geo_detect.mrs
-    interval: 604800
+    interval: 806400
 
   # Sukka Ruleset
   苹果国内CDN:
@@ -177,35 +177,35 @@ rule-providers:
     format: text
     url: https://ruleset.skk.moe/Clash/domainset/apple_cdn.txt
     path: ./ruleset/sukkaw_apple_cdn.txt
-    interval: 604800
+    interval: 288000
   微软国内CDN:
     type: http
     behavior: classical
     format: text
     url: https://ruleset.skk.moe/Clash/non_ip/microsoft_cdn.txt
     path: ./ruleset/sukkaw_microsoft_cdn.txt
-    interval: 604800
+    interval: 316800
   Sukka直连规则:
     type: http
     behavior: classical
     format: text
     url: https://ruleset.skk.moe/Clash/non_ip/direct.txt
     path: ./ruleset/sukkaw_direct.txt
-    interval: 604800
+    interval: 259200
   AI特征补充:
     type: http
     behavior: classical
     format: text
     url: https://ruleset.skk.moe/Clash/non_ip/ai.txt
     path: ./ruleset/sukkaw_ai_non_ip.txt
-    interval: 604800
+    interval: 201600
   AI语音IP段:
     type: http
     behavior: classical
     format: text
     url: https://ruleset.skk.moe/Clash/ip/ai.txt
     path: ./ruleset/sukkaw_ai_ip.txt
-    interval: 604800
+    interval: 172800
 
   # MetaCubeX Ruleset
   局域网与私有域:
@@ -214,21 +214,21 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs
     path: ./ruleset/geosite_private.mrs
-    interval: 604800
+    interval: 1209600
   NTP授时服务:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ntp.mrs
     path: ./ruleset/geosite_ntp.mrs
-    interval: 604800
+    interval: 1123200
   全局广告规则:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.mrs
     path: ./ruleset/geosite_ads.mrs
-    interval: 604800
+    interval: 129600
   # 秋风广告规则（专注国内 App 开屏与广告 SDK）
   秋风去广告:
     type: http
@@ -243,140 +243,140 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs
     path: ./ruleset/geosite_cn.mrs
-    interval: 604800
+    interval: 374400
   中国大陆IP段:
     type: http
     behavior: ipcidr
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs
     path: ./ruleset/geoip_cn.mrs
-    interval: 604800
+    interval: 403200
   常见代理域名:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/gfw.mrs
     path: ./ruleset/geosite_gfw.mrs
-    interval: 604800
+    interval: 345600
   微软中国服务:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft@cn.mrs
     path: ./ruleset/geosite_microsoft_cn.mrs
-    interval: 604800
+    interval: 777600
   国内游戏平台:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games@cn.mrs
     path: ./ruleset/geosite_games_cn.mrs
-    interval: 604800
+    interval: 662400
   游戏下载CDN:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-game-platforms-download.mrs
     path: ./ruleset/geosite_game_download.mrs
-    interval: 604800
+    interval: 691200
   BT下载Tracker:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-public-tracker.mrs
     path: ./ruleset/geosite_public_tracker.mrs
-    interval: 604800
+    interval: 1065600
   AI国际域名:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs
     path: ./ruleset/geosite_ai.mrs
-    interval: 604800
+    interval: 230400
   苹果智能AI:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-intelligence.mrs
     path: ./ruleset/geosite_apple_intelligence.mrs
-    interval: 604800
+    interval: 950400
   AppleTV流媒体:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-tvplus.mrs
     path: ./ruleset/geosite_apple_tvplus.mrs
-    interval: 604800
+    interval: 1008000
   海外即时通讯:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-communication.mrs
     path: ./ruleset/geosite_communication.mrs
-    interval: 604800
+    interval: 432000
   海外社交媒体:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-social-media-!cn.mrs
     path: ./ruleset/geosite_social_media.mrs
-    interval: 604800
+    interval: 460800
   GitHub服务:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs
     path: ./ruleset/geosite_github.mrs
-    interval: 604800
+    interval: 489600
   网速测试服务:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-speedtest.mrs
     path: ./ruleset/geosite_speedtest.mrs
-    interval: 604800
+    interval: 835200
   YouTube服务:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs
     path: ./ruleset/geosite_youtube.mrs
-    interval: 604800
+    interval: 518400
   苹果服务域名:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs
     path: ./ruleset/geosite_apple.mrs
-    interval: 604800
+    interval: 720000
   微软服务域名:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs
     path: ./ruleset/geosite_microsoft.mrs
-    interval: 604800
+    interval: 748800
   谷歌服务域名:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs
     path: ./ruleset/geosite_google.mrs
-    interval: 604800
+    interval: 576000
   TikTok服务:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs
     path: ./ruleset/geosite_tiktok.mrs
-    interval: 604800
+    interval: 547200
   国际游戏平台:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games.mrs
     path: ./ruleset/geosite_games.mrs
-    interval: 604800
+    interval: 633600
   国外流媒体合集:
     type: http
     behavior: domain
@@ -390,14 +390,14 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs
     path: ./ruleset/geoip_telegram.mrs
-    interval: 604800
+    interval: 892800
   谷歌服务IP段:
     type: http
     behavior: ipcidr
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/google.mrs
     path: ./ruleset/geoip_google.mrs
-    interval: 604800
+    interval: 864000
 
 proxies: []
 
