@@ -152,10 +152,8 @@ dns:
     # 直连规则集
     'rule-set:private_domain': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     'rule-set:ntp': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
-    'rule-set:httpdns_cn': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     'rule-set:cn': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     'rule-set:microsoft_cn': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
-    'rule-set:steam_cn': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     'rule-set:games_cn': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     'rule-set:game_download': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     'rule-set:apple_cdn': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
@@ -224,13 +222,6 @@ rule-providers:
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ntp.mrs
     path: ./ruleset/geosite_ntp.mrs
     interval: 604800
-  httpdns_cn:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-httpdns-cn.mrs
-    path: ./ruleset/geosite_httpdns_cn.mrs
-    interval: 604800
   ads:
     type: http
     behavior: domain
@@ -274,13 +265,6 @@ rule-providers:
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft@cn.mrs
     path: ./ruleset/geosite_microsoft_cn.mrs
     interval: 604800
-  steam_cn:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam@cn.mrs
-    path: ./ruleset/geosite_steam_cn.mrs
-    interval: 604800
   games_cn:
     type: http
     behavior: domain
@@ -301,20 +285,6 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-public-tracker.mrs
     path: ./ruleset/geosite_public_tracker.mrs
-    interval: 604800
-  nintendo:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/nintendo.mrs
-    path: ./ruleset/geosite_nintendo.mrs
-    interval: 604800
-  playstation:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/playstation.mrs
-    path: ./ruleset/geosite_playstation.mrs
     interval: 604800
   ai:
     type: http
@@ -365,13 +335,6 @@ rule-providers:
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-speedtest.mrs
     path: ./ruleset/geosite_speedtest.mrs
     interval: 604800
-  steam:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam.mrs
-    path: ./ruleset/geosite_steam.mrs
-    interval: 604800
   youtube:
     type: http
     behavior: domain
@@ -407,41 +370,6 @@ rule-providers:
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs
     path: ./ruleset/geosite_tiktok.mrs
     interval: 604800
-  netflix:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.mrs
-    path: ./ruleset/geosite_netflix.mrs
-    interval: 604800
-  disney:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney.mrs
-    path: ./ruleset/geosite_disney.mrs
-    interval: 604800
-  hbo:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/hbo.mrs
-    path: ./ruleset/geosite_hbo.mrs
-    interval: 604800
-  primevideo:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/primevideo.mrs
-    path: ./ruleset/geosite_primevideo.mrs
-    interval: 604800
-  spotify:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.mrs
-    path: ./ruleset/geosite_spotify.mrs
-    interval: 604800
   games:
     type: http
     behavior: domain
@@ -469,13 +397,6 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/google.mrs
     path: ./ruleset/geoip_google.mrs
-    interval: 604800
-  netflix_ip:
-    type: http
-    behavior: ipcidr
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.mrs
-    path: ./ruleset/geoip_netflix.mrs
     interval: 604800
 
 proxies: []
@@ -827,11 +748,9 @@ rules:
 - DOMAIN-SUFFIX,gstatic.com,🔍 谷歌服务
 - RULE-SET,apple_intelligence,🤖 AI服务
 - RULE-SET,apple_tvplus,📺 国外媒体
-- RULE-SET,httpdns_cn,🎯 全球直连
 - RULE-SET,sukka_direct,🎯 全球直连
 - RULE-SET,microsoft_cdn,🎯 全球直连
 - RULE-SET,microsoft_cn,🎯 全球直连
-- RULE-SET,steam_cn,🎯 全球直连
 - RULE-SET,games_cn,🎯 全球直连
 - RULE-SET,game_download,🎯 全球直连
 - RULE-SET,apple_cdn,🎯 全球直连
@@ -872,11 +791,23 @@ rules:
 - RULE-SET,github,🐱 GitHub
 - RULE-SET,tiktok,🎵 TikTok
 - RULE-SET,youtube,▶️ YouTube
-- RULE-SET,netflix,📺 国外媒体
-- RULE-SET,disney,📺 国外媒体
-- RULE-SET,hbo,📺 国外媒体
-- RULE-SET,primevideo,📺 国外媒体
-- RULE-SET,spotify,📺 国外媒体
+- DOMAIN-SUFFIX,disneyplus.com,📺 国外媒体
+- DOMAIN-SUFFIX,hulu.com,📺 国外媒体
+- DOMAIN-SUFFIX,huluim.com,📺 国外媒体
+- DOMAIN-SUFFIX,fxnetworks.com,📺 国外媒体
+- DOMAIN-SUFFIX,hbo.com,📺 国外媒体
+- DOMAIN-SUFFIX,hbomax.com,📺 国外媒体
+- DOMAIN-SUFFIX,max.com,📺 国外媒体
+- DOMAIN-SUFFIX,primevideo.com,📺 国外媒体
+- DOMAIN-SUFFIX,amazonvideo.com,📺 国外媒体
+- DOMAIN-SUFFIX,spotify.com,📺 国外媒体
+- DOMAIN-SUFFIX,netflix.com,📺 国外媒体
+- DOMAIN-SUFFIX,netflix.net,📺 国外媒体
+- DOMAIN-SUFFIX,nflxext.com,📺 国外媒体
+- DOMAIN-SUFFIX,nflximg.com,📺 国外媒体
+- DOMAIN-SUFFIX,nflximg.net,📺 国外媒体
+- DOMAIN-SUFFIX,nflxso.net,📺 国外媒体
+- DOMAIN-SUFFIX,nflxvideo.net,📺 国外媒体
 - DOMAIN-SUFFIX,bahamut.com.tw,📺 国外媒体
 - DOMAIN-SUFFIX,bahamut.akamaized.net,📺 国外媒体
 - DOMAIN-SUFFIX,gamer.com.tw,📺 国外媒体
@@ -888,9 +819,6 @@ rules:
 - DOMAIN-SUFFIX,ts.net,🛡️ 自动容灾
 - RULE-SET,gfw,🛡️ 自动容灾
 - RULE-SET,apple,🍎 苹果服务
-- RULE-SET,steam,🎮 游戏平台
-- RULE-SET,nintendo,🎮 游戏平台
-- RULE-SET,playstation,🎮 游戏平台
 - RULE-SET,games,🎮 游戏平台
 - RULE-SET,microsoft,🎯 全球直连
 
@@ -900,7 +828,6 @@ rules:
 - RULE-SET,ai_ip,🤖 AI服务,no-resolve
 - RULE-SET,telegram_ip,💬 即时通讯,no-resolve
 - RULE-SET,google_ip,🔍 谷歌服务,no-resolve
-- RULE-SET,netflix_ip,📺 国外媒体,no-resolve
 - RULE-SET,cn_ip,🎯 全球直连,no-resolve
 - GEOIP,CN,🎯 全球直连,no-resolve
 - MATCH,🐟 漏网之鱼
