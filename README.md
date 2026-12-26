@@ -63,7 +63,7 @@ flowchart TD
 ```text
 zhouxingxing/
 ├── zhouxingxing.yaml   # Stash 主配置母本（含 #SUBSCRIBED 首行与完整分段注释）
-├── icons/              # 策略组 PNG 图标资源（配置中已按 commit SHA 固化防旧缓存）
+├── icons/              # 22 个统一 1024×1024 纯矢量 iOS 连续圆角策略组图标（按 commit SHA 固化防旧缓存）
 ├── README.md           # 项目说明文档、使用指南、策略组与规则集清单
 ├── CHANGELOG.md        # 配置与架构演进变更记录
 ├── LICENSE             # MIT 开源许可证
@@ -188,7 +188,7 @@ proxy-providers:
 ## 七、常见问题排查（FAQ）
 
 1. **为什么更新订阅后，Stash 里策略组的图标还是旧的？**
-   Stash 对同名图片 URL 有较强本地缓存；本仓库已将策略组 `icon` 地址绑定至固定 GitHub Commit Hash（如 `.../25542a49.../icons/...`）。如仍显示旧图，可在 Stash 设置中清理资源缓存并重新拉取配置文件。
+   Stash 对同名图片 URL 有较强本地缓存；本仓库已将策略组 `icon` 地址绑定至固定 GitHub Commit Hash（如 `.../f0fbd388.../icons/...`）。如仍显示旧图，可在 Stash 设置中清理资源缓存并重新拉取配置文件。
 2. **如何避免地区自动测速组选到高倍率或异常高延迟节点？**
    - 机场节点名称如含有 `到期 / 流量 / 官网 / 维护` 等关键字，已在五个地区组的 `exclude-filter` 中自动剔除。
    - 若某些低倍率/高倍率节点需要人工指定，直接在 `🤖 AI服务`、`▶️ YouTube` 等高频上层策略组或 `🇭🇰 香港节点` 等地区组内切换节点，或进入 `🌍 其它节点` / `📡 全部节点` 查看全量列表。

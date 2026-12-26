@@ -2,6 +2,14 @@
 
 本项目重要架构与配置演进记录（依据 GitHub 提交历史整理）。
 
+## [f0fbd388] & 图标 1024px 超清重构 - 2026-12-26
+
+### Changed
+- 使用纯矢量 SVG 流水线将 `icons/` 下全部 `22` 个策略组图标统一重制为 `1024×1024` Retina 超清 RGBA PNG（统一 iOS 连续圆角曲率、微质感描边与视觉比重），并同步移除已停用的 `auto.png`、`emby.png`、`netflix.png`。
+- 将 `zhouxingxing.yaml` 中所有策略组 `icon` 链接更新并固化至新 Commit Hash（`f0fbd3889e6cfaae98bfc382e281e21699765cba`），确保客户端拉取即时刷新图标缓存。
+
+---
+
 ## [2026-12-26] 文档与注释体系完善
 
 ### Added
