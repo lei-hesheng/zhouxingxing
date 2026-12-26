@@ -455,6 +455,7 @@ proxy-groups:
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/proxy.png
   proxies:
   - 🛡️ 自动容灾
+  - 🔒 非港容灾
   - 🇭🇰 香港节点
   - 🇸🇬 新加坡节点
   - 🇯🇵 日本节点
@@ -476,6 +477,17 @@ proxy-groups:
   - 🇯🇵 日本节点
   - 🇹🇼 台湾节点
   - 🇺🇸 美国节点
+- name: 🔒 非港容灾
+  type: fallback
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/non_hk_failover.png
+  url: http://www.gstatic.com/generate_204
+  interval: 600
+  lazy: true
+  proxies:
+  - 🇹🇼 台湾节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
 - name: 🤖 AI服务
   type: select
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/ai.png
@@ -492,12 +504,13 @@ proxy-groups:
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/im.png
   proxies:
   - 🚀 默认代理
+  - 🛡️ 自动容灾
+  - 🔒 非港容灾
   - 🇭🇰 香港节点
   - 🇸🇬 新加坡节点
   - 🇯🇵 日本节点
   - 🇹🇼 台湾节点
   - 🇺🇸 美国节点
-  - 🛡️ 自动容灾
   - 🌍 其它节点
   - 📡 全部节点
 - name: 🔍 谷歌服务
@@ -506,6 +519,7 @@ proxy-groups:
   proxies:
   - 🚀 默认代理
   - 🛡️ 自动容灾
+  - 🔒 非港容灾
   - 🇭🇰 香港节点
   - 🇸🇬 新加坡节点
   - 🇯🇵 日本节点
@@ -519,6 +533,7 @@ proxy-groups:
   proxies:
   - 🚀 默认代理
   - 🛡️ 自动容灾
+  - 🔒 非港容灾
   - 🇭🇰 香港节点
   - 🇸🇬 新加坡节点
   - 🇯🇵 日本节点
@@ -531,12 +546,13 @@ proxy-groups:
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/social.png
   proxies:
   - 🚀 默认代理
+  - 🛡️ 自动容灾
+  - 🔒 非港容灾
   - 🇭🇰 香港节点
   - 🇸🇬 新加坡节点
   - 🇯🇵 日本节点
   - 🇹🇼 台湾节点
   - 🇺🇸 美国节点
-  - 🛡️ 自动容灾
   - 🌍 其它节点
   - 📡 全部节点
 - name: 🎵 TikTok
@@ -555,12 +571,13 @@ proxy-groups:
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/github.png
   proxies:
   - 🚀 默认代理
+  - 🛡️ 自动容灾
+  - 🔒 非港容灾
   - 🇭🇰 香港节点
   - 🇸🇬 新加坡节点
   - 🇯🇵 日本节点
   - 🇹🇼 台湾节点
   - 🇺🇸 美国节点
-  - 🛡️ 自动容灾
   - 🌍 其它节点
   - 📡 全部节点
 - name: 🐟 漏网之鱼
@@ -570,6 +587,7 @@ proxy-groups:
   - 🚀 默认代理
   - 🎯 全球直连
   - 🛡️ 自动容灾
+  - 🔒 非港容灾
   - 🇭🇰 香港节点
   - 🇸🇬 新加坡节点
   - 🇯🇵 日本节点
@@ -640,6 +658,7 @@ proxy-groups:
   proxies:
   - 🚀 默认代理
   - 🛡️ 自动容灾
+  - 🔒 非港容灾
   - 🇭🇰 香港节点
   - 🇸🇬 新加坡节点
   - 🇯🇵 日本节点
@@ -654,6 +673,7 @@ proxy-groups:
   - 🎯 全球直连
   - 🚀 默认代理
   - 🛡️ 自动容灾
+  - 🔒 非港容灾
   - 🇭🇰 香港节点
   - 🇺🇸 美国节点
   - 🇯🇵 日本节点
@@ -668,6 +688,7 @@ proxy-groups:
   - 🎯 全球直连
   - 🚀 默认代理
   - 🛡️ 自动容灾
+  - 🔒 非港容灾
   - 🇭🇰 香港节点
   - 🇺🇸 美国节点
   - 🇯🇵 日本节点
@@ -682,6 +703,7 @@ proxy-groups:
   - 🚀 默认代理
   - 🎯 全球直连
   - 🛡️ 自动容灾
+  - 🔒 非港容灾
   - 🇭🇰 香港节点
   - 🇸🇬 新加坡节点
   - 🇯🇵 日本节点
@@ -689,17 +711,6 @@ proxy-groups:
   - 🇺🇸 美国节点
   - 🌍 其它节点
   - 📡 全部节点
-- name: 🔒 非港容灾
-  type: fallback
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/non_hk_failover.png
-  url: http://www.gstatic.com/generate_204
-  interval: 600
-  lazy: true
-  proxies:
-  - 🇹🇼 台湾节点
-  - 🇯🇵 日本节点
-  - 🇸🇬 新加坡节点
-  - 🇺🇸 美国节点
 - name: 🌍 其它节点
   type: select
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/global.png
