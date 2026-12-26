@@ -204,11 +204,23 @@ proxy-providers:
 
 ## 八、上游致谢与开源协议
 
-本配置模板的规则体系得益于以下优秀的开源项目与维护者，特此致谢：
+本配置模板的规则体系、矢量图标资产与工程参考得益于以下优秀的开源项目与维护者，特此致谢：
 
-- [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) — 提供高效 `.mrs` 二进制规则集
-- [Sukka Ruleset (`ruleset.skk.moe`)](https://ruleset.skk.moe/) — 提供 Apple/Microsoft CDN、AI 语音 IP 与精细直连补充规则
-- [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) — 提供高精准度秋风国内去广告规则
+### 1. 规则与分流数据上游（32 项 `rule-providers`）
+- **[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)** — 提供 `27` 项高效二进制 `.mrs` 字典树规则集（覆盖国内外域名与 IP 段、常见代理、国际业务、私有域及 NTP 等）
+- **[Sukka Ruleset (`ruleset.skk.moe`)](https://ruleset.skk.moe/)** / **[SukkaW/Surge](https://github.com/SukkaW/Surge)** — 提供 `苹果国内CDN`、`微软国内CDN`、`Sukka直连规则`、`AI语音IP段` 与独立 AI 域名补充参考
+- **[TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)** — 提供高精准度「秋风去广告」`.mrs` 规则，专注拦截国内常用 App 开屏广告与内置追踪 SDK
+
+### 2. 策略组图标矢量资产上游（24 枚 `1024×1024` 图标）
+- **[simple-icons/simple-icons](https://github.com/simple-icons/simple-icons)** — 提供 Apple、OpenAI、YouTube、Instagram、TikTok、GitHub、Telegram、Steam、Speedtest 品牌标准矢量轮廓
+- **[devicons/devicon](https://github.com/devicons/devicon)** — 提供四色标准 Google `G` 矢量图形路径
+- **[lipis/flag-icons](https://github.com/lipis/flag-icons)** — 提供香港紫荆花、新加坡新月五星等标准地区矢量元素
+- **[twbs/icons (Bootstrap Icons)](https://github.com/twbs/icons)** — 提供 `rocket-takeoff-fill`（`🚀 默认代理`）与 `shield-fill-check`（`🔒 非港容灾`）图标矢量
+- **[twitter/twemoji](https://github.com/twitter/twemoji)**（社区后续维护：[jdecked/twemoji](https://github.com/jdecked/twemoji)）— 提供世界大洲地球矢量轮廓（基于 CC-BY 4.0 协议）
+
+### 3. 客户端生态与图标构建工具
+- **[Stash](https://stash.ws/)**（[官方文档](https://stash.wiki/)）— 提供 Apple 生态 `.mrs` 高效引擎、Fake-IP 分流及策略组运行支撑
+- **[RazrFalcon/resvg](https://github.com/RazrFalcon/resvg)**（`resvg-py`）、**[python-pillow/Pillow](https://github.com/python-pillow/Pillow)** 与 **[numpy/numpy](https://github.com/numpy/numpy)** — 支撑本项目生成全套 `1024×1024` 纯矢量连续圆角图标资源
 
 ### 免责声明
 
