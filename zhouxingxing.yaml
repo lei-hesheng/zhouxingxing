@@ -448,7 +448,7 @@ proxy-groups:
 # === 核心总控、自动容灾与高频业务入口 ===
 - name: 🚀 默认代理
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/proxy.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/proxy.png
   proxies:
   - 🛡️ 自动容灾
   - 🇭🇰 香港节点
@@ -461,7 +461,7 @@ proxy-groups:
   - 🎯 全球直连
 - name: 🛡️ 自动容灾
   type: url-test
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/failover.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/failover.png
   url: http://www.gstatic.com/generate_204
   interval: 600
   tolerance: 50
@@ -474,7 +474,7 @@ proxy-groups:
   - 🇺🇸 美国节点
 - name: 🤖 AI服务
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/ai.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/ai.png
   proxies:
   - 🇹🇼 台湾节点
   - 🇯🇵 日本节点
@@ -484,7 +484,7 @@ proxy-groups:
   - 📡 全部节点
 - name: 💬 即时通讯
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/im.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/im.png
   proxies:
   - 🇭🇰 香港节点
   - 🇸🇬 新加坡节点
@@ -497,7 +497,7 @@ proxy-groups:
   - 📡 全部节点
 - name: 🔍 谷歌服务
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/google.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/google.png
   proxies:
   - 🚀 默认代理
   - 🛡️ 自动容灾
@@ -510,7 +510,7 @@ proxy-groups:
   - 📡 全部节点
 - name: ▶️ YouTube
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/youtube.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/youtube.png
   proxies:
   - 🚀 默认代理
   - 🛡️ 自动容灾
@@ -523,7 +523,7 @@ proxy-groups:
   - 📡 全部节点
 - name: 📸 社交媒体
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/social.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/social.png
   proxies:
   - 🇭🇰 香港节点
   - 🇸🇬 新加坡节点
@@ -536,7 +536,7 @@ proxy-groups:
   - 📡 全部节点
 - name: 🎵 TikTok
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/tiktok.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/tiktok.png
   proxies:
   - 🇯🇵 日本节点
   - 🇹🇼 台湾节点
@@ -546,7 +546,7 @@ proxy-groups:
   - 📡 全部节点
 - name: 🐱 GitHub
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/github.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/github.png
   proxies:
   - 🇭🇰 香港节点
   - 🇸🇬 新加坡节点
@@ -559,7 +559,7 @@ proxy-groups:
   - 📡 全部节点
 - name: 🐟 漏网之鱼
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/final.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/final.png
   proxies:
   - 🚀 默认代理
   - 🎯 全球直连
@@ -574,7 +574,7 @@ proxy-groups:
 # === 五大常用地区节点（自动选择最低延迟，屏蔽信息公告与 >=1.5x 高倍率节点） ===
 - name: 🇭🇰 香港节点
   type: url-test
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/hk.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/hk.png
   url: http://www.gstatic.com/generate_204
   interval: 600
   tolerance: 10
@@ -585,7 +585,7 @@ proxy-groups:
   exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|实验|高倍|(?:^|[^0-9.])(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)\s*(?:倍|x|×)|(?:^|[^a-z0-9])x\s*(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)(?:$|[^0-9.])'
 - name: 🇸🇬 新加坡节点
   type: url-test
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/sg.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/sg.png
   url: http://www.gstatic.com/generate_204
   interval: 600
   tolerance: 10
@@ -596,7 +596,7 @@ proxy-groups:
   exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|实验|高倍|(?:^|[^0-9.])(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)\s*(?:倍|x|×)|(?:^|[^a-z0-9])x\s*(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)(?:$|[^0-9.])'
 - name: 🇯🇵 日本节点
   type: url-test
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/jp.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/jp.png
   url: http://www.gstatic.com/generate_204
   interval: 600
   tolerance: 10
@@ -607,7 +607,7 @@ proxy-groups:
   exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|实验|高倍|(?:^|[^0-9.])(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)\s*(?:倍|x|×)|(?:^|[^a-z0-9])x\s*(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)(?:$|[^0-9.])'
 - name: 🇹🇼 台湾节点
   type: url-test
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/tw.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/tw.png
   url: http://www.gstatic.com/generate_204
   interval: 600
   tolerance: 10
@@ -618,7 +618,7 @@ proxy-groups:
   exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|实验|高倍|(?:^|[^0-9.])(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)\s*(?:倍|x|×)|(?:^|[^a-z0-9])x\s*(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)(?:$|[^0-9.])'
 - name: 🇺🇸 美国节点
   type: url-test
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/us.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/us.png
   url: http://www.gstatic.com/generate_204
   interval: 600
   tolerance: 10
@@ -630,7 +630,7 @@ proxy-groups:
 # === 媒体、系统服务与低频兜底组 ===
 - name: 📺 国外媒体
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/foreign_media.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/foreign_media.png
   proxies:
   - 🚀 默认代理
   - 🛡️ 自动容灾
@@ -643,7 +643,7 @@ proxy-groups:
   - 📡 全部节点
 - name: 🍎 苹果服务
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/apple.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/apple.png
   proxies:
   - 🎯 全球直连
   - 🚀 默认代理
@@ -657,7 +657,7 @@ proxy-groups:
   - 📡 全部节点
 - name: 🎮 游戏平台
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/game.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/game.png
   proxies:
   - 🎯 全球直连
   - 🚀 默认代理
@@ -671,7 +671,7 @@ proxy-groups:
   - 📡 全部节点
 - name: 🏎️ 测速工具
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/speedtest.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/speedtest.png
   proxies:
   - 🚀 默认代理
   - 🎯 全球直连
@@ -685,25 +685,25 @@ proxy-groups:
   - 📡 全部节点
 - name: 🌍 其它节点
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/global.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/global.png
   include-all-proxies: true
   include-all-providers: true
   exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|🇭🇰|香港|Hong\s?Kong|(^|[^a-zA-Z])HKT?([^a-zA-Z]|$)|🇺🇸|美国|United\s?States|(^|[^a-zA-Z])USA?([^a-zA-Z]|$)|🇯🇵|日本|Japan|(^|[^a-zA-Z])JP([^a-zA-Z]|$)|🇸🇬|新加坡|狮城|Singapore|(^|[^a-zA-Z])SG([^a-zA-Z]|$)|🇹🇼|台湾|台北|新北|Taiwan|(^|[^a-zA-Z])TW([^a-zA-Z]|$)'
 - name: 📡 全部节点
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/server.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/server.png
   include-all-proxies: true
   include-all-providers: true
   exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用'
 - name: 🚫 广告拦截
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/advertising.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/advertising.png
   proxies:
   - REJECT
   - DIRECT
 - name: 🎯 全球直连
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b967194fd89a0c928528a565cecac356/icons/direct.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/direct.png
   proxies:
   - DIRECT
 
