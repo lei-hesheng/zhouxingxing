@@ -1,0 +1,46 @@
+# Changelog
+
+本项目重要架构与配置演进记录（依据 GitHub 提交历史整理）。
+
+## [2026-12-26] 文档与注释体系完善
+
+### Added
+- 补充完善开源仓库文档体系：`README.md`（分流漏斗流程图、快速上手与 `.stoverride` 注入教程、22 策略组说明、32 项错峰规则表、FAQ 与免责声明）、`LICENSE`（MIT）、`CHANGELOG.md` 与 `.gitignore`。
+- 在 `zhouxingxing.yaml` 各核心节区（基础参数、`hosts` / `proxy-hosts`、`dns`、`rule-providers`、`proxies`、`proxy-groups`、`rules` 八阶段）补齐精炼设计意图注释，并保证 `#SUBSCRIBED` 严格位于首行与 YAML 语义完全等价。
+
+---
+
+## [60a8395] - 2026-12-26
+
+### Changed (iOS 24h 高效能漏斗重构)
+- **精简并去重**：移除 `AI特征补充`（33 -> 32 个 `rule-providers`），将其独有 18 条 AI 域名内联至 `🤖 AI服务`，同时修复 `api.github.com` 误分流问题；从 `dns.nameserver-policy` 清理与 `微软服务域名` 重复的 `微软中国服务`。
+- **消除热路径正则与冗余 AST**：将 LiveKit 与 Antigravity 正则改为 `DOMAIN-SUFFIX` + `DOMAIN-KEYWORD` 组合；将 WebRTC 全局正则改为 5 项关键词拦截 + `turn` 门控正则；将 UDP/TCP 两棵 12 端口树合并为单一扁平 `OR` 端口阻断规则。
+- **规则漏斗重排**：保留高频海外 `O(L)` `.mrs` 规则前置与 QUIC `UDP/443` 拦截，将 `中国大陆域名`（`cn.mrs`）提前至 `国际游戏平台`、30 条低频 IP 检测及 2 个非 IP `classical` 规则（`微软国内CDN`、`Sukka直连规则`）之前，减少移动端顺序扫描与无效求值。
+
+---
+
+## [9433b5c] - 2026-12-25
+
+### Changed
+- 将全部远程规则集的 `interval` 按 1 天（`86400s`）至 14 天（`1209600s`）错峰分布，保证任意相邻项至少间隔 `8 小时`（`28800s`），避免同步拉取超时（`503`）。
+
+---
+
+## [fa134d0] - 2026-12-25
+
+### Changed
+- 将全部规则集重命名为直观易懂的中文名称，方便在 Stash 日志与规则面板中排查命中流向。
+
+---
+
+## [e9afa5a] - 2026-12-25
+
+### Changed
+- 通过上游超集整合将 44 个零散规则集合并为 33 个核心规则集（移除冗余重复拉取，保留全部覆盖能力）。
+
+---
+
+## [382735c] & [25542a4] - 2026-12-25
+
+### Added
+- 初始化纯母本配置 `zhouxingxing.yaml` 与 `icons/` 策略组图标资产（按 Commit Hash 固化图标 URL）。
