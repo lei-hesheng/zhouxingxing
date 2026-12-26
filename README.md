@@ -2,7 +2,7 @@
 
 # zhouxingxing
 
-**面向 Stash（iOS / macOS）的 24 小时稳定、低功耗、防泄露分流配置母本**
+**专为 iOS 端 Stash 设计的低功耗长稳分流配置：7×24 小时免人工干预自动运行，内置全链路 DNS 加密与国内外 DNS 智能自动选择**
 
 [![Client](https://img.shields.io/badge/Client-Stash-blue?style=flat-square)](https://stash.ws/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
@@ -15,7 +15,7 @@
 
 ## 一、项目定位与核心特性
 
-`zhouxingxing` 是一个专注 **Apple 生态（iPhone / iPad / Mac）长期后台稳定运行** 的开源 [Stash](https://stash.ws/) 分流配置模板（**不含任何私人机场节点**），在保证功能完整的前提下围绕 **性能、功耗与隐私防泄露** 进行深度工程优化：
+`zhouxingxing` 是一个专为 **iOS 端 [Stash](https://stash.ws/)**（同时兼容 macOS / Apple 生态）设计的**低功耗、可长期 7×24 小时免人工干预稳定运行**的开源分流配置模板（**不含任何私人机场节点**）。配置内置全链路 DoH 加密解析与国内外 DNS 自动智能分流机制，在性能、续航功耗与隐私防泄露之间做了深度工程平衡：
 
 - **🚀 8 阶段规则引擎漏斗（高命中 `O(L)` 前置）**
   - 核心远程规则几乎全部采用二进制 `.mrs` Radix Trie 字典树（匹配复杂度 $O(L)$，仅与域名长度相关，与规则体量无关）。
@@ -23,7 +23,7 @@
   - 彻底清除热路径上的独立 `DOMAIN-REGEX`，对必要场景改写为前缀后缀精确组合或受关键字门控的规则（如 `AND,((DOMAIN-KEYWORD,turn),(DOMAIN-REGEX,...))`），避免每个请求都触发正则回溯。
 - **🔒 DNS 与 WebRTC 全链路防泄露**
   - 启用 `Fake-IP` + `follow-rule: true`，内置 `dns.alidns.com` 与 `doh.pub` 的静态 `hosts` 引导解析，杜绝加密 DNS 初始化死锁。
-  - 精细划分 `default-nameserver`、`proxy-server-nameserver`、海外 `nameserver` 与 `65` 条 `nameserver-policy`，配合 `fake-ip-filter` 跳过网银、NAS、主机联机与局域网域名。
+  - 精细划分 `default-nameserver`、`proxy-server-nameserver`、海外 `nameserver` 与 `64` 条 `nameserver-policy`，配合 `fake-ip-filter` 跳过网银、NAS、主机联机、Apple 推送与局域网域名。
   - WebRTC 采用 `PROTOCOL,STUN` + 5 项关键词预拦截 + `turn` 门控正则 + 单一扁平 12 端口 `REJECT-DROP,no-track` 阻断树，消除双倍端口 AST 开销与真实公网 IP 泄露。
   - `QUIC`（`UDP/443`）规则将 `NETWORK == UDP` 放在首条件，90%+ 的 TCP 连接在 ~2ns 内短路跳过；同时强制拦截 YouTube / TikTok / Google / AI / 流媒体的 `UDP/443` 使其回落至更稳定的 TCP HTTP/2，且对国内域名与国内 IP 自动豁免。
 - **🔋 32 项远程规则错峰更新（1 ~ 14 天）**
