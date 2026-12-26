@@ -7,7 +7,7 @@
 [![Client](https://img.shields.io/badge/Client-Stash-blue?style=flat-square)](https://stash.ws/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
 [![Rule Providers](https://img.shields.io/badge/Rule%20Providers-32-orange?style=flat-square)](#六32-项远程规则集与错峰周期)
-[![Proxy Groups](https://img.shields.io/badge/Proxy%20Groups-22-purple?style=flat-square)](#五22-个策略组架构说明)
+[![Proxy Groups](https://img.shields.io/badge/Proxy%20Groups-23-purple?style=flat-square)](#五23-个策略组架构说明)
 
 </div>
 
@@ -28,9 +28,9 @@
   - `QUIC`（`UDP/443`）规则将 `NETWORK == UDP` 放在首条件，90%+ 的 TCP 连接在 ~2ns 内短路跳过；同时强制拦截 YouTube / TikTok / Google / AI / 流媒体的 `UDP/443` 使其回落至更稳定的 TCP HTTP/2，且对国内域名与国内 IP 自动豁免。
 - **🔋 32 项远程规则错峰更新（1 ~ 14 天）**
   - 全部 `32` 个 `rule-providers` 的 `interval` 从 `86400s`（1 天）到 `1209600s`（14 天）按步长错峰分布，**任意两项更新间隔至少相差 `28800s`（8 小时）**，避免移动端后台集中拉取引发更新超时、失败（`503`）或电量突耗。
-- **🎯 隐私安全与自动选路**
-  - 仓库母本保持 `proxies: []` 纯净结构；全部地区节点组均开启 `include-all-proxies: true` 与 `include-all-providers: true`，并内置广告/过期/公告信息正则过滤。
-  - 五大常用地区组均采用 `url-test` 自动择优（`10 分钟`静默懒加载、`10ms` 容差），配合 `🛡️ 自动容灾`（`50ms` 容差）防止节点微幅波动引发频繁断流。
+- **🎯 隐私安全与自动/手动双轨选路**
+  - 仓库母本保持 `proxies: []` 纯净结构；全部地区节点组均开启 `include-all-proxies: true` 与 `include-all-providers: true`，并内置公告/无效条目正则过滤；五大常用地区自动选优组（`url-test`，`10 分钟`静默懒加载、`10ms` 容差）额外自动过滤 `>=1.5x` 高倍率节点。
+  - 顶层 `🚀 默认代理` 默认指向 `🛡️ 自动容灾`（`50ms` 容差防频繁断流），一键即可全局手动切换地区或进入 `📡 全部节点` 锁定单个具体节点，常规海外站点、DNS 与 IP 检测出口同步切换不跑偏。
 
 ---
 
@@ -51,7 +51,7 @@ flowchart TD
     Stage6 -->|未命中| Stage7CN["7a. 中国大陆域名 (cn.mrs O(L) 提前截断)"]
     Stage7CN -->|国内流量| Direct2["🎯 全球直连"]
     Stage7CN -->|剩余流量| Stage7Tail["7b. 国际游戏 -> 微软服务 -> 30 条 IP 检测 -> 2 项 classical"]
-    Stage7Tail -->|命中| TailPol["🎮 游戏 / 🛡️ 自动容灾 / 🎯 直连"]
+    Stage7Tail -->|命中| TailPol["🎮 游戏 / 🚀 默认代理 / 🎯 直连"]
     Stage7Tail -->|未命中| Stage8["8. 兜底: 国外流媒体 -> IP-CIDR(no-resolve) -> GEOIP,CN -> MATCH"]
     Stage8 --> Final["🐟 漏网之鱼"]
 ```
@@ -63,7 +63,7 @@ flowchart TD
 ```text
 zhouxingxing/
 ├── zhouxingxing.yaml   # Stash 主配置母本（含 #SUBSCRIBED 首行与完整分段注释）
-├── icons/              # 22 个统一 1024×1024 纯矢量 iOS 连续圆角策略组图标（按 commit SHA 固化防旧缓存）
+├── icons/              # 23 个统一 1024×1024 纯矢量 iOS 连续圆角策略组图标（按 commit SHA 固化防旧缓存）
 ├── README.md           # 项目说明文档、使用指南、策略组与规则集清单
 ├── CHANGELOG.md        # 配置与架构演进变更记录
 ├── LICENSE             # MIT 开源许可证
@@ -113,32 +113,33 @@ proxy-providers:
 
 ---
 
-## 五、22 个策略组架构说明
+## 五、23 个策略组架构说明
 
-配置中策略组按日常使用频率排序，高频核心入口置顶，地区测速组居中，低频直连与兜底置后：
+配置中策略组按日常使用频率排序，顶层总控与自动容灾置顶，高频业务组与五大地区组居中，低频与基础兜底置后：
 
 | 策略组 | 类型 | 测速 / 筛选机制 | 说明与默认倾向 |
 | :--- | :--- | :--- | :--- |
-| `🛡️ 自动容灾` | `url-test` | `interval: 600s` · `tolerance: 50ms` · `lazy: true` | 聚合 5 大常用地区组，负责常规海外流量、IP 检测、通用代理与 DNS 代理通道 |
-| `🤖 AI服务` | `select` | 手选（含台 / 日 / 新 / 美） | 覆盖 OpenAI/ChatGPT、Claude、Gemini/Antigravity、Apple Intelligence、OpenRouter 等（默认避开香港节点防封控） |
-| `💬 即时通讯` | `select` | 手选（5 地区 + 自动容灾） | Telegram（含 IP 段）、Discord、WhatsApp 等海外通讯工具 |
-| `🔍 谷歌服务` | `select` | 手选（自动容灾 + 5 地区） | Google Search、Google Play、Firebase、`services.googleapis.cn` 与 Google IP 段 |
-| `▶️ YouTube` | `select` | 手选（自动容灾 + 5 地区） | YouTube 主站、音频、CDN 与相关媒体播放 |
-| `📸 社交媒体` | `select` | 手选（5 地区 + 自动容灾） | X (Twitter)、Instagram、Facebook、Reddit、Threads 等 |
-| `🎵 TikTok` | `select` | 手选（日 / 台 / 新 / 美） | TikTok 专用分流组（默认避开香港节点） |
-| `🐱 GitHub` | `select` | 手选（5 地区 + 自动容灾） | GitHub 主站、Raw、Releases 与 GitHub API |
-| `🐟 漏网之鱼` | `select` | 手选（自动容灾 / 全球直连 / 5 地区） | 未被前置规则、CN 域名及 CN GeoIP 匹配的最终兜底流量 |
-| `🇭🇰 香港节点` | `url-test` | `interval: 600s` · `tolerance: 10ms` · `lazy: true` | 正则匹配香港节点，屏蔽到期/流量/官网等无效信息节点 |
-| `🇸🇬 新加坡节点` | `url-test` | `interval: 600s` · `tolerance: 10ms` · `lazy: true` | 正则匹配新加坡/狮城节点，屏蔽无效信息节点 |
-| `🇯🇵 日本节点` | `url-test` | `interval: 600s` · `tolerance: 10ms` · `lazy: true` | 正则匹配日本节点，屏蔽无效信息节点 |
-| `🇹🇼 台湾节点` | `url-test` | `interval: 600s` · `tolerance: 10ms` · `lazy: true` | 正则匹配台湾/台北/新北节点，屏蔽无效信息节点 |
-| `🇺🇸 美国节点` | `url-test` | `interval: 600s` · `tolerance: 10ms` · `lazy: true` | 正则匹配美国节点，屏蔽无效信息节点 |
-| `📺 国外媒体` | `select` | 手选（自动容灾 + 5 地区） | 整合 Netflix、Disney+、HBO/Max、Prime Video、Spotify、Hulu、巴哈姆特、Apple TV+ 等 |
-| `🍎 苹果服务` | `select` | 手选（默认直连，支持切换代理） | Apple 国际与商店非 CDN 核心域名（`苹果国内CDN` 已先行直连） |
-| `🎮 游戏平台` | `select` | 手选（默认直连，支持切换代理） | Steam / Epic / Xbox / PlayStation 等海外游戏商店与联机（已先行跳过 CN 游戏域名） |
-| `🏎️ 测速工具` | `select` | 手选（自动容灾 / 全球直连 / 5 地区） | Speedtest、Fast.com、Cloudflare Speedtest 等 |
-| `🌍 其它节点` | `select` | 全量节点减去 5 大地区与信息节点 | 汇总英国、德国、韩国、马来西亚等其余地区备用节点 |
-| `📡 全部节点` | `select` | 全量节点减去信息节点 | 用于快速查看与排查所有机场节点状态 |
+| `🚀 默认代理` | `select` | 手选总控（默认 `🛡️ 自动容灾`） | 控制常规代理、常见海外站点、DNS 出口与 IP 检测；切到某地区或 `📡 全部节点` 可一键全局锁定不跑偏 |
+| `🛡️ 自动容灾` | `url-test` | `interval: 600s` · `tolerance: 50ms` · `lazy: true` | 聚合 5 大常用地区组，24 小时自动保持最低延迟与高可用切换 |
+| `🤖 AI服务` | `select` | 手选（台 / 日 / 新 / 美 / 其它 / 全部） | 覆盖 OpenAI/ChatGPT、Claude、Gemini/Antigravity、Apple Intelligence 等（默认避开香港防封控） |
+| `💬 即时通讯` | `select` | 手选（5 地区 / 默认代理 / 容灾 / 其它 / 全部） | Telegram（含 IP 段）、Discord、WhatsApp 等海外通讯工具 |
+| `🔍 谷歌服务` | `select` | 手选（默认 `🚀 默认代理`，可独选各组与单节点） | Google Search、Google Play、Firebase、`services.googleapis.cn` 与 Google IP 段 |
+| `▶️ YouTube` | `select` | 手选（默认 `🚀 默认代理`，可独选各组与单节点） | YouTube 主站、音频、CDN 与相关媒体播放 |
+| `📸 社交媒体` | `select` | 手选（5 地区 / 默认代理 / 容灾 / 其它 / 全部） | X (Twitter)、Instagram、Facebook、Reddit、Threads 等 |
+| `🎵 TikTok` | `select` | 手选（日 / 台 / 新 / 美 / 其它 / 全部） | TikTok 专用分流组（默认避开香港节点） |
+| `🐱 GitHub` | `select` | 手选（5 地区 / 默认代理 / 容灾 / 其它 / 全部） | GitHub 主站、Raw、Releases 与 GitHub API |
+| `🐟 漏网之鱼` | `select` | 手选（默认代理 / 直连 / 容灾 / 地区 / 其它 / 全部） | 未被前置规则、CN 域名及 CN GeoIP 匹配的最终兜底流量 |
+| `🇭🇰 香港节点` | `url-test` | `interval: 600s` · `tolerance: 10ms` · `lazy: true` | 自动选优香港节点，屏蔽公告信息及 `>=1.5x` 高倍率节点 |
+| `🇸🇬 新加坡节点` | `url-test` | `interval: 600s` · `tolerance: 10ms` · `lazy: true` | 自动选优新加坡/狮城节点，屏蔽公告信息及 `>=1.5x` 高倍率节点 |
+| `🇯🇵 日本节点` | `url-test` | `interval: 600s` · `tolerance: 10ms` · `lazy: true` | 自动选优日本节点，屏蔽公告信息及 `>=1.5x` 高倍率节点 |
+| `🇹🇼 台湾节点` | `url-test` | `interval: 600s` · `tolerance: 10ms` · `lazy: true` | 自动选优台湾/台北/新北节点，屏蔽公告信息及 `>=1.5x` 高倍率节点 |
+| `🇺🇸 美国节点` | `url-test` | `interval: 600s` · `tolerance: 10ms` · `lazy: true` | 自动选优美国节点，屏蔽公告信息及 `>=1.5x` 高倍率节点 |
+| `📺 国外媒体` | `select` | 手选（默认 `🚀 默认代理`，可独选各组与单节点） | 整合 Netflix、Disney+、HBO/Max、Prime Video、Spotify、Hulu、巴哈姆特、Apple TV+ 等 |
+| `🍎 苹果服务` | `select` | 手选（默认直连，支持切换总控/地区/单节点） | Apple 国际与商店非 CDN 核心域名（`苹果国内CDN` 已先行直连） |
+| `🎮 游戏平台` | `select` | 手选（默认直连，支持切换总控/地区/单节点） | Steam / Epic / Xbox / PlayStation 等海外游戏商店与联机（已先行跳过 CN 游戏域名） |
+| `🏎️ 测速工具` | `select` | 手选（默认 `🚀 默认代理`，支持直连与单节点） | Speedtest、Fast.com、Cloudflare Speedtest 等 |
+| `🌍 其它节点` | `select` | 全量节点减去 5 大地区与信息节点 | 汇总英国、德国、韩国、马来西亚等其余地区备用单节点（已接入各业务组） |
+| `📡 全部节点` | `select` | 仅屏蔽公告，保留全量（含高倍率）单节点 | 用于各业务或 `🚀 默认代理` 直接锁定任意一颗具体单节点 |
 | `🚫 广告拦截` | `select` | `REJECT` / `DIRECT` | 拦截 `秋风去广告` 与 `全局广告规则`，支持一键临时切直连 |
 | `🎯 全球直连` | `select` | `DIRECT` | 所有国内、局域网、CDN、微软及 BT 流量最终出口 |
 
@@ -188,11 +189,11 @@ proxy-providers:
 ## 七、常见问题排查（FAQ）
 
 1. **为什么更新订阅后，Stash 里策略组的图标还是旧的？**
-   Stash 对同名图片 URL 有较强本地缓存；本仓库已将策略组 `icon` 地址绑定至固定 GitHub Commit Hash（如 `.../f0fbd388.../icons/...`）。如仍显示旧图，可在 Stash 设置中清理资源缓存并重新拉取配置文件。
-2. **如何避免地区自动测速组选到高倍率或异常高延迟节点？**
-   - 机场节点名称如含有 `到期 / 流量 / 官网 / 维护` 等关键字，已在五个地区组的 `exclude-filter` 中自动剔除。
-   - 若某些低倍率/高倍率节点需要人工指定，直接在 `🤖 AI服务`、`▶️ YouTube` 等高频上层策略组或 `🇭🇰 香港节点` 等地区组内切换节点，或进入 `🌍 其它节点` / `📡 全部节点` 查看全量列表。
-   - 当前设计默认在五个地区组设置 `tolerance: 10`（10ms 内优先稳定不乱跳），在 `🛡️ 自动容灾` 设置 `tolerance: 50` 降低频繁跨区切换概率。
+   Stash 对同名图片 URL 有较强本地缓存；本仓库已将策略组 `icon` 地址绑定至固定 GitHub Commit Hash（如 `.../653ba320.../icons/...`）。如仍显示旧图，可在 Stash 设置中清理资源缓存并重新拉取配置文件。
+2. **如何手动锁定指定单节点，或避免自动选到高倍率节点？**
+   - **自动模式**：五个地区自动组（`url-test`，`tolerance: 10`）已自动排除 `>=1.5x` 高倍率节点；`🛡️ 自动容灾` 设置 `tolerance: 50` 防止频繁跨区切线。
+   - **手动全球切换**：在顶层 `🚀 默认代理` 直接选择目标地区，或选 `📡 全部节点` 并在 `📡 全部节点` 中锁定某颗单节点（包括高倍率节点），常规出海、DNS 与 IP 检测站会同步生效。
+   - **单独为某个业务指定**：进入 `🤖 AI服务`、`▶️ YouTube`、`💬 即时通讯` 等任意业务组，均可单独切地区、选 `🌍 其它节点` 或切入 `📡 全部节点`。切组后若浏览同一已打开网页，建议断开旧连接或稍等重开以免浏览器复用旧长连接。
 3. **为什么 `dns.nameserver-policy` 里没有列所有海外域名，海外域名会不会 DNS 泄露？**
    不会。配置开启了 `follow-rule: true`，且默认 `nameserver` 已设为海外 DoH（`8.8.8.8` / `1.1.1.1`）。除 `nameserver-policy` 中显式匹配到的国内规则集和直连补充域名使用国内 DoH 外，其余走代理分流的域名均通过海外 DoH 解析。
 4. **打开国内网银、群晖 QuickConnect 或 ToDesk 会受 Fake-IP 影响吗？**
