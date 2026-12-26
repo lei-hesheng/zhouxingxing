@@ -7,7 +7,7 @@
 [![Client](https://img.shields.io/badge/Client-Stash-blue?style=flat-square)](https://stash.ws/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
 [![Rule Providers](https://img.shields.io/badge/Rule%20Providers-32-orange?style=flat-square)](#六32-项远程规则集与错峰周期)
-[![Proxy Groups](https://img.shields.io/badge/Proxy%20Groups-23-purple?style=flat-square)](#五23-个策略组架构说明)
+[![Proxy Groups](https://img.shields.io/badge/Proxy%20Groups-24-purple?style=flat-square)](#五24-个策略组架构说明)
 
 </div>
 
@@ -30,7 +30,7 @@
   - 全部 `32` 个 `rule-providers` 的 `interval` 从 `86400s`（1 天）到 `1209600s`（14 天）按步长错峰分布，**任意两项更新间隔至少相差 `28800s`（8 小时）**，避免移动端后台集中拉取引发更新超时、失败（`503`）或电量突耗。
 - **🎯 隐私安全与自动/手动双轨选路**
   - 仓库母本保持 `proxies: []` 纯净结构；全部地区节点组均开启 `include-all-proxies: true` 与 `include-all-providers: true`，并内置公告/无效条目正则过滤；五大常用地区自动选优组（`url-test`，`10 分钟`静默懒加载、`10ms` 容差）额外自动过滤 `>=1.5x` 高倍率节点。
-  - 顶层 `🚀 默认代理` 默认指向 `🛡️ 自动容灾`（`50ms` 容差防频繁断流），一键即可全局手动切换地区或进入 `📡 全部节点` 锁定单个具体节点，常规海外站点、DNS 与 IP 检测出口同步切换不跑偏。
+  - 顶层 `🚀 默认代理` 默认指向 `🛡️ 自动容灾`（`50ms` 容差防频繁断流）；同时新增专供 AI / TikTok 的 `🔒 非港容灾`（`type: fallback`），首选台湾正常时死守不跳 IP 防风控，整区故障才自动顺延日/新/美。
 
 ---
 
@@ -63,7 +63,7 @@ flowchart TD
 ```text
 zhouxingxing/
 ├── zhouxingxing.yaml   # Stash 主配置母本（含 #SUBSCRIBED 首行与完整分段注释）
-├── icons/              # 23 个统一 1024×1024 纯矢量 iOS 连续圆角策略组图标（按 commit SHA 固化防旧缓存）
+├── icons/              # 24 个统一 1024×1024 纯矢量 iOS 连续圆角策略组图标（按 commit SHA 固化防旧缓存）
 ├── README.md           # 项目说明文档、使用指南、策略组与规则集清单
 ├── CHANGELOG.md        # 配置与架构演进变更记录
 ├── LICENSE             # MIT 开源许可证
@@ -113,21 +113,21 @@ proxy-providers:
 
 ---
 
-## 五、23 个策略组架构说明
+## 五、24 个策略组架构说明
 
-配置中策略组按日常使用频率排序，顶层总控与自动容灾置顶，高频业务组与五大地区组居中，低频与基础兜底置后：
+配置中策略组按日常使用频率排序，顶层总控与自动容灾置顶，高频业务组与五大地区组居中，底层容灾与兜底置后：
 
 | 策略组 | 类型 | 测速 / 筛选机制 | 说明与默认倾向 |
 | :--- | :--- | :--- | :--- |
 | `🚀 默认代理` | `select` | 手选总控（默认 `🛡️ 自动容灾`） | 控制常规代理、常见海外站点、DNS 出口与 IP 检测；切到某地区或 `📡 全部节点` 可一键全局锁定不跑偏 |
 | `🛡️ 自动容灾` | `url-test` | `interval: 600s` · `tolerance: 50ms` · `lazy: true` | 聚合 5 大常用地区组，24 小时自动保持最低延迟与高可用切换 |
-| `🤖 AI服务` | `select` | 手选（台 / 日 / 新 / 美 / 其它 / 全部） | 覆盖 OpenAI/ChatGPT、Claude、Gemini/Antigravity、Apple Intelligence 等（默认避开香港防封控） |
-| `💬 即时通讯` | `select` | 手选（5 地区 / 默认代理 / 容灾 / 其它 / 全部） | Telegram（含 IP 段）、Discord、WhatsApp 等海外通讯工具 |
+| `🤖 AI服务` | `select` | 手选（默认 `🔒 非港容灾`，可选各非港地区与单节点） | 覆盖 OpenAI/ChatGPT、Claude、Gemini/Antigravity 等（平时稳锁台湾，台湾全挂自动顺延日/新/美，绝不切港） |
+| `💬 即时通讯` | `select` | 手选（默认 `🚀 默认代理`，可选地区与单节点） | Telegram（含 IP 段）、Discord、WhatsApp 等海外通讯工具 |
 | `🔍 谷歌服务` | `select` | 手选（默认 `🚀 默认代理`，可独选各组与单节点） | Google Search、Google Play、Firebase、`services.googleapis.cn` 与 Google IP 段 |
 | `▶️ YouTube` | `select` | 手选（默认 `🚀 默认代理`，可独选各组与单节点） | YouTube 主站、音频、CDN 与相关媒体播放 |
-| `📸 社交媒体` | `select` | 手选（5 地区 / 默认代理 / 容灾 / 其它 / 全部） | X (Twitter)、Instagram、Facebook、Reddit、Threads 等 |
-| `🎵 TikTok` | `select` | 手选（日 / 台 / 新 / 美 / 其它 / 全部） | TikTok 专用分流组（默认避开香港节点） |
-| `🐱 GitHub` | `select` | 手选（5 地区 / 默认代理 / 容灾 / 其它 / 全部） | GitHub 主站、Raw、Releases 与 GitHub API |
+| `📸 社交媒体` | `select` | 手选（默认 `🚀 默认代理`，可选地区与单节点） | X (Twitter)、Instagram、Facebook、Reddit、Threads 等 |
+| `🎵 TikTok` | `select` | 手选（默认 `🔒 非港容灾`，可选各非港地区与单节点） | TikTok 专用分流组（自动故障顺延且绝不切港） |
+| `🐱 GitHub` | `select` | 手选（默认 `🚀 默认代理`，可选地区与单节点） | GitHub 主站、Raw、Releases 与 GitHub API |
 | `🐟 漏网之鱼` | `select` | 手选（默认代理 / 直连 / 容灾 / 地区 / 其它 / 全部） | 未被前置规则、CN 域名及 CN GeoIP 匹配的最终兜底流量 |
 | `🇭🇰 香港节点` | `url-test` | `interval: 600s` · `tolerance: 10ms` · `lazy: true` | 自动选优香港节点，屏蔽公告信息及 `>=1.5x` 高倍率节点 |
 | `🇸🇬 新加坡节点` | `url-test` | `interval: 600s` · `tolerance: 10ms` · `lazy: true` | 自动选优新加坡/狮城节点，屏蔽公告信息及 `>=1.5x` 高倍率节点 |
@@ -135,9 +135,10 @@ proxy-providers:
 | `🇹🇼 台湾节点` | `url-test` | `interval: 600s` · `tolerance: 10ms` · `lazy: true` | 自动选优台湾/台北/新北节点，屏蔽公告信息及 `>=1.5x` 高倍率节点 |
 | `🇺🇸 美国节点` | `url-test` | `interval: 600s` · `tolerance: 10ms` · `lazy: true` | 自动选优美国节点，屏蔽公告信息及 `>=1.5x` 高倍率节点 |
 | `📺 国外媒体` | `select` | 手选（默认 `🚀 默认代理`，可独选各组与单节点） | 整合 Netflix、Disney+、HBO/Max、Prime Video、Spotify、Hulu、巴哈姆特、Apple TV+ 等 |
-| `🍎 苹果服务` | `select` | 手选（默认直连，支持切换总控/地区/单节点） | Apple 国际与商店非 CDN 核心域名（`苹果国内CDN` 已先行直连） |
+| `🍎 苹果服务` | `select` | 手选（默认直连，支持切换总控/地区/单节点） | Apple 国际与商店非 CDN 核心域名（`苹果国内CDN` 已先行直连；`push.apple.com` 已跳过 Fake-IP） |
 | `🎮 游戏平台` | `select` | 手选（默认直连，支持切换总控/地区/单节点） | Steam / Epic / Xbox / PlayStation 等海外游戏商店与联机（已先行跳过 CN 游戏域名） |
 | `🏎️ 测速工具` | `select` | 手选（默认 `🚀 默认代理`，支持直连与单节点） | Speedtest、Fast.com、Cloudflare Speedtest 等 |
+| `🔒 非港容灾` | `fallback` | `interval: 600s` · `lazy: true`（台→日→新→美） | 专供 AI 与 TikTok 的防风控跨区故障顺延组，首选地区健康时不跳 IP |
 | `🌍 其它节点` | `select` | 全量节点减去 5 大地区与信息节点 | 汇总英国、德国、韩国、马来西亚等其余地区备用单节点（已接入各业务组） |
 | `📡 全部节点` | `select` | 仅屏蔽公告，保留全量（含高倍率）单节点 | 用于各业务或 `🚀 默认代理` 直接锁定任意一颗具体单节点 |
 | `🚫 广告拦截` | `select` | `REJECT` / `DIRECT` | 拦截 `秋风去广告` 与 `全局广告规则`，支持一键临时切直连 |
@@ -189,7 +190,7 @@ proxy-providers:
 ## 七、常见问题排查（FAQ）
 
 1. **为什么更新订阅后，Stash 里策略组的图标还是旧的？**
-   Stash 对同名图片 URL 有较强本地缓存；本仓库已将策略组 `icon` 地址绑定至固定 GitHub Commit Hash（如 `.../653ba320.../icons/...`）。如仍显示旧图，可在 Stash 设置中清理资源缓存并重新拉取配置文件。
+   Stash 对同名图片 URL 有较强本地缓存；本仓库已将策略组 `icon` 地址绑定至固定 GitHub Commit Hash（如 `.../b60b33ca.../icons/...`）。如仍显示旧图，可在 Stash 设置中清理资源缓存并重新拉取配置文件。
 2. **如何手动锁定指定单节点，或避免自动选到高倍率节点？**
    - **自动模式**：五个地区自动组（`url-test`，`tolerance: 10`）已自动排除 `>=1.5x` 高倍率节点；`🛡️ 自动容灾` 设置 `tolerance: 50` 防止频繁跨区切线。
    - **手动全球切换**：在顶层 `🚀 默认代理` 直接选择目标地区，或选 `📡 全部节点` 并在 `📡 全部节点` 中锁定某颗单节点（包括高倍率节点），常规出海、DNS 与 IP 检测站会同步生效。

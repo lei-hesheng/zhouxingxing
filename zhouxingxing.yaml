@@ -48,17 +48,20 @@ dns:
     - 223.6.6.6
     - 1.12.12.12
 
-  # 机场节点域名专用解析：直连国内加密 DoH，避免先走代理引发环路或断联
+  # 机场节点域名专用解析：双阿里纯 IP DoH + 腾讯 doh.pub 互备，防宽带重拨或单节点失联
   proxy-server-nameserver:
     - https://223.5.5.5/dns-query
+    - https://223.6.6.6/dns-query
     - https://doh.pub/dns-query
 
-  # 海外默认 DNS（由代理通道发出）
+  # 海外默认 DNS（Google + Cloudflare 主备 IP，由代理通道发出）
   nameserver:
     - https://8.8.8.8/dns-query
     - https://1.1.1.1/dns-query
+    - https://8.8.4.4/dns-query
+    - https://1.0.0.1/dns-query
 
-  # Fake-IP 跳过列表：局域网、网银支付、国内 NAS/远程控制、主机游戏联机、BT Tracker 直接返回真实 IP
+  # Fake-IP 跳过列表：局域网、Apple 推送保活、网银支付、国内 NAS/远程控制、主机联机、BT Tracker 直接返回真实 IP
   fake-ip-filter:
     - '*.lan'
     - '*.local'
@@ -68,6 +71,7 @@ dns:
     - 'rule-set:NTP授时服务'
     - 'rule-set:BT下载Tracker'
     - 'captive.apple.com'
+    - '+.push.apple.com'
     - '+.msftconnecttest.com'
     - '+.msftncsi.com'
     - '+.srv.nintendo.net'
@@ -150,8 +154,7 @@ dns:
     'rule-set:IP归属地检测': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
     'rule-set:网速测试服务': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
 
-    # 非 .cn 国内补充（含 fake-ip-filter 直连对齐）
-    '+.srv.nintendo.net': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
+    # 非 .cn 国内补充（含 fake-ip-filter 直连对齐；海外主机联机域名不绑国内 DNS）
     '+.115.com': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     '+.115cdn.net': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     '+.115cdn.org': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
@@ -438,9 +441,10 @@ proxies: []
 #       User-Agent: Stash
 
 # ------------------------------------------------------------------------------
-# 6. 策略组架构（共 23 组，支持「全自动省心」与「手动精准锁节点」无缝切换）
+# 6. 策略组架构（共 24 组，支持「全自动长稳容灾」与「手动精准锁节点」无缝切换）
 # - 🚀 默认代理（总控）：默认走 🛡️ 自动容灾；手动切换到某地区或 📡 全部节点 后，常规出海、DNS 与 IP 检测同步切换不跑偏
 # - 🛡️ 自动容灾：聚合五大常用地区（tolerance: 50ms），避免小幅抖动频繁切换导致断流
+# - 🔒 非港容灾：专供 AI 与 TikTok 的跨区 fallback（首选台湾，仅当整区全挂才顺延日/新/美，绝不切香港防风控）
 # - 地区自动选优组：10 分钟自动延迟探测 + 10ms 容差 + 静默懒加载 + 屏蔽信息节点与 >=1.5x 高倍率节点
 # - 📡 全部节点：保留全量单节点并已接入所有业务组与总控，供随时手动锁定任意具体单节点
 # ------------------------------------------------------------------------------
@@ -448,7 +452,7 @@ proxy-groups:
 # === 核心总控、自动容灾与高频业务入口 ===
 - name: 🚀 默认代理
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/proxy.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/proxy.png
   proxies:
   - 🛡️ 自动容灾
   - 🇭🇰 香港节点
@@ -461,7 +465,7 @@ proxy-groups:
   - 🎯 全球直连
 - name: 🛡️ 自动容灾
   type: url-test
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/failover.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/failover.png
   url: http://www.gstatic.com/generate_204
   interval: 600
   tolerance: 50
@@ -474,8 +478,9 @@ proxy-groups:
   - 🇺🇸 美国节点
 - name: 🤖 AI服务
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/ai.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/ai.png
   proxies:
+  - 🔒 非港容灾
   - 🇹🇼 台湾节点
   - 🇯🇵 日本节点
   - 🇸🇬 新加坡节点
@@ -484,20 +489,20 @@ proxy-groups:
   - 📡 全部节点
 - name: 💬 即时通讯
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/im.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/im.png
   proxies:
+  - 🚀 默认代理
   - 🇭🇰 香港节点
   - 🇸🇬 新加坡节点
   - 🇯🇵 日本节点
   - 🇹🇼 台湾节点
   - 🇺🇸 美国节点
-  - 🚀 默认代理
   - 🛡️ 自动容灾
   - 🌍 其它节点
   - 📡 全部节点
 - name: 🔍 谷歌服务
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/google.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/google.png
   proxies:
   - 🚀 默认代理
   - 🛡️ 自动容灾
@@ -510,7 +515,7 @@ proxy-groups:
   - 📡 全部节点
 - name: ▶️ YouTube
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/youtube.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/youtube.png
   proxies:
   - 🚀 默认代理
   - 🛡️ 自动容灾
@@ -523,21 +528,22 @@ proxy-groups:
   - 📡 全部节点
 - name: 📸 社交媒体
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/social.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/social.png
   proxies:
+  - 🚀 默认代理
   - 🇭🇰 香港节点
   - 🇸🇬 新加坡节点
   - 🇯🇵 日本节点
   - 🇹🇼 台湾节点
   - 🇺🇸 美国节点
-  - 🚀 默认代理
   - 🛡️ 自动容灾
   - 🌍 其它节点
   - 📡 全部节点
 - name: 🎵 TikTok
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/tiktok.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/tiktok.png
   proxies:
+  - 🔒 非港容灾
   - 🇯🇵 日本节点
   - 🇹🇼 台湾节点
   - 🇸🇬 新加坡节点
@@ -546,20 +552,20 @@ proxy-groups:
   - 📡 全部节点
 - name: 🐱 GitHub
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/github.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/github.png
   proxies:
+  - 🚀 默认代理
   - 🇭🇰 香港节点
   - 🇸🇬 新加坡节点
   - 🇯🇵 日本节点
   - 🇹🇼 台湾节点
   - 🇺🇸 美国节点
-  - 🚀 默认代理
   - 🛡️ 自动容灾
   - 🌍 其它节点
   - 📡 全部节点
 - name: 🐟 漏网之鱼
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/final.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/final.png
   proxies:
   - 🚀 默认代理
   - 🎯 全球直连
@@ -574,7 +580,7 @@ proxy-groups:
 # === 五大常用地区节点（自动选择最低延迟，屏蔽信息公告与 >=1.5x 高倍率节点） ===
 - name: 🇭🇰 香港节点
   type: url-test
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/hk.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/hk.png
   url: http://www.gstatic.com/generate_204
   interval: 600
   tolerance: 10
@@ -585,7 +591,7 @@ proxy-groups:
   exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|实验|高倍|(?:^|[^0-9.])(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)\s*(?:倍|x|×)|(?:^|[^a-z0-9])x\s*(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)(?:$|[^0-9.])'
 - name: 🇸🇬 新加坡节点
   type: url-test
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/sg.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/sg.png
   url: http://www.gstatic.com/generate_204
   interval: 600
   tolerance: 10
@@ -596,7 +602,7 @@ proxy-groups:
   exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|实验|高倍|(?:^|[^0-9.])(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)\s*(?:倍|x|×)|(?:^|[^a-z0-9])x\s*(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)(?:$|[^0-9.])'
 - name: 🇯🇵 日本节点
   type: url-test
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/jp.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/jp.png
   url: http://www.gstatic.com/generate_204
   interval: 600
   tolerance: 10
@@ -607,7 +613,7 @@ proxy-groups:
   exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|实验|高倍|(?:^|[^0-9.])(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)\s*(?:倍|x|×)|(?:^|[^a-z0-9])x\s*(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)(?:$|[^0-9.])'
 - name: 🇹🇼 台湾节点
   type: url-test
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/tw.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/tw.png
   url: http://www.gstatic.com/generate_204
   interval: 600
   tolerance: 10
@@ -618,7 +624,7 @@ proxy-groups:
   exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|实验|高倍|(?:^|[^0-9.])(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)\s*(?:倍|x|×)|(?:^|[^a-z0-9])x\s*(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)(?:$|[^0-9.])'
 - name: 🇺🇸 美国节点
   type: url-test
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/us.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/us.png
   url: http://www.gstatic.com/generate_204
   interval: 600
   tolerance: 10
@@ -630,7 +636,7 @@ proxy-groups:
 # === 媒体、系统服务与低频兜底组 ===
 - name: 📺 国外媒体
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/foreign_media.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/foreign_media.png
   proxies:
   - 🚀 默认代理
   - 🛡️ 自动容灾
@@ -643,7 +649,7 @@ proxy-groups:
   - 📡 全部节点
 - name: 🍎 苹果服务
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/apple.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/apple.png
   proxies:
   - 🎯 全球直连
   - 🚀 默认代理
@@ -657,7 +663,7 @@ proxy-groups:
   - 📡 全部节点
 - name: 🎮 游戏平台
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/game.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/game.png
   proxies:
   - 🎯 全球直连
   - 🚀 默认代理
@@ -671,7 +677,7 @@ proxy-groups:
   - 📡 全部节点
 - name: 🏎️ 测速工具
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/speedtest.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/speedtest.png
   proxies:
   - 🚀 默认代理
   - 🎯 全球直连
@@ -683,27 +689,38 @@ proxy-groups:
   - 🇺🇸 美国节点
   - 🌍 其它节点
   - 📡 全部节点
+- name: 🔒 非港容灾
+  type: fallback
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/non_hk_failover.png
+  url: http://www.gstatic.com/generate_204
+  interval: 600
+  lazy: true
+  proxies:
+  - 🇹🇼 台湾节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
 - name: 🌍 其它节点
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/global.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/global.png
   include-all-proxies: true
   include-all-providers: true
   exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|🇭🇰|香港|Hong\s?Kong|(^|[^a-zA-Z])HKT?([^a-zA-Z]|$)|🇺🇸|美国|United\s?States|(^|[^a-zA-Z])USA?([^a-zA-Z]|$)|🇯🇵|日本|Japan|(^|[^a-zA-Z])JP([^a-zA-Z]|$)|🇸🇬|新加坡|狮城|Singapore|(^|[^a-zA-Z])SG([^a-zA-Z]|$)|🇹🇼|台湾|台北|新北|Taiwan|(^|[^a-zA-Z])TW([^a-zA-Z]|$)'
 - name: 📡 全部节点
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/server.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/server.png
   include-all-proxies: true
   include-all-providers: true
   exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用'
 - name: 🚫 广告拦截
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/advertising.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/advertising.png
   proxies:
   - REJECT
   - DIRECT
 - name: 🎯 全球直连
   type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/653ba320b96719a91339468a24ea33ecb95c582e/icons/direct.png
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/b60b33ca6b4178f77692f93c762631efa4e93a0f/icons/direct.png
   proxies:
   - DIRECT
 
@@ -713,10 +730,14 @@ proxy-groups:
 rules:
 # 1. DNS 服务器直连 / 代理分流（优先放行基础解析请求）
 - IP-CIDR,8.8.8.8/32,🚀 默认代理,no-resolve
+- IP-CIDR,8.8.4.4/32,🚀 默认代理,no-resolve
 - IP-CIDR6,2001:4860:4860::8888/128,🚀 默认代理,no-resolve
+- IP-CIDR6,2001:4860:4860::8844/128,🚀 默认代理,no-resolve
 - DOMAIN,dns.google,🚀 默认代理
 - IP-CIDR,1.1.1.1/32,🚀 默认代理,no-resolve
+- IP-CIDR,1.0.0.1/32,🚀 默认代理,no-resolve
 - IP-CIDR6,2606:4700:4700::1111/128,🚀 默认代理,no-resolve
+- IP-CIDR6,2606:4700:4700::1001/128,🚀 默认代理,no-resolve
 - DOMAIN,cloudflare-dns.com,🚀 默认代理
 - DOMAIN,one.one.one.one,🚀 默认代理
 - IP-CIDR,223.5.5.5/32,🎯 全球直连,no-resolve
@@ -802,6 +823,7 @@ rules:
 - DOMAIN-SUFFIX,synology.me,🎯 全球直连
 - DOMAIN-SUFFIX,ug.link,🎯 全球直连
 - DOMAIN-SUFFIX,ugnas.com,🎯 全球直连
+- DOMAIN,international-gfe.download.nvidia.com,🎯 全球直连
 - AND,((NETWORK,UDP),(DST-PORT,443),(NOT,((OR,((RULE-SET,中国大陆域名),(RULE-SET,中国大陆IP段,no-resolve),(GEOIP,CN,no-resolve)))))),REJECT,no-track
 
 # 6. 高频海外服务分流（纯 O(L) 字典树 + 内联 18 条独有 AI 域名 + 精确特例，零顺序扫描阻塞）

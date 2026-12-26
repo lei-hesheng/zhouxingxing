@@ -2,6 +2,16 @@
 
 本项目重要架构与配置演进记录（依据 GitHub 提交历史整理）。
 
+## [24h 无人值守加固] 跨区 fallback、APNs 保活与 DoH 多活 - 2026-12-26
+
+### Added & Changed
+- **AI / TikTok 防风控跨区自动容灾**：新增 `🔒 非港容灾`（`type: fallback`，顺延 `台湾 -> 日本 -> 新加坡 -> 美国`，`interval: 600` + `lazy: true`）及对应 `1024×1024` 图标 `icons/non_hk_failover.png`（Commit `b60b33c`）；并将其设为 `🤖 AI服务` 与 `🎵 TikTok` 默认首选（首选区可用时不跳 IP，整区故障才无感切换）。
+- **港系默认组跨区防断连**：`💬 即时通讯`、`📸 社交媒体`、`🐱 GitHub` 默认第 1 项改用 `🚀 默认代理`（默认依托 `🛡️ 自动容灾` 实现香港正常时优先低延迟、故障时自动跨区接管）。
+- **iOS 待机通知与 DNS 闭环**：`fake-ip-filter` 新增 `+.push.apple.com` 保障 APNs 长连接；将 `international-gfe.download.nvidia.com` 纳入直连规则，并移除国内 `nameserver-policy` 中未直连的 `+.srv.nintendo.net`。
+- **DoH 多活备援**：`proxy-server-nameserver` 新增 `https://223.6.6.6/dns-query`，海外默认 `nameserver` 新增 `https://8.8.4.4/dns-query` 与 `https://1.0.0.1/dns-query`（配合第 1 节纯 IP CIDR 直连/代理放行）。
+
+---
+
 ## [架构优化] 手动总控串联与高倍率自动过滤 - 2026-12-26
 
 ### Added & Changed
