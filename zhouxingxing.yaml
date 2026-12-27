@@ -600,8 +600,8 @@ proxy-groups:
   lazy: true
   include-all-proxies: true
   include-all-providers: true
-  filter: '(?i)🇭🇰|香港|Hong\s?Kong|(^|[^a-zA-Z])HKT?([^a-zA-Z]|$)'
-  exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|实验|高倍|(?:^|[^0-9.])(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)\s*(?:倍|x|×)|(?:^|[^a-z0-9])x\s*(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)(?:$|[^0-9.])'
+  filter: '(?i)🇭🇰|香港|Hong\s?Kong|(^|[^a-zA-Z])HK[TG]?([^a-zA-Z]|$)'
+  exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|实验|高倍|(?:^|[^0-9.])(?:1\.[5-9][0-9]*|[2-9](?:\.[0-9]+)?|[1-9][0-9]+(?:\.[0-9]+)?)\s*(?:倍|x|×)|(?:^|[^a-z0-9])x\s*(?:1\.[5-9][0-9]*|[2-9](?:\.[0-9]+)?|[1-9][0-9]+(?:\.[0-9]+)?)(?:$|[^0-9.])'
 - name: 🇸🇬 新加坡节点
   type: url-test
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/1c8ae0d262993689702cd82156539246fa5b3c7d/icons/sg.png
@@ -612,8 +612,8 @@ proxy-groups:
   lazy: true
   include-all-proxies: true
   include-all-providers: true
-  filter: '(?i)🇸🇬|新加坡|狮城|Singapore|(^|[^a-zA-Z])SG([^a-zA-Z]|$)'
-  exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|实验|高倍|(?:^|[^0-9.])(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)\s*(?:倍|x|×)|(?:^|[^a-z0-9])x\s*(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)(?:$|[^0-9.])'
+  filter: '(?i)🇸🇬|新加坡|狮城|Singapore|(^|[^a-zA-Z])SGP?([^a-zA-Z]|$)'
+  exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|实验|高倍|(?:^|[^0-9.])(?:1\.[5-9][0-9]*|[2-9](?:\.[0-9]+)?|[1-9][0-9]+(?:\.[0-9]+)?)\s*(?:倍|x|×)|(?:^|[^a-z0-9])x\s*(?:1\.[5-9][0-9]*|[2-9](?:\.[0-9]+)?|[1-9][0-9]+(?:\.[0-9]+)?)(?:$|[^0-9.])'
 - name: 🇯🇵 日本节点
   type: url-test
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/1c8ae0d262993689702cd82156539246fa5b3c7d/icons/jp.png
@@ -624,8 +624,8 @@ proxy-groups:
   lazy: true
   include-all-proxies: true
   include-all-providers: true
-  filter: '(?i)🇯🇵|日本|Japan|(^|[^a-zA-Z])JP([^a-zA-Z]|$)'
-  exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|实验|高倍|(?:^|[^0-9.])(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)\s*(?:倍|x|×)|(?:^|[^a-z0-9])x\s*(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)(?:$|[^0-9.])'
+  filter: '(?i)🇯🇵|日本|东京|大阪|Japan|Tokyo|Osaka|(^|[^a-zA-Z])(JP[N]?|TYO|NRT|KIX)([^a-zA-Z]|$)'
+  exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|实验|高倍|(?:^|[^0-9.])(?:1\.[5-9][0-9]*|[2-9](?:\.[0-9]+)?|[1-9][0-9]+(?:\.[0-9]+)?)\s*(?:倍|x|×)|(?:^|[^a-z0-9])x\s*(?:1\.[5-9][0-9]*|[2-9](?:\.[0-9]+)?|[1-9][0-9]+(?:\.[0-9]+)?)(?:$|[^0-9.])'
 - name: 🇹🇼 台湾节点
   type: url-test
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/1c8ae0d262993689702cd82156539246fa5b3c7d/icons/tw.png
@@ -636,8 +636,8 @@ proxy-groups:
   lazy: true
   include-all-proxies: true
   include-all-providers: true
-  filter: '(?i)🇹🇼|台湾|台北|新北|Taiwan|(^|[^a-zA-Z])TW([^a-zA-Z]|$)'
-  exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|实验|高倍|(?:^|[^0-9.])(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)\s*(?:倍|x|×)|(?:^|[^a-z0-9])x\s*(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)(?:$|[^0-9.])'
+  filter: '(?i)🇹🇼|台湾|臺灣|台北|新北|台中|高雄|Taiwan|Taipei|(^|[^a-zA-Z])(TW[N]?|TPE)([^a-zA-Z]|$)'
+  exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|实验|高倍|(?:^|[^0-9.])(?:1\.[5-9][0-9]*|[2-9](?:\.[0-9]+)?|[1-9][0-9]+(?:\.[0-9]+)?)\s*(?:倍|x|×)|(?:^|[^a-z0-9])x\s*(?:1\.[5-9][0-9]*|[2-9](?:\.[0-9]+)?|[1-9][0-9]+(?:\.[0-9]+)?)(?:$|[^0-9.])'
 - name: 🇺🇸 美国节点
   type: url-test
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/1c8ae0d262993689702cd82156539246fa5b3c7d/icons/us.png
@@ -648,8 +648,8 @@ proxy-groups:
   lazy: true
   include-all-proxies: true
   include-all-providers: true
-  filter: '(?i)🇺🇸|美国|United\s?States|(^|[^a-zA-Z])USA?([^a-zA-Z]|$)'
-  exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|实验|高倍|(?:^|[^0-9.])(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)\s*(?:倍|x|×)|(?:^|[^a-z0-9])x\s*(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)(?:$|[^0-9.])'
+  filter: '(?i)🇺🇸|美国|洛杉矶|圣何塞|西雅图|纽约|达拉斯|芝加哥|硅谷|United\s?States|Seattle|(^|[^a-zA-Z])(USA?|LAX|SJC|NYC|SFO)([^a-zA-Z]|$)'
+  exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|实验|高倍|(?:^|[^0-9.])(?:1\.[5-9][0-9]*|[2-9](?:\.[0-9]+)?|[1-9][0-9]+(?:\.[0-9]+)?)\s*(?:倍|x|×)|(?:^|[^a-z0-9])x\s*(?:1\.[5-9][0-9]*|[2-9](?:\.[0-9]+)?|[1-9][0-9]+(?:\.[0-9]+)?)(?:$|[^0-9.])'
 
 # 媒体、系统与兜底组
 - name: 📺 国外媒体
@@ -716,7 +716,7 @@ proxy-groups:
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/1c8ae0d262993689702cd82156539246fa5b3c7d/icons/global.png
   include-all-proxies: true
   include-all-providers: true
-  exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|🇭🇰|香港|Hong\s?Kong|(^|[^a-zA-Z])HKT?([^a-zA-Z]|$)|🇺🇸|美国|United\s?States|(^|[^a-zA-Z])USA?([^a-zA-Z]|$)|🇯🇵|日本|Japan|(^|[^a-zA-Z])JP([^a-zA-Z]|$)|🇸🇬|新加坡|狮城|Singapore|(^|[^a-zA-Z])SG([^a-zA-Z]|$)|🇹🇼|台湾|台北|新北|Taiwan|(^|[^a-zA-Z])TW([^a-zA-Z]|$)'
+  exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|🇭🇰|香港|Hong\s?Kong|(^|[^a-zA-Z])HK[TG]?([^a-zA-Z]|$)|🇺🇸|美国|洛杉矶|圣何塞|西雅图|纽约|达拉斯|芝加哥|硅谷|United\s?States|Seattle|(^|[^a-zA-Z])(USA?|LAX|SJC|NYC|SFO)([^a-zA-Z]|$)|🇯🇵|日本|东京|大阪|Japan|Tokyo|Osaka|(^|[^a-zA-Z])(JP[N]?|TYO|NRT|KIX)([^a-zA-Z]|$)|🇸🇬|新加坡|狮城|Singapore|(^|[^a-zA-Z])SGP?([^a-zA-Z]|$)|🇹🇼|台湾|臺灣|台北|新北|台中|高雄|Taiwan|Taipei|(^|[^a-zA-Z])(TW[N]?|TPE)([^a-zA-Z]|$)'
 - name: 📡 全部节点
   type: select
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/1c8ae0d262993689702cd82156539246fa5b3c7d/icons/server.png
