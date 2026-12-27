@@ -1,24 +1,16 @@
 #SUBSCRIBED https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/zhouxingxing.yaml
-# ==============================================================================
-# zhouxingxing - Stash (iOS / macOS) 24h 长稳省电分流配置母本
-# 项目主页: https://github.com/lei-hesheng/zhouxingxing
-# 特点: 全链路 DNS/WebRTC 防泄露 · 31 项规则错峰更新 · 8 阶段 O(L) 高效漏斗
-# 使用提示: 建议搭配 Stash 覆写 (.stoverride) 或在下方 proxies/proxy-providers 填入节点
-# ==============================================================================
+# zhouxingxing | Stash 24h 低功耗防泄露配置模板 (https://github.com/lei-hesheng/zhouxingxing)
+# 建议配合 Stash 覆写 (.stoverride) 注入节点，或于下方 proxy-providers 填写订阅
 
-# ------------------------------------------------------------------------------
 # 1. 基础运行参数
-# ------------------------------------------------------------------------------
 mode: rule
-log-level: warning       # 仅输出警告及以上日志，降低 iOS 后台 I/O 与电量消耗
-allow-lan: false         # 移动端仅本机使用，关闭局域网共享监听提升安全性
-ipv6: false              # 全局关闭 IPv6，避免国内/代理双栈环境异常导致的 WebRTC 泄露与回退延迟
-tcp-concurrent: true     # 允许并发 TCP 握手，加快节点建连与切换响应
+log-level: warning       # 降日志省电
+allow-lan: false
+ipv6: false              # 禁 IPv6 防双栈异常与泄露
+tcp-concurrent: true
 
-# ------------------------------------------------------------------------------
-# 2. 本地域名引导与服务重定向
-# ------------------------------------------------------------------------------
-# 预置 DoH 主机 IP，防止 dns.alidns.com / doh.pub 在初始化阶段出现“先有鸡还是先有蛋”的解析死锁
+# 2. 域名引导与重定向
+# 预置 DoH IP 防初始化解析死锁
 hosts:
   dns.alidns.com:
     - 223.5.5.5
@@ -27,41 +19,39 @@ hosts:
     - 1.12.12.12
     - 120.53.53.53
 
-# 将部分谷歌中国托管域重定向至国际入口并配合后续代理规则分流
+# 谷歌中国域重定向国际入口
 proxy-hosts:
   services.googleapis.cn: services.googleapis.com
 
-# ------------------------------------------------------------------------------
-# 3. DNS 防泄露与 Fake-IP 分流配置
-# ------------------------------------------------------------------------------
+# 3. DNS 防泄露与 Fake-IP
 dns:
   enable: true
-  enhanced-mode: fake-ip # 使用 Fake-IP 减少域名重复查表与等待，显著降低移动端首包延迟
+  enhanced-mode: fake-ip # 降低首包延迟
   ipv6: false
-  follow-rule: true      # 严格按下方 rules 与 nameserver-policy 决定真实解析出口，防 DNS 泄露
+  follow-rule: true      # 按分流规则决定解析出口，防 DNS 泄露
   fake-ip-range: 198.18.0.1/16
 
-  # 基础引导 DNS：仅用于解析 DoH 服务器自身域名与无匹配规则兜底
+  # 引导 DNS（解析 DoH 自身域名）
   default-nameserver:
     - 223.5.5.5
     - 119.29.29.29
     - 223.6.6.6
     - 1.12.12.12
 
-  # 机场节点域名专用解析：双阿里纯 IP DoH + 腾讯 doh.pub 互备，防宽带重拨或单节点失联
+  # 节点域名解析（双阿里纯 IP DoH + 腾讯 doh.pub 互备）
   proxy-server-nameserver:
     - https://223.5.5.5/dns-query
     - https://223.6.6.6/dns-query
     - https://doh.pub/dns-query
 
-  # 海外默认 DNS（Google + Cloudflare 主备 IP，由代理通道发出）
+  # 海外默认 DNS（经代理出口）
   nameserver:
     - https://8.8.8.8/dns-query
     - https://1.1.1.1/dns-query
     - https://8.8.4.4/dns-query
     - https://1.0.0.1/dns-query
 
-  # Fake-IP 跳过列表：局域网、Apple 推送保活、网银支付、国内 NAS/远程控制、主机联机、BT Tracker 直接返回真实 IP
+  # 跳过 Fake-IP 返回真实 IP（局域网/推送/网银/NAS/主机联机/Tracker）
   fake-ip-filter:
     - '*.lan'
     - '*.local'
@@ -104,7 +94,7 @@ dns:
     - '+.ug.link'
     - '+.ugnas.com'
 
-  # 分流域名解析策略：按「局域网 -> 明确走代理 -> 国内探活/直连 -> 海外检测 -> 非 .cn 补充 -> 直连规则集」排序
+  # 解析策略（代理特例前置，避免被下方直连规则集误拦）
   nameserver-policy:
     # 局域网
     '*.lan': system
@@ -112,7 +102,7 @@ dns:
     '*.localdomain': system
     '*.home.arpa': system
 
-    # 代理域名（精确/通配优先级高于下方 rule-set:苹果服务域名 / +.cn）
+    # 代理优先（高于下方苹果直连 / +.cn）
     'services.googleapis.cn': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
     '+.googleapis.cn': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
     '+.gstatic.com': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
@@ -124,7 +114,7 @@ dns:
     'rule-set:AppleTV流媒体': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
     'rule-set:苹果智能AI': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
 
-    # 国内及连通性检测
+    # 国内探活与冲突检测（优先于下方 IP归属地检测）
     'captive.apple.com': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     '+.msftconnecttest.com': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     '+.msftncsi.com': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
@@ -133,12 +123,12 @@ dns:
     '+.ipip.net': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     '+.cip.cc': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
 
-    # 海外 IP 检测与测速（仅保留规则集未收录域名及核心规则集；其余海外域默认走上方 nameserver）
+    # 海外测速与 IP 检测
     '+.skk.moe': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
     'rule-set:IP归属地检测': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
     'rule-set:网速测试服务': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
 
-    # 非 .cn 国内补充（仅保留未收录于 cn.mrs 的特例；已收录项交由下方直连规则集处理）
+    # 非 .cn 国内特例（cn.mrs 未收录）
     '+.115cdn.org': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     'international-gfe.download.nvidia.com': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     '+.quickconnect.to': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
@@ -155,13 +145,9 @@ dns:
     'rule-set:微软服务域名': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     'rule-set:BT下载Tracker': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
 
-# ------------------------------------------------------------------------------
-# 4. 远程规则集（共 31 项，29 项为二进制 .mrs Radix Trie）
-# 说明：更新周期按 86400s（1天）~ 1209600s（14天）错峰分布，相邻规则间隔 >= 8 小时，
-# 避免移动端同一时刻批量拉取引发更新超时或额外电量消耗。
-# ------------------------------------------------------------------------------
+# 4. 远程规则集（31 项 · 29 项 .mrs · 错峰间隔 >= 8h 防并发超时）
 rule-providers:
-  # 通用检测（含 IP/ASN 检测站点）
+  # IP/ASN 检测
   IP归属地检测:
     type: http
     behavior: domain
@@ -170,7 +156,7 @@ rule-providers:
     path: ./ruleset/geosite_ip_geo_detect.mrs
     interval: 806400
 
-  # Sukka 规则集（仅保留无可替代的进程/学术直连与 AI 实时语音 CIDR，后置执行）
+  # Sukka 补充（无 .mrs 替代，后置执行）
   Sukka直连规则:
     type: http
     behavior: classical
@@ -186,7 +172,7 @@ rule-providers:
     path: ./ruleset/sukkaw_ai_ip.txt
     interval: 172800
 
-  # MetaCubeX 官方规则库 & 秋风去广告（二进制 .mrs 字典树，O(L) 极速匹配）
+  # .mrs 二进制字典树（国内 / 广告 / 业务）
   苹果国内CDN:
     type: http
     behavior: domain
@@ -215,7 +201,6 @@ rule-providers:
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.mrs
     path: ./ruleset/geosite_ads.mrs
     interval: 129600
-  # 秋风广告规则（专注国内 App 开屏与广告 SDK）
   秋风去广告:
     type: http
     behavior: domain
@@ -385,12 +370,8 @@ rule-providers:
     path: ./ruleset/geoip_google.mrs
     interval: 864000
 
-# ------------------------------------------------------------------------------
-# 5. 机场节点接入区（母本保持空白以保护隐私）
-# ------------------------------------------------------------------------------
-# 方式 A（推荐）：保持母本纯洁，通过 Stash 覆写 (.stoverride) 在本地注入机场节点；
-#   开启 #SUBSCRIBED 自动更新时，节点配置不会被远程同步覆盖。
-# 方式 B：如需本地单独使用，可取消下方 proxy-providers 注释并填入订阅链接（切勿提交至公开仓库）。
+# 5. 机场节点接入（母本留空，切勿提交个人订阅）
+# 推荐：保持 proxies: []，通过 Stash 覆写 (.stoverride) 注入机场；本地直用可取消下方注释
 proxies: []
 
 # proxy-providers:
@@ -403,16 +384,11 @@ proxies: []
 #     headers:
 #       User-Agent: Stash
 
-# ------------------------------------------------------------------------------
-# 6. 策略组架构（共 24 组，支持「全自动长稳容灾」与「手动精准锁节点」无缝切换）
-# - 🚀 默认代理（总控）：默认走 🛡️ 自动容灾；手动切换到某地区或 📡 全部节点 后，常规出海、DNS 与 IP 检测同步切换不跑偏
-# - 🛡️ 自动容灾：聚合五大常用地区（tolerance: 50ms），避免小幅抖动频繁切换导致断流
-# - 🔒 非港容灾：专供 AI 与 TikTok 的跨区 fallback（首选台湾，仅当整区全挂才顺延日/新/美，绝不切香港防风控）
-# - 地区自动选优组：10 分钟自动延迟探测 + 10ms 容差 + 静默懒加载 + 屏蔽信息节点与 >=1.5x 高倍率节点
-# - 📡 全部节点：保留全量单节点并已接入所有业务组与总控，供随时手动锁定任意具体单节点
-# ------------------------------------------------------------------------------
+# 6. 策略组（共 24 组）
+# 🚀 默认代理：总控（默认 🛡️ 自动容灾，切区/单节点后常规出海与 DNS 同步生效）
+# 🛡️ 自动容灾 (50ms) · 🔒 非港容灾 (AI/TikTok 首选台湾防风控) · 地区组 (>=1.5x 过滤)
 proxy-groups:
-# === 核心总控、自动容灾与高频业务入口 ===
+# 核心总控与高频业务组
 - name: 🚀 默认代理
   type: select
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/1c8ae0d262993689702cd82156539246fa5b3c7d/icons/proxy.png
@@ -558,7 +534,7 @@ proxy-groups:
   - 🇺🇸 美国节点
   - 🌍 其它节点
   - 📡 全部节点
-# === 五大常用地区节点（自动选择最低延迟，屏蔽信息公告与 >=1.5x 高倍率节点） ===
+# 五大地区自动选优（10 分钟静默探测 · 屏蔽公告与 >=1.5x 高倍率节点）
 - name: 🇭🇰 香港节点
   type: url-test
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/1c8ae0d262993689702cd82156539246fa5b3c7d/icons/hk.png
@@ -614,7 +590,7 @@ proxy-groups:
   include-all-providers: true
   filter: '(?i)🇺🇸|美国|United\s?States|(^|[^a-zA-Z])USA?([^a-zA-Z]|$)'
   exclude-filter: '(?i)❌|禁止|更新订阅|自动选择|美国组|到期|剩余|流量|官网|套餐|重置|网址|失联|维护|故障|通知|试用|实验|高倍|(?:^|[^0-9.])(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)\s*(?:倍|x|×)|(?:^|[^a-z0-9])x\s*(?:1\.[5-9]|[2-9](?:\.[0-9]+)?|10)(?:$|[^0-9.])'
-# === 媒体、系统服务与低频兜底组 ===
+# 媒体、系统与兜底组
 - name: 📺 国外媒体
   type: select
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/1c8ae0d262993689702cd82156539246fa5b3c7d/icons/foreign_media.png
@@ -698,11 +674,9 @@ proxy-groups:
   proxies:
   - DIRECT
 
-# ------------------------------------------------------------------------------
-# 7. 分流规则漏斗（共 8 阶段，遵循「高频 O(L) 前置、低频与顺序扫描后置」原则）
-# ------------------------------------------------------------------------------
+# 7. 分流规则漏斗（8 阶段：高频 O(L) 前置，顺序扫描末置）
 rules:
-# 1. DNS 服务器直连 / 代理分流（优先放行基础解析请求）
+# 1. DNS 服务器直连 / 代理放行
 - IP-CIDR,8.8.8.8/32,🚀 默认代理,no-resolve
 - IP-CIDR,8.8.4.4/32,🚀 默认代理,no-resolve
 - IP-CIDR6,2001:4860:4860::8888/128,🚀 默认代理,no-resolve
@@ -728,7 +702,7 @@ rules:
 - DOMAIN,doh.pub,🎯 全球直连
 - DOMAIN,dns.pub,🎯 全球直连
 
-# 2. 局域网私有段、NTP 授时与 AI 语音实时信道例外（全 no-resolve 免二次 DNS）
+# 2. 局域网、NTP 与 AI 语音信道（全 no-resolve 免二次 DNS）
 - RULE-SET,局域网与私有域,🎯 全球直连
 - GEOIP,LAN,🎯 全球直连,no-resolve
 - IP-CIDR,0.0.0.0/8,🎯 全球直连,no-resolve
@@ -752,7 +726,7 @@ rules:
 - AND,((DOMAIN-SUFFIX,production.livekit.cloud),(DOMAIN-KEYWORD,chatgpt.)),🤖 AI服务
 - AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,AI语音IP段)),🤖 AI服务
 
-# 3. iCloud Private Relay 降级 / PCDN 拦截 / 去广告（.mrs 字典树首道拦截）
+# 3. iCloud Private Relay 降级 / PCDN / 去广告（.mrs 首道拦截）
 - AND,((DOMAIN-SUFFIX,apple-dns.net),(DOMAIN-KEYWORD,mask)),REJECT,no-track
 - DOMAIN-SUFFIX,mask.icloud.com,REJECT,no-track
 - DOMAIN-SUFFIX,mask-h2.icloud.com,REJECT,no-track
@@ -764,7 +738,7 @@ rules:
 - RULE-SET,秋风去广告,🚫 广告拦截
 - RULE-SET,全局广告规则,🚫 广告拦截
 
-# 4. WebRTC 防泄露（STUN + 5 项关键词拦截 + 含 turn 域名门控正则 + 单树 12 端口丢弃）
+# 4. WebRTC 防泄露（STUN + 关键词 + turn 门控正则 + 12 端口）
 - PROTOCOL,STUN,REJECT-DROP,no-track
 - DOMAIN-KEYWORD,stun,REJECT-DROP,no-track
 - DOMAIN-KEYWORD,coturn,REJECT-DROP,no-track
@@ -774,9 +748,7 @@ rules:
 - AND,((DOMAIN-KEYWORD,turn),(DOMAIN-REGEX,(^|\.)turn-?[0-9]+\.)),REJECT-DROP,no-track
 - OR,((DST-PORT,3478),(DST-PORT,19302),(DST-PORT,5349),(DST-PORT,3479),(DST-PORT,5348),(DST-PORT,19303),(DST-PORT,19304),(DST-PORT,19305),(DST-PORT,19306),(DST-PORT,19307),(DST-PORT,19308),(DST-PORT,19309)),REJECT-DROP,no-track
 
-# 5. 系统探测、非 .cn 国内直连与 QUIC HTTP/3 阻断
-# 注：QUIC 规则首项即判断 NETWORK==UDP，90%+ TCP 连接在 ~2ns 内短路跳过；
-# 同时拦截 YouTube/TikTok/Google 等海外 UDP:443 强制回落 HTTP/2 over TCP，并豁免国内域名/IP。
+# 5. 系统探活、国内直连特例与 QUIC 拦截（海外 UDP/443 回落 TCP，豁免国内）
 - DOMAIN,captive.apple.com,🎯 全球直连
 - DOMAIN-SUFFIX,msftconnecttest.com,🎯 全球直连
 - DOMAIN-SUFFIX,msftncsi.com,🎯 全球直连
@@ -793,7 +765,7 @@ rules:
 - DOMAIN,international-gfe.download.nvidia.com,🎯 全球直连
 - AND,((NETWORK,UDP),(DST-PORT,443),(NOT,((OR,((RULE-SET,中国大陆域名),(RULE-SET,中国大陆IP段,no-resolve),(GEOIP,CN,no-resolve)))))),REJECT,no-track
 
-# 6. 高频海外服务分流（纯 O(L) 字典树 + 内联 8 条独有 AI 域名 + 精确特例，零顺序扫描阻塞）
+# 6. 高频海外业务（O(L) .mrs + 8 条独有 AI + 流媒体）
 - DOMAIN,www.bing.com,🚀 默认代理
 - DOMAIN-SUFFIX,copilot.microsoft.com,🤖 AI服务
 - DOMAIN,steamcommunity.com,🚀 默认代理
@@ -846,9 +818,7 @@ rules:
 - RULE-SET,常见代理域名,🚀 默认代理
 - RULE-SET,苹果服务域名,🍎 苹果服务
 
-# 7. 中国大陆核心直连与低频补充
-# 说明：中国大陆域名 (cn.mrs) 在此提前截断 80%+ 国内流量，使其免于进入后方的国际游戏、
-# 微软服务（含国内微软 CDN）、IP 检测特例与仅剩的 1 个非 IP classical 顺序扫描规则集（Sukka直连规则）。
+# 7. 中国大陆核心直连与补充（cn.mrs 提前截断 80%+ 国内流量）
 - RULE-SET,中国大陆域名,🎯 全球直连
 - RULE-SET,国际游戏平台,🎮 游戏平台
 - RULE-SET,微软服务域名,🎯 全球直连
@@ -858,7 +828,7 @@ rules:
 - RULE-SET,IP归属地检测,🚀 默认代理
 - RULE-SET,Sukka直连规则,🎯 全球直连
 
-# 8. 兜底分流（国外流媒体合集 -> .mrs IP 段均强制 no-resolve -> GEOIP -> AI 语音 CIDR 顺序扫描 -> MATCH）
+# 8. 兜底分流（流媒体 -> .mrs IP(no-resolve) -> GEOIP,CN -> AI 语音 CIDR -> MATCH）
 - RULE-SET,国外流媒体合集,📺 国外媒体
 - RULE-SET,TelegramIP段,💬 即时通讯,no-resolve
 - RULE-SET,谷歌服务IP段,🔍 谷歌服务,no-resolve
