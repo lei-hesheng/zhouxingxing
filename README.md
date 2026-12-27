@@ -6,7 +6,7 @@
 
 [![Client](https://img.shields.io/badge/Client-Stash-blue?style=flat-square)](https://stash.ws/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
-[![Rule Providers](https://img.shields.io/badge/Rule%20Providers-35%20(100%25%20.mrs)-orange?style=flat-square)](#六35-项远程规则集与错峰周期)
+[![Rule Providers](https://img.shields.io/badge/Rule%20Providers-36%20(100%25%20.mrs)-orange?style=flat-square)](#六36-项远程规则集与错峰周期)
 [![Proxy Groups](https://img.shields.io/badge/Proxy%20Groups-24-purple?style=flat-square)](#五24-个策略组架构说明)
 
 </div>
@@ -18,16 +18,16 @@
 `zhouxingxing` 是一个专为 **iOS 端 [Stash](https://stash.ws/)**（同时兼容 macOS / Apple 生态）设计的**低功耗、可长期 7×24 小时免人工干预稳定运行**的开源分流配置模板（**不含任何私人机场节点**）。配置内置全链路 DoH 加密解析与国内外 DNS 自动智能分流机制，在性能、续航功耗与隐私防泄露之间做了深度工程平衡：
 
 - **🚀 8 阶段规则引擎漏斗（100% 二进制 `.mrs` · 零 `classical` 解析）**
-  - 全部 `35` 项远程规则集 **100% 采用二进制 `.mrs` 格式**（`domain` Radix Trie $O(L)$ + `ipcidr` 有序区间二分查找 $O(\log N)$），将原 `5` 项 `classical` 开源文本/YAML 规则集（`43,100 B` / `1,217` 条规则）去重编译为 `6` 个纯二进制 `.mrs`（合计 `5,578 B`，体积直降 **`87.1%`**），彻底消除 YAML 解析、macOS 无效 `PROCESS-NAME`（`36` 条）、冗余 `IP-ASN`（已在 Stage 6 覆盖 Anthropic 前缀）与未门控通配符扫描，显著降低 iOS 50 MB NetworkExtension 内存占用并加速启动加载。
+  - 全部 `36` 项远程规则集 **100% 采用二进制 `.mrs` 格式**（`domain` Radix Trie $O(L)$ + `ipcidr` 有序区间二分查找 $O(\log N)$），将原 `5` 项 `classical` 开源文本/YAML 规则集（`43,100 B` / `1,217` 条规则）去重编译为 `6` 个纯二进制 `.mrs`（合计 `5,578 B`，体积直降 **`87.1%`**），彻底消除 YAML 解析、macOS 无效 `PROCESS-NAME`（`36` 条）、冗余 `IP-ASN`（已在 Stage 6 覆盖 Anthropic 前缀）与未门控通配符扫描，显著降低 iOS 50 MB NetworkExtension 内存占用并加速启动加载。
   - 通过 `中国大陆域名`（`cn.mrs`）在中段提前截断 80%+ 国内常见流量，绕开后方 `国际游戏平台`、`3` 条补充 IP 检测域名与 `Sukka直连规则`；`AI语音IP段`（`ai_voice_ip.mrs`，`2,305 B`）位于所有 `.mrs` IP 段与 `GEOIP,CN` 之后，日常流量零触发。
   - 彻底清除热路径上的独立 `DOMAIN-REGEX` 与裸 `DOMAIN-WILDCARD` / `DOMAIN-KEYWORD`，全部受限匹配均置入 `DOMAIN-SUFFIX` / `DOMAIN-KEYWORD` 门控 `AND` 条件中（如 `pull.yximgs.com`、`douyucdn.cn`、`qq.com`、`bilivideo.com`、`grammarly.io`、`turn`），99%+ 日常流量短路跳过。
 - **🔒 全天候 DNS / WebRTC / HTTPDNS / PCDN / DoT 旁路防泄露**
   - 启用 `Fake-IP` + `follow-rule: true`，内置 `dns.alidns.com`、`doh.pub` 与 `dns.pub` 静态 `hosts` 引导，杜绝加密 DNS 初始化死锁。
-  - 精细划分 `default-nameserver`、`proxy-server-nameserver`、海外 `nameserver` 与 `40` 条 `nameserver-policy`，配合 `54` 项 `fake-ip-filter` 跳过局域网、APNs 推送、iOS 时间同步 (`time-ios.apple.com`)、Apple OTA (`mesu`/`sw*`)、运营商 VoWiFi (`3gppnetwork.org`)、主流网银、NAS 与主机联机域名。
+  - 精细划分 `default-nameserver`、`proxy-server-nameserver`、海外 `nameserver` 与 `42` 条 `nameserver-policy`，配合 `63` 项 `fake-ip-filter`（含 `国内银行金融`、`gov.cn`、`12306.cn` 等）跳过局域网、APNs 推送、iOS 时间同步 (`time-ios.apple.com`)、Apple OTA (`mesu`/`sw*`)、运营商 VoWiFi (`3gppnetwork.org`)、主流银行政务券商、NAS 与主机联机域名。
   - Stage 3 集成融合去重版 `HTTPDNS拦截`（MetaCubeX + VirgilClyne `58` 域名 `.mrs`）+ `HTTPDNS拦截IP`（`28` CIDR 合并 `.mrs` + `no-resolve`）、`PCDN拦截`（`39` 域 `.mrs` + 4 条后缀门控通配符）与后台遥测 `遥测丢弃`（`30` 域 `.mrs` + `grammarly.io` 门控通配符 `REJECT-DROP,no-track`）；Stage 4 除全套 WebRTC 防泄露外同步合并阻断非局域网第三方 DoT/DoQ 旁路（`853` 端口），并在 Stage 2 先按端口 `3478/3479` 前置短路再精准豁免 Apple `17.0.0.0/8` 官方 FaceTime / Game Center STUN。
   - `QUIC`（`UDP/443`）规则将 `NETWORK == UDP` 放在首条件，90%+ TCP 连接在 ~2ns 内短路跳过，且自动豁免国内域名与国内 IP。
-- **🔋 35 项远程规则错峰更新（1 ~ 14 天）+ `4000ms` 快速容灾**
-  - 全部 `35` 个 `rule-providers` 的 `interval` 从 `86400s`（1 天）到 `1209600s`（14 天）按步长错峰分布，**任意两项更新间隔至少相差 `28800s`（8 小时）**，避免移动端并发拉取超时或电量突耗；`7` 个自动选优/容灾组均配置 `timeout: 4000` 加速死节点故障切换。
+- **🔋 36 项远程规则错峰更新（1 ~ 14 天）+ `4000ms` 快速容灾**
+  - 全部 `36` 个 `rule-providers` 的 `interval` 从 `86400s`（1 天）到 `1209600s`（14 天）按步长错峰分布，**任意两项更新间隔至少相差 `28800s`（8 小时）**，避免移动端并发拉取超时或电量突耗；`7` 个自动选优/容灾组均配置 `timeout: 4000` 加速死节点故障切换。
 - **🎯 隐私安全与自动/手动双轨选路**
   - 仓库母本保持 `proxies: []` 纯净结构；全部地区节点组均开启 `include-all-proxies: true` 与 `include-all-providers: true`，并内置公告/无效条目正则过滤；五大常用地区自动选优组（`url-test`，`10 分钟`静默懒加载、`10ms` 容差）额外自动过滤 `>=1.5x` 高倍率节点。
   - 顶层 `🚀 默认代理` 默认指向 `🛡️ 自动容灾`（`50ms` 容差防频繁断流）；同时新增专供 AI / TikTok 的 `🔒 非港容灾`（`type: fallback`），首选台湾正常时死守不跳 IP 防风控，整区故障才自动顺延日/新/美。
@@ -149,9 +149,9 @@ proxy-providers:
 
 ---
 
-## 六、35 项远程规则集与错峰周期
+## 六、36 项远程规则集与错峰周期
 
-所有规则集最小更新时间差为 **`28800s`（8 小时）**，分布区间为 **1 天 ~ 14 天**（**全部 `35` 项均为 `.mrs` 二进制格式，0 项 `classical` 规则集**）：
+所有规则集最小更新时间差为 **`28800s`（8 小时）**，分布区间为 **1 天 ~ 14 天**（**全部 `36` 项均为 `.mrs` 二进制格式，0 项 `classical` 规则集**）：
 
 | 规则集名称 | 上游来源 | 格式 / 行为 | 更新周期 | 主要用途 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -187,6 +187,7 @@ proxy-providers:
 | `苹果智能AI` | MetaCubeX | `domain` / `mrs` | `950400s` (11 天) | Apple Intelligence 相关 AI 服务域名 |
 | `HTTPDNS拦截IP` | VirgilClyne（编译 `.mrs`） | `ipcidr` / `mrs` | `979200s` (11.3 天) | `28` 条 HTTPDNS 直连 IPv4/IPv6 CIDR 二分拦截（`188 B`，带 `no-resolve`） |
 | `AppleTV流媒体` | MetaCubeX | `domain` / `mrs` | `1008000s` (11.7 天) | Apple TV+ 流媒体相关域名 |
+| `国内银行金融` | MetaCubeX (`category-bank-cn`) | `domain` / `mrs` | `1036800s` (12 天) | `140` 家国内主流银行/银联/支付域名直连并跳过 Fake-IP，防金融 App 检测 |
 | `BT下载Tracker` | MetaCubeX | `domain` / `mrs` | `1065600s` (12.3 天) | 公共 BT Tracker 列表直连（避免 P2P 耗尽机场流量） |
 | `NTP授时服务` | MetaCubeX | `domain` / `mrs` | `1123200s` (13 天) | 系统时钟同步服务器直连 |
 | `局域网与私有域` | MetaCubeX | `domain` / `mrs` | `1209600s` (14 天) | 内网及私有域名快速放行 |
@@ -214,8 +215,8 @@ proxy-providers:
 
 本配置模板的规则体系、矢量图标资产与工程参考得益于以下优秀的开源项目与维护者，特此致谢：
 
-### 1. 规则与分流数据上游（35 项 `.mrs` `rule-providers`）
-- **[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)** — 提供 `28` 项官方直连 `.mrs` 规则集及 `httpdns.list` 域名源（与 VirgilClyne HTTPDNS 合并去重为 `mrs/httpdns.mrs`）
+### 1. 规则与分流数据上游（36 项 `.mrs` `rule-providers`）
+- **[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)** — 提供 `29` 项官方直连 `.mrs` 规则集及 `httpdns.list` 域名源（与 VirgilClyne HTTPDNS 合并去重为 `mrs/httpdns.mrs`）
 - **[Sukka Ruleset (`ruleset.skk.moe`)](https://ruleset.skk.moe/)** / **[SukkaW/Surge](https://github.com/SukkaW/Surge)** — 提供 `PCDN拦截`（`reject-no-drop`）、`遥测丢弃`（`reject-drop`）、`Sukka直连规则`、`AI语音IP段` 与独立 AI 域名补充参考
 - **[VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries)** — 提供 `HTTPDNS拦截`（`HTTPDNS.Block.yaml`），阻断常见 App 绕过 DNS 直连解析的行为
 - **[TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)** — 提供高精准度「秋风去广告」`.mrs` 规则，专注拦截国内常用 App 开屏广告与内置追踪 SDK

@@ -2,6 +2,12 @@
 
 本项目重要架构与配置演进记录（依据 GitHub 提交历史整理）。
 
+## [国内银行金融与政务直连防检测加固] - 2026-12-27
+
+### Added & Changed
+- **新增 `国内银行金融` 二进制规则集（`35` → `36` 项 `100% .mrs`，错峰 `1036800s`）**：引入 `MetaCubeX/category-bank-cn.mrs`（`1,197 B`，涵盖 `140` 个国内银行与银联支付域名），同步接入 `fake-ip-filter`、`nameserver-policy` 与 Stage 5 `🎯 全球直连`（并清理原内联重复的 `95516.com`、`cmbchina.com`、`cmbimg.com`）。
+- **补齐政务/铁路/平安/第三方支付/券商 `fake-ip-filter`**：补充 `+.gov.cn`、`+.12306.cn`、`+.pingan.com`、`+.pingan.com.cn`、`+.95599.cn`、`+.95559.com`、`+.jdpay.com`、`+.yeepay.com`、`+.lakala.com`、`+.eastmoney.com`、`+.10jqka.com.cn` 返回真实国内 IP 并直连放行，避免金融与政务 App 检测到 `198.18.x.x` Fake-IP。
+
 ## [24h 节点筛选防漏与高倍率精确过滤加固] - 2026-12-27
 
 ### Fixed
