@@ -51,12 +51,10 @@ dns:
     - https://223.6.6.6/dns-query
     - https://doh.pub/dns-query
 
-  # 海外默认 DNS（经代理出口）
+  # 海外默认 DNS（双异构 DoH 精简并发与指纹特征，经代理出口）
   nameserver:
-    - https://8.8.8.8/dns-query
     - https://1.1.1.1/dns-query
-    - https://8.8.4.4/dns-query
-    - https://1.0.0.1/dns-query
+    - https://8.8.8.8/dns-query
 
   # 跳过 Fake-IP 返回真实 IP（局域网/推送/时间/OTA/VoWiFi/网银/NAS/联机/Tracker）
   fake-ip-filter:
@@ -751,6 +749,8 @@ rules:
 - IP-CIDR6,2606:4700:4700::1001/128,🚀 默认代理,no-resolve
 - DOMAIN,cloudflare-dns.com,🚀 默认代理
 - DOMAIN,one.one.one.one,🚀 默认代理
+# 拦截 App 硬编码直连国内公共 53 端口明文 DNS 旁路（保留 443 DoH 与局域网/公共 Wi-Fi 网关 53 探活）
+- AND,((DST-PORT,53),(OR,((IP-CIDR,223.5.5.5/32,no-resolve),(IP-CIDR,223.6.6.6/32,no-resolve),(IP-CIDR,119.29.29.29/32,no-resolve),(IP-CIDR,119.28.28.28/32,no-resolve),(IP-CIDR,1.12.12.12/32,no-resolve),(IP-CIDR,120.53.53.53/32,no-resolve),(IP-CIDR,114.114.114.114/32,no-resolve),(IP-CIDR,114.114.115.115/32,no-resolve),(IP-CIDR,180.76.76.76/32,no-resolve)))),REJECT-DROP,no-track
 - IP-CIDR,223.5.5.5/32,🎯 全球直连,no-resolve
 - IP-CIDR,223.6.6.6/32,🎯 全球直连,no-resolve
 - IP-CIDR6,2400:3200::1/128,🎯 全球直连,no-resolve
@@ -787,7 +787,7 @@ rules:
 - DOMAIN-SUFFIX,chatgpt.livekit.cloud,🤖 AI服务
 - DOMAIN-SUFFIX,chatgpt.turn.livekit.cloud,🤖 AI服务
 - AND,((DOMAIN-SUFFIX,production.livekit.cloud),(DOMAIN-KEYWORD,chatgpt.)),🤖 AI服务
-- AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,AI语音IP段)),🤖 AI服务
+- AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,AI语音IP段,no-resolve)),🤖 AI服务
 # 豁免 Apple FaceTime / Game Center 官方 STUN（端口前置短路，避免无谓 IP 核验）
 - AND,((NETWORK,UDP),(OR,((DST-PORT,3478),(DST-PORT,3479))),(IP-CIDR,17.0.0.0/8,no-resolve)),🎯 全球直连
 

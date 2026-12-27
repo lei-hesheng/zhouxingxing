@@ -202,7 +202,7 @@ proxy-providers:
    - **手动全球切换**：在顶层 `🚀 默认代理` 直接选择目标地区，或选 `📡 全部节点` 并在 `📡 全部节点` 中锁定某颗单节点（包括高倍率节点），常规出海、DNS 与 IP 检测站会同步生效。
    - **单独为某个业务指定**：进入 `🤖 AI服务`、`▶️ YouTube`、`💬 即时通讯` 等任意业务组，均可单独切地区、选 `🌍 其它节点` 或切入 `📡 全部节点`。切组后若浏览同一已打开网页，建议断开旧连接或稍等重开以免浏览器复用旧长连接。
 3. **为什么 `dns.nameserver-policy` 里没有列所有海外域名，海外域名会不会 DNS 泄露？**
-   不会。配置开启了 `follow-rule: true`，且默认 `nameserver` 已设为海外 DoH（`8.8.8.8` / `1.1.1.1`）。除 `nameserver-policy` 中显式匹配到的国内规则集和直连补充域名使用国内 DoH 外，其余走代理分流的域名均通过海外 DoH 解析。
+   不会。配置开启了 `enhanced-mode: fake-ip` 与 `follow-rule: true`，且默认 `nameserver` 为双异构海外 DoH（`1.1.1.1` / `8.8.8.8`）：所有未命中 `fake-ip-filter` 的海外域名会直接返回 Fake-IP，并将**域名本身交由实际命中的出口节点远端解析**（真正“DNS 跟着节点走”）；同时 Stage 1 已拦截国内公共 DNS（`114`/`223`/`119` 等）`53` 端口明文旁路，Stage 3/4 拦截 HTTPDNS 与 `853` DoT/DoQ，防止 App 绕过 Stash 偷跑本地解析。
 4. **打开国内网银、群晖 QuickConnect 或 ToDesk 会受 Fake-IP 影响吗？**
    `fake-ip-filter` 与 `nameserver-policy`、`rules` 已同步加入微信/支付宝/银联、三大运营商认证、115、ToDesk、Synology、UGREEN 等常见非 `.cn` 国内域名，直接返回真实 IP 并直连放行。
 5. **为什么「巴哈姆特动画疯」走 `📺 国外媒体` 而不直接写死 `🇹🇼 台湾节点`？**
