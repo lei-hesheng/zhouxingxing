@@ -2,6 +2,23 @@
 
 本项目重要架构与配置演进记录（依据 GitHub 提交历史整理）。
 
+## [100% 二进制 `.mrs` 编译与内存/加载全量优化] 消除全量 `classical` 规则集 - 2026-12-27
+
+### Changed
+- **全量规则集 100% 二进制 `.mrs` 化（`0` 项 `classical` 规则集，体积直降 `87.1%`）**：
+  - 将此前全部 `5` 项文本/YAML `classical` 开源规则集（`43,100 B` / `1,217` 条顺序规则）编译去重为 `6` 枚二进制 `MRSv1` 文件存放于 `mrs/`（合计 `5,578 B`，`35/35 = 100%` `.mrs`），并严格保持全部 `35` 项错峰更新间隔 `>= 28800s`（新增 `HTTPDNS拦截IP` 落于空闲槽位 `979200s`）：
+    - `mrs/httpdns.mrs`（`869 B`，`domain`）：合并 MetaCubeX `httpdns`（`49` 条）与 VirgilClyne `HTTPDNS.Block.yaml`（`36` 条）共 `58` 条唯一 HTTPDNS 域名，消除 YAML 解析器开销。
+    - `mrs/httpdns_ip.mrs`（`188 B`，`ipcidr`）：合并 VirgilClyne `28` 条 HTTPDNS 直连 IPv4/IPv6 为 `26` 个有序区间，挂载 `,no-resolve` 跳过纯域名请求。
+    - `mrs/pcdn.mrs`（`476 B`，`domain`）：剔除已被 `秋风去广告` / `全局广告规则` 覆盖的 `2` 条域名，将剩余 `39` 条纯域名编译为 Radix Trie。
+    - `mrs/telemetry.mrs`（`443 B`，`domain`）：将 `30` 条遥测纯域名编译为 Radix Trie（仍走 `REJECT-DROP,no-track`）。
+    - `mrs/sukka_direct.mrs`（`1,297 B`，`domain`）：剔除 iOS 沙盒完全无效的 `36` 条 macOS `PROCESS-NAME` 及 `38` 条已被前置 `.mrs` 覆盖的域名，保留 `135` 条唯一补充直连域名。
+    - `mrs/ai_voice_ip.mrs`（`2,305 B`，`ipcidr`）：将 `853` 条 `/32` IPv4 合并压缩为 `847` 个有序区间（由 `31,282 B` 降为 `2,305 B`，`-92.6%`），同时移除已被 Stage 6 Anthropic CIDR（`160.79.104.0/21` 与 `2607:6bc0::/32`）覆盖的 `IP-ASN,399358`，避免 Stage 8 触发 GeoIP-ASN 库查询。
+- **热路径条件门控与短路排序优化**：
+  - 将 PCDN 与遥测残留的 `2` 条 `DOMAIN-KEYWORD` 与 `8` 条 `DOMAIN-WILDCARD` 全部收口至 `DOMAIN-SUFFIX` 门控 `AND` 规则内（`pull.yximgs.com`、`douyucdn.cn`、`qq.com`、`bilivideo.com`、`grammarly.io`），99%+ 日常流量经 $O(1)$ 后缀判定直接短路跳过；将 Sukka `9` 条学术关键词收敛为 Stage 7 单条 `OR` 规则（位于 `cn.mrs` 截断之后）。
+  - 优化 Stage 2 Apple FaceTime/Game Center STUN 豁免规则条件顺序，将 `(OR,((DST-PORT,3478),(DST-PORT,3479)))` 提前至 `(IP-CIDR,17.0.0.0/8,no-resolve)` 之前，非 STUN UDP 流量在端口比较即刻短路。
+- **GitHub Actions 全自动云端同步**：
+  - 新增 `scripts/build_mrs_rulesets.py` 与 `.github/workflows/update-mrs.yml`（每周日定时 + 支持手动触发），自动同步上游并重编 `mrs/*.mrs` 推送至 `main`；若上游新增无法编译进 `.mrs` 的通配符/关键词规则则会发出告警提示。
+
 ## [24h 全天候抗泄露与后台稳定性加固] HTTPDNS / PCDN / 遥测 / iOS 系统通道防护 - 2026-12-27
 
 ### Added & Changed

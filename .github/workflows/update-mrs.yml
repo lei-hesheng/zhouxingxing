@@ -1,0 +1,48 @@
+name: Update Binary MRS Rulesets
+
+on:
+  schedule:
+    - cron: "17 4 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-mrs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Ensure zstd support
+        run: python -c "from compression import zstd" 2>/dev/null || pip install zstandard
+
+      - name: Rebuild binary MRS rulesets
+        run: python scripts/build_mrs_rulesets.py --summary-file /tmp/mrs_summary.md --residual-flag /tmp/mrs_residuals.txt
+
+      - name: Commit and push updated MRS files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain mrs/)" ]; then
+            git add mrs/*.mrs
+            git commit -m "chore(mrs): sync and recompile binary .mrs rulesets"
+            git push
+          else
+            echo "No MRS changes detected."
+          fi
+
+      - name: Publish summary and check new non-MRS rules
+        run: |
+          cat /tmp/mrs_summary.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "$(cat /tmp/mrs_residuals.txt)" != "OK" ]; then
+            echo "::warning::New upstream non-MRS rules detected; update zhouxingxing.yaml inline gates."
+            cat /tmp/mrs_residuals.txt
+            exit 1
+          fi

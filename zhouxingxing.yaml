@@ -169,7 +169,7 @@ dns:
     'rule-set:微软服务域名': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     'rule-set:BT下载Tracker': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
 
-# 4. 远程规则集（34 项 · 29 项 .mrs · 错峰间隔 >= 8h 防并发超时）
+# 4. 远程规则集（35 项全量 .mrs · 错峰间隔 >= 8h 防并发超时）
 rule-providers:
   # IP/ASN 检测
   IP归属地检测:
@@ -180,43 +180,50 @@ rule-providers:
     path: ./ruleset/geosite_ip_geo_detect.mrs
     interval: 806400
 
-  # HTTPDNS / PCDN / 遥测轻量拦截补充（共 145 条，拦截 App 绕过 DNS 与后台重试耗电）
+  # HTTPDNS / PCDN / 遥测二进制 .mrs 拦截（已去重编译，消除 classical 解析与线性扫描）
   HTTPDNS拦截:
     type: http
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/HTTPDNS.Block.yaml
-    path: ./ruleset/virgilclyne_httpdns_block.yaml
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/httpdns.mrs
+    path: ./ruleset/zhouxingxing_httpdns.mrs
     interval: 201600
+  HTTPDNS拦截IP:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/httpdns_ip.mrs
+    path: ./ruleset/zhouxingxing_httpdns_ip.mrs
+    interval: 979200
   PCDN拦截:
     type: http
-    behavior: classical
-    format: text
-    url: https://ruleset.skk.moe/Clash/non_ip/reject-no-drop.txt
-    path: ./ruleset/sukkaw_pcdn_reject.txt
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/pcdn.mrs
+    path: ./ruleset/zhouxingxing_pcdn.mrs
     interval: 316800
   遥测丢弃:
     type: http
-    behavior: classical
-    format: text
-    url: https://ruleset.skk.moe/Clash/non_ip/reject-drop.txt
-    path: ./ruleset/sukkaw_telemetry_drop.txt
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/telemetry.mrs
+    path: ./ruleset/zhouxingxing_telemetry.mrs
     interval: 921600
 
-  # Sukka 补充（无 .mrs 替代，后置执行）
+  # Sukka 精简编译 .mrs（已剔除 iOS 无效进程规则、重复域与冗余 ASN，后置执行）
   Sukka直连规则:
     type: http
-    behavior: classical
-    format: text
-    url: https://ruleset.skk.moe/Clash/non_ip/direct.txt
-    path: ./ruleset/sukkaw_direct.txt
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/sukka_direct.mrs
+    path: ./ruleset/zhouxingxing_sukka_direct.mrs
     interval: 259200
   AI语音IP段:
     type: http
-    behavior: classical
-    format: text
-    url: https://ruleset.skk.moe/Clash/ip/ai.txt
-    path: ./ruleset/sukkaw_ai_ip.txt
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/ai_voice_ip.mrs
+    path: ./ruleset/zhouxingxing_ai_voice_ip.mrs
     interval: 172800
 
   # .mrs 二进制字典树（国内 / 广告 / 业务）
@@ -781,19 +788,25 @@ rules:
 - DOMAIN-SUFFIX,chatgpt.turn.livekit.cloud,🤖 AI服务
 - AND,((DOMAIN-SUFFIX,production.livekit.cloud),(DOMAIN-KEYWORD,chatgpt.)),🤖 AI服务
 - AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,AI语音IP段)),🤖 AI服务
-# 豁免 Apple FaceTime / Game Center 官方 STUN，避免被下方 WebRTC 阻断误伤
-- AND,((NETWORK,UDP),(IP-CIDR,17.0.0.0/8,no-resolve),(OR,((DST-PORT,3478),(DST-PORT,3479)))),🎯 全球直连
+# 豁免 Apple FaceTime / Game Center 官方 STUN（端口前置短路，避免无谓 IP 核验）
+- AND,((NETWORK,UDP),(OR,((DST-PORT,3478),(DST-PORT,3479))),(IP-CIDR,17.0.0.0/8,no-resolve)),🎯 全球直连
 
-# 3. iCloud Private Relay 降级 / 去广告 / HTTPDNS / PCDN / 遥测拦截（.mrs 前置）
+# 3. iCloud Private Relay 降级 / 去广告 / HTTPDNS / PCDN / 遥测拦截（100% .mrs + 门控通配符）
 - AND,((DOMAIN-SUFFIX,apple-dns.net),(DOMAIN-KEYWORD,mask)),REJECT,no-track
 - DOMAIN-SUFFIX,mask.icloud.com,REJECT,no-track
 - DOMAIN-SUFFIX,mask-h2.icloud.com,REJECT,no-track
 - DOMAIN-SUFFIX,mask-api.icloud.com,REJECT,no-track
 - RULE-SET,秋风去广告,🚫 广告拦截
 - RULE-SET,全局广告规则,🚫 广告拦截
-- RULE-SET,HTTPDNS拦截,🚫 广告拦截,no-resolve
+- RULE-SET,HTTPDNS拦截,🚫 广告拦截
+- RULE-SET,HTTPDNS拦截IP,🚫 广告拦截,no-resolve
 - RULE-SET,PCDN拦截,🚫 广告拦截
+- AND,((DOMAIN-SUFFIX,pull.yximgs.com),(OR,((DOMAIN-KEYWORD,-p2p-v2.pull.yximgs.com),(DOMAIN-KEYWORD,-p2p.pull.yximgs.com)))),🚫 广告拦截
+- AND,((DOMAIN-SUFFIX,douyucdn.cn),(OR,((DOMAIN-WILDCARD,dyp2p-*.douyucdn.cn),(DOMAIN-WILDCARD,p2p-*.douyucdn.cn),(DOMAIN-WILDCARD,p2pchunk-*.douyucdn.cn),(DOMAIN-WILDCARD,p2plive-*.douyucdn.cn),(DOMAIN-WILDCARD,stun*.douyucdn.cn)))),🚫 广告拦截
+- AND,((DOMAIN-SUFFIX,qq.com),(DOMAIN-WILDCARD,p2p*.qq.com)),🚫 广告拦截
+- AND,((DOMAIN-SUFFIX,bilivideo.com),(DOMAIN-WILDCARD,upos-sz-302*.bilivideo.com)),🚫 广告拦截
 - RULE-SET,遥测丢弃,REJECT-DROP,no-track
+- AND,((DOMAIN-SUFFIX,grammarly.io),(DOMAIN-WILDCARD,f-log*.grammarly.io)),REJECT-DROP,no-track
 
 # 4. WebRTC 防泄露与第三方 DoT/DoQ 旁路阻断（STUN + 关键词 + turn 门控正则 + 13 端口）
 - PROTOCOL,STUN,REJECT-DROP,no-track
@@ -888,6 +901,7 @@ rules:
 - DOMAIN-SUFFIX,ping.pe,🚀 默认代理
 - RULE-SET,IP归属地检测,🚀 默认代理
 - RULE-SET,Sukka直连规则,🎯 全球直连
+- OR,((DOMAIN-KEYWORD,cnki.net),(DOMAIN-KEYWORD,deepdyve),(DOMAIN-KEYWORD,els-cdn),(DOMAIN-KEYWORD,elsevier),(DOMAIN-KEYWORD,pkulaw),(DOMAIN-KEYWORD,readcube),(DOMAIN-KEYWORD,sciencedirect),(DOMAIN-KEYWORD,wanfangdata),(DOMAIN-KEYWORD,westlawchina)),🎯 全球直连
 
 # 8. 兜底分流（流媒体 -> .mrs IP(no-resolve) -> GEOIP,CN -> AI 语音 CIDR -> MATCH）
 - RULE-SET,国外流媒体合集,📺 国外媒体
