@@ -135,7 +135,7 @@ proxy-providers:
 | `🇯🇵 日本节点` | `url-test` | `interval: 600s` · `timeout: 4000ms` · `tolerance: 10ms` · `lazy: true` | 自动选优日本节点，屏蔽公告信息及 `>=1.5x` 高倍率节点 |
 | `🇹🇼 台湾节点` | `url-test` | `interval: 600s` · `timeout: 4000ms` · `tolerance: 10ms` · `lazy: true` | 自动选优台湾/台北/新北节点，屏蔽公告信息及 `>=1.5x` 高倍率节点 |
 | `🇺🇸 美国节点` | `url-test` | `interval: 600s` · `timeout: 4000ms` · `tolerance: 10ms` · `lazy: true` | 自动选优美国节点，屏蔽公告信息及 `>=1.5x` 高倍率节点 |
-| `📺 国外媒体` | `select` | 手选（默认 `🚀 默认代理`，可独选各组与单节点） | 整合 Netflix、Disney+、HBO/Max、Prime Video、Spotify、Hulu、巴哈姆特、Apple TV+ 等 |
+| `📺 国外媒体` | `select` | 手选（默认 `🚀 默认代理`，可独选各组与单节点） | 整合 Netflix、Disney+、HBO/Max、Prime Video、Spotify、Hulu、巴哈姆特（需看动画疯时可在组内切换 `🇹🇼 台湾节点`）、Apple TV+ 等 |
 | `🍎 苹果服务` | `select` | 手选（默认直连，支持切换总控/容灾/地区/单节点） | Apple 国际与商店非 CDN 核心域名（`苹果国内CDN` 已先行直连；`push.apple.com` 已跳过 Fake-IP） |
 | `🎮 游戏平台` | `select` | 手选（默认直连，支持切换总控/容灾/地区/单节点） | Steam / Epic / Xbox / PlayStation 等海外游戏商店与联机（已先行跳过 CN 游戏域名） |
 | `🏎️ 测速工具` | `select` | 手选（默认 `🚀 默认代理`，支持直连与单节点） | Speedtest、Fast.com、Cloudflare Speedtest 等 |
@@ -201,6 +201,8 @@ proxy-providers:
    不会。配置开启了 `follow-rule: true`，且默认 `nameserver` 已设为海外 DoH（`8.8.8.8` / `1.1.1.1`）。除 `nameserver-policy` 中显式匹配到的国内规则集和直连补充域名使用国内 DoH 外，其余走代理分流的域名均通过海外 DoH 解析。
 4. **打开国内网银、群晖 QuickConnect 或 ToDesk 会受 Fake-IP 影响吗？**
    `fake-ip-filter` 与 `nameserver-policy`、`rules` 已同步加入微信/支付宝/银联、三大运营商认证、115、ToDesk、Synology、UGREEN 等常见非 `.cn` 国内域名，直接返回真实 IP 并直连放行。
+5. **为什么「巴哈姆特动画疯」走 `📺 国外媒体` 而不直接写死 `🇹🇼 台湾节点`？**
+   Stage 6 中的 `bahamut.com.tw` / `gamer.com.tw` 等 `5` 条规则刻意保留在 `📺 国外媒体`（其默认第 1 顺位是 `🚀 默认代理`），是为了保持你在 `📺 国外媒体` 内统一手动选节点及故障兜底的能力——如果直接写死 `🇹🇼 台湾节点`，虽然免切组但台湾节点全挂或想手工切节点时会失去灵活性。平时观看动画疯只需在 `📺 国外媒体` 中点选 `🇹🇼 台湾节点`；若确认无需手动切区，也可按配置中该段前置注释提示直接将那 5 行策略改为 `🇹🇼 台湾节点`。
 
 ---
 

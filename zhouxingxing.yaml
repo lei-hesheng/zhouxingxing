@@ -865,6 +865,7 @@ rules:
 - DOMAIN-SUFFIX,nflximg.net,📺 国外媒体
 - DOMAIN-SUFFIX,nflxso.net,📺 国外媒体
 - DOMAIN-SUFFIX,nflxvideo.net,📺 国外媒体
+# 巴哈姆特动画疯保留走 📺 国外媒体 以便手动切区与容灾；若需始终直锁台湾可改为 🇹🇼 台湾节点
 - DOMAIN-SUFFIX,bahamut.com.tw,📺 国外媒体
 - DOMAIN-SUFFIX,bahamut.akamaized.net,📺 国外媒体
 - DOMAIN-SUFFIX,gamer.com.tw,📺 国外媒体
