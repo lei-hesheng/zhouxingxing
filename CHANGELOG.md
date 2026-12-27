@@ -2,6 +2,19 @@
 
 本项目重要架构与配置演进记录（依据 GitHub 提交历史整理）。
 
+## [无损精简与低内存优化] `.mrs` 升级、规则去重与 256px 矢量图标 - 2026-12-27
+
+### Changed
+- **图标内存直降 93.75%**：将 `icons/` 下全部 `24` 枚策略组图标由 `1024×1024` 改为纯矢量 SVG 直接光栅化的 `256×256` Retina RGBA PNG（固化于 Commit `1c8ae0d2`），磁盘体积由 `1082.3 KB` 降至 `243.7 KB`，Stash 客户端解码内存由 `96.0 MB` 降至 `6.0 MB`。
+- **`.mrs` 规则集升级与死规则清除（`32` → `31` 项，`.mrs` 占比 `29/31 = 93.5%`）**：
+  - 将 `苹果国内CDN` 从 `sukkaw/apple_cdn.txt`（`text`）替换为每日自动更新的 `MetaCubeX/apple-cn.mrs`（`missing=0` 完全覆盖）。
+  - 移除 `100%` 已被现有 `微软服务域名`（`microsoft.mrs`）包含且处于其后方的冗余 `微软国内CDN`（`sukkaw/microsoft_cdn.txt`，`classical`）。
+  - 将 `AI语音IP段`（`854` 行 `classical`）移至所有 `.mrs` IP 段与 `GEOIP,CN` 之后（实测零重合）。
+  - 保留 `MetaCubeX/cn.mrs`（经验证精简版 `cn-lite` 会漏掉 `kimi.ai`、`processon.com` 等国内非 `.cn` 域名）。
+- **配置规则与 DNS 策略无损瘦身（`42,895 B` → `37,813 B`）**：清理 `57` 条已被前置 `.mrs` 完全覆盖的重复内联规则（`20` 条 AI 规则、`24` 条 IP 检测、`4` 条测速、`1` 条 `ip.tool.lu`、`7` 条 `cn.mrs` 重叠国内域名等），移除 `3` 条重复 `fake-ip-filter` 与 `27` 条已由下方规则集或相同策略覆盖的 `nameserver-policy`（保留 `ip138`/`ipip`/`cip.cc` 等前置防冲突项），并通过 `51` 组对照测试证实零分流与 DNS 差异。
+
+---
+
 ## [24h 无人值守加固] 跨区 fallback、APNs 保活与 DoH 多活 - 2026-12-26
 
 ### Added & Changed

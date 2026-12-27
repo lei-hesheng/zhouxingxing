@@ -6,7 +6,7 @@
 
 [![Client](https://img.shields.io/badge/Client-Stash-blue?style=flat-square)](https://stash.ws/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
-[![Rule Providers](https://img.shields.io/badge/Rule%20Providers-32-orange?style=flat-square)](#六32-项远程规则集与错峰周期)
+[![Rule Providers](https://img.shields.io/badge/Rule%20Providers-31-orange?style=flat-square)](#六31-项远程规则集与错峰周期)
 [![Proxy Groups](https://img.shields.io/badge/Proxy%20Groups-24-purple?style=flat-square)](#五24-个策略组架构说明)
 
 </div>
@@ -18,16 +18,16 @@
 `zhouxingxing` 是一个专为 **iOS 端 [Stash](https://stash.ws/)**（同时兼容 macOS / Apple 生态）设计的**低功耗、可长期 7×24 小时免人工干预稳定运行**的开源分流配置模板（**不含任何私人机场节点**）。配置内置全链路 DoH 加密解析与国内外 DNS 自动智能分流机制，在性能、续航功耗与隐私防泄露之间做了深度工程平衡：
 
 - **🚀 8 阶段规则引擎漏斗（高命中 `O(L)` 前置）**
-  - 核心远程规则几乎全部采用二进制 `.mrs` Radix Trie 字典树（匹配复杂度 $O(L)$，仅与域名长度相关，与规则体量无关）。
-  - 通过 `中国大陆域名`（`cn.mrs`）在中段提前截断 80%+ 国内常见流量，绕开后方 `国际游戏平台`（规避约 269 个国内游戏域名误入代理）、`30` 条低频 IP 检测规则，以及仅剩的 `2` 个非 IP `classical` 顺序扫描规则集（`微软国内CDN`、`Sukka直连规则`）。
+  - `31` 项远程规则集中有 `29` 项采用二进制 `.mrs` Radix Trie 字典树（占比 `93.5%`，匹配复杂度 $O(L)$，仅与域名长度相关，与规则体量无关）。
+  - 通过 `中国大陆域名`（`cn.mrs`）在中段提前截断 80%+ 国内常见流量，绕开后方 `国际游戏平台`（规避约 269 个国内游戏域名误入代理）、`3` 条未收录补充 IP 检测域名，以及唯一 `1` 个非 IP `classical` 顺序扫描规则集（`Sukka直连规则`）；`AI语音IP段` 后置于所有 `.mrs` IP 段与 `GEOIP,CN` 之后，零重合且常规流量免触发扫描。
   - 彻底清除热路径上的独立 `DOMAIN-REGEX`，对必要场景改写为前缀后缀精确组合或受关键字门控的规则（如 `AND,((DOMAIN-KEYWORD,turn),(DOMAIN-REGEX,...))`），避免每个请求都触发正则回溯。
 - **🔒 DNS 与 WebRTC 全链路防泄露**
   - 启用 `Fake-IP` + `follow-rule: true`，内置 `dns.alidns.com` 与 `doh.pub` 的静态 `hosts` 引导解析，杜绝加密 DNS 初始化死锁。
-  - 精细划分 `default-nameserver`、`proxy-server-nameserver`、海外 `nameserver` 与 `64` 条 `nameserver-policy`，配合 `fake-ip-filter` 跳过网银、NAS、主机联机、Apple 推送与局域网域名。
+  - 精细划分 `default-nameserver`、`proxy-server-nameserver`、海外 `nameserver` 与 `37` 条无冗余 `nameserver-policy`，配合 `fake-ip-filter`（`40` 项）跳过网银、NAS、主机联机、Apple 推送与局域网域名。
   - WebRTC 采用 `PROTOCOL,STUN` + 5 项关键词预拦截 + `turn` 门控正则 + 单一扁平 12 端口 `REJECT-DROP,no-track` 阻断树，消除双倍端口 AST 开销与真实公网 IP 泄露。
   - `QUIC`（`UDP/443`）规则将 `NETWORK == UDP` 放在首条件，90%+ 的 TCP 连接在 ~2ns 内短路跳过；同时强制拦截 YouTube / TikTok / Google / AI / 流媒体的 `UDP/443` 使其回落至更稳定的 TCP HTTP/2，且对国内域名与国内 IP 自动豁免。
-- **🔋 32 项远程规则错峰更新（1 ~ 14 天）**
-  - 全部 `32` 个 `rule-providers` 的 `interval` 从 `86400s`（1 天）到 `1209600s`（14 天）按步长错峰分布，**任意两项更新间隔至少相差 `28800s`（8 小时）**，避免移动端后台集中拉取引发更新超时、失败（`503`）或电量突耗。
+- **🔋 31 项远程规则错峰更新（1 ~ 14 天）**
+  - 全部 `31` 个 `rule-providers` 的 `interval` 从 `86400s`（1 天）到 `1209600s`（14 天）按步长错峰分布，**任意两项更新间隔至少相差 `28800s`（8 小时）**，避免移动端后台集中拉取引发更新超时、失败（`503`）或电量突耗。
 - **🎯 隐私安全与自动/手动双轨选路**
   - 仓库母本保持 `proxies: []` 纯净结构；全部地区节点组均开启 `include-all-proxies: true` 与 `include-all-providers: true`，并内置公告/无效条目正则过滤；五大常用地区自动选优组（`url-test`，`10 分钟`静默懒加载、`10ms` 容差）额外自动过滤 `>=1.5x` 高倍率节点。
   - 顶层 `🚀 默认代理` 默认指向 `🛡️ 自动容灾`（`50ms` 容差防频繁断流）；同时新增专供 AI / TikTok 的 `🔒 非港容灾`（`type: fallback`），首选台湾正常时死守不跳 IP 防风控，整区故障才自动顺延日/新/美。
@@ -46,13 +46,13 @@ flowchart TD
     Stage4 -->|STUN / WebRTC| Drop1["REJECT-DROP (no-track)"]
     Stage4 -->|正常流量| Stage5["5. 系统探活 / 国内 Direct CDN / 非 .cn NAS & QUIC 阻断"]
     Stage5 -->|海外 UDP:443| RejectQ["QUIC REJECT (豁免国内域名/IP)"]
-    Stage5 -->|TCP 或 已放行| Stage6["6. 高频海外核心服务 (O(L) .mrs + 18 条内联 AI + 流媒体 + 测速)"]
+    Stage5 -->|TCP 或 已放行| Stage6["6. 高频海外核心服务 (O(L) .mrs + 8 条独有 AI + 流媒体)"]
     Stage6 -->|命中海外业务| Proxy["对应业务策略组"]
     Stage6 -->|未命中| Stage7CN["7a. 中国大陆域名 (cn.mrs O(L) 提前截断)"]
     Stage7CN -->|国内流量| Direct2["🎯 全球直连"]
-    Stage7CN -->|剩余流量| Stage7Tail["7b. 国际游戏 -> 微软服务 -> 30 条 IP 检测 -> 2 项 classical"]
+    Stage7CN -->|剩余流量| Stage7Tail["7b. 国际游戏 -> 微软服务 -> IP 检测 -> Sukka直连规则"]
     Stage7Tail -->|命中| TailPol["🎮 游戏 / 🚀 默认代理 / 🎯 直连"]
-    Stage7Tail -->|未命中| Stage8["8. 兜底: 国外流媒体 -> IP-CIDR(no-resolve) -> GEOIP,CN -> MATCH"]
+    Stage7Tail -->|未命中| Stage8["8. 兜底: 国外流媒体 -> .mrs IP段 -> GEOIP,CN -> AI语音IP段 -> MATCH"]
     Stage8 --> Final["🐟 漏网之鱼"]
 ```
 
@@ -63,7 +63,7 @@ flowchart TD
 ```text
 zhouxingxing/
 ├── zhouxingxing.yaml   # Stash 主配置母本（含 #SUBSCRIBED 首行与完整分段注释）
-├── icons/              # 24 个统一 1024×1024 纯矢量 iOS 连续圆角策略组图标（按 commit SHA 固化防旧缓存）
+├── icons/              # 24 个统一 256×256 纯矢量 iOS 连续圆角策略组图标（UI 解码内存仅 6 MB，按 commit SHA 固化防旧缓存）
 ├── README.md           # 项目说明文档、使用指南、策略组与规则集清单
 ├── CHANGELOG.md        # 配置与架构演进变更记录
 ├── LICENSE             # MIT 开源许可证
@@ -146,19 +146,18 @@ proxy-providers:
 
 ---
 
-## 六、32 项远程规则集与错峰周期
+## 六、31 项远程规则集与错峰周期
 
-所有规则集最小更新时间差为 **`28800s`（8 小时）**，分布区间为 **1 天 ~ 14 天**：
+所有规则集最小更新时间差为 **`28800s`（8 小时）**，分布区间为 **1 天 ~ 14 天**（其中 `29` 项为 `.mrs` 二进制字典树）：
 
 | 规则集名称 | 上游来源 | 格式 / 行为 | 更新周期 | 主要用途 |
 | :--- | :--- | :--- | :--- | :--- |
 | `秋风去广告` | AWAvenue | `domain` / `mrs` | `86400s` (1 天) | 拦截国内常用 App 开屏广告与内置广告 SDK |
 | `全局广告规则` | MetaCubeX | `domain` / `mrs` | `129600s` (1.5 天) | 全球通用广告与追踪域名拦截 |
-| `AI语音IP段` | Sukka | `classical` / `text` | `172800s` (2 天) | ChatGPT Voice 等实时语音底层 UDP CIDR |
+| `AI语音IP段` | Sukka | `classical` / `text` | `172800s` (2 天) | ChatGPT Voice 等实时语音底层 UDP CIDR（阶段 8 末位执行，与 CN/TG/Google 零重合） |
 | `AI国际域名` | MetaCubeX | `domain` / `mrs` | `230400s` (2.7 天) | 国际主流生成式 AI 域名 |
-| `Sukka直连规则` | Sukka | `classical` / `text` | `259200s` (3 天) | 高频 CDN 与国内服务补充直连（处于 `cn.mrs` 之后执行） |
-| `苹果国内CDN` | Sukka | `domain` / `text` | `288000s` (3.3 天) | Apple 国内分发节点高速直连 |
-| `微软国内CDN` | Sukka | `classical` / `text` | `316800s` (3.7 天) | 微软国内 CDN 补齐直连（处于 `cn.mrs` 之后执行） |
+| `Sukka直连规则` | Sukka | `classical` / `text` | `259200s` (3 天) | 高频进程名、学术数据库及国内补充直连（处于 `cn.mrs` 之后执行） |
+| `苹果国内CDN` | MetaCubeX (`apple-cn`) | `domain` / `mrs` | `288000s` (3.3 天) | Apple 国内分发节点高速直连（二进制 `.mrs` 自动同步） |
 | `常见代理域名` | MetaCubeX (`gfw`) | `domain` / `mrs` | `345600s` (4 天) | 常见受限海外域名（位于 `中国大陆域名` 之前保底代理） |
 | `中国大陆域名` | MetaCubeX (`cn`) | `domain` / `mrs` | `374400s` (4.3 天) | 核心国内域名集（中段提前截断 80%+ 流量） |
 | `中国大陆IP段` | MetaCubeX (`geoip/cn`) | `ipcidr` / `mrs` | `403200s` (4.7 天) | 国内 IP 段兜底直连与 QUIC 豁免（全 `no-resolve`） |
@@ -190,7 +189,7 @@ proxy-providers:
 ## 七、常见问题排查（FAQ）
 
 1. **为什么更新订阅后，Stash 里策略组的图标还是旧的？**
-   Stash 对同名图片 URL 有较强本地缓存；本仓库已将策略组 `icon` 地址绑定至固定 GitHub Commit Hash（如 `.../b60b33ca.../icons/...`）。如仍显示旧图，可在 Stash 设置中清理资源缓存并重新拉取配置文件。
+   Stash 对同名图片 URL 有较强本地缓存；本仓库已将策略组 `icon` 地址绑定至固定 GitHub Commit Hash（如 `.../1c8ae0d2.../icons/...`）。如仍显示旧图，可在 Stash 设置中清理资源缓存并重新拉取配置文件。
 2. **如何手动锁定指定单节点，或避免自动选到高倍率节点？**
    - **自动模式**：五个地区自动组（`url-test`，`tolerance: 10`）已自动排除 `>=1.5x` 高倍率节点；`🛡️ 自动容灾` 设置 `tolerance: 50` 防止频繁跨区切线。
    - **手动全球切换**：在顶层 `🚀 默认代理` 直接选择目标地区，或选 `📡 全部节点` 并在 `📡 全部节点` 中锁定某颗单节点（包括高倍率节点），常规出海、DNS 与 IP 检测站会同步生效。
@@ -206,12 +205,12 @@ proxy-providers:
 
 本配置模板的规则体系、矢量图标资产与工程参考得益于以下优秀的开源项目与维护者，特此致谢：
 
-### 1. 规则与分流数据上游（32 项 `rule-providers`）
-- **[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)** — 提供 `27` 项高效二进制 `.mrs` 字典树规则集（覆盖国内外域名与 IP 段、常见代理、国际业务、私有域及 NTP 等）
-- **[Sukka Ruleset (`ruleset.skk.moe`)](https://ruleset.skk.moe/)** / **[SukkaW/Surge](https://github.com/SukkaW/Surge)** — 提供 `苹果国内CDN`、`微软国内CDN`、`Sukka直连规则`、`AI语音IP段` 与独立 AI 域名补充参考
+### 1. 规则与分流数据上游（31 项 `rule-providers`）
+- **[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)** — 提供 `28` 项高效二进制 `.mrs` 字典树规则集（覆盖国内外域名与 IP 段、Apple CN CDN、常见代理、国际业务、私有域及 NTP 等）
+- **[Sukka Ruleset (`ruleset.skk.moe`)](https://ruleset.skk.moe/)** / **[SukkaW/Surge](https://github.com/SukkaW/Surge)** — 提供 `Sukka直连规则`（进程与学术补充）、`AI语音IP段` 与独立 AI 域名补充参考
 - **[TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)** — 提供高精准度「秋风去广告」`.mrs` 规则，专注拦截国内常用 App 开屏广告与内置追踪 SDK
 
-### 2. 策略组图标矢量资产上游（24 枚 `1024×1024` 图标）
+### 2. 策略组图标矢量资产上游（24 枚 `256×256` 图标）
 - **[simple-icons/simple-icons](https://github.com/simple-icons/simple-icons)** — 提供 Apple、OpenAI、YouTube、Instagram、TikTok、GitHub、Telegram、Steam、Speedtest 品牌标准矢量轮廓
 - **[devicons/devicon](https://github.com/devicons/devicon)** — 提供四色标准 Google `G` 矢量图形路径
 - **[lipis/flag-icons](https://github.com/lipis/flag-icons)** — 提供香港紫荆花、新加坡新月五星等标准地区矢量元素
@@ -220,7 +219,7 @@ proxy-providers:
 
 ### 3. 客户端生态与图标构建工具
 - **[Stash](https://stash.ws/)**（[官方文档](https://stash.wiki/)）— 提供 Apple 生态 `.mrs` 高效引擎、Fake-IP 分流及策略组运行支撑
-- **[RazrFalcon/resvg](https://github.com/RazrFalcon/resvg)**（`resvg-py`）、**[python-pillow/Pillow](https://github.com/python-pillow/Pillow)** 与 **[numpy/numpy](https://github.com/numpy/numpy)** — 支撑本项目生成全套 `1024×1024` 纯矢量连续圆角图标资源
+- **[RazrFalcon/resvg](https://github.com/RazrFalcon/resvg)**（`resvg-py`）、**[python-pillow/Pillow](https://github.com/python-pillow/Pillow)** 与 **[numpy/numpy](https://github.com/numpy/numpy)** — 支撑本项目从纯矢量 SVG 直接渲染全套 `256×256` Retina 连续圆角图标资源
 
 ### 免责声明
 
