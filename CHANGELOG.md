@@ -2,6 +2,22 @@
 
 本项目重要架构与配置演进记录（依据 GitHub 提交历史整理）。
 
+## [24h 全天候抗泄露与后台稳定性加固] HTTPDNS / PCDN / 遥测 / iOS 系统通道防护 - 2026-12-27
+
+### Added & Changed
+- **全天候防旁路与省电拦截（`31` → `34` 项错峰规则集，仍严格保持 `>= 8h` 间距）**：
+  - 引入 VirgilClyne `HTTPDNS拦截`（`HTTPDNS.Block.yaml`，`interval: 201600`，配 `,no-resolve`），拦截绕过 Fake-IP 与广告策略的 App 内置 HTTPDNS 请求。
+  - 引入 Sukka `PCDN拦截`（`reject-no-drop.txt`，`interval: 316800`）覆盖 `50` 条 PCDN 规则并移除原 `4` 条手动内联项，防止后台偷跑上行流量与耗电。
+  - 引入 Sukka `遥测丢弃`（`reject-drop.txt`，`interval: 921600`）直接走 `REJECT-DROP,no-track`，防止遥测 SDK 触发重试风暴。
+  - 在 Stage 4 扁平端口拦截树并入第三方 DoT/DoQ `853` 端口丢弃，防独立 SDK 旁路泄露。
+- **24h 移动端不断连与防误杀加固**：
+  - Stage 2 精准豁免 Apple `17.0.0.0/8` 官方 UDP `3478/3479`（FaceTime / Game Center STUN），避免被 Stage 4 全局 WebRTC 拦截误伤。
+  - 将 `+.push.apple.com`（APNs）、`time-ios.apple.com`（iOS 时间同步）与 `+.3gppnetwork.org`（运营商 VoWiFi/IMS）同步接入 `fake-ip-filter`、`nameserver-policy` 与 Stage 5 `🎯 全球直连`；`fake-ip-filter`（共 `54` 项）同时补齐 Apple OTA (`mesu`/`sw*`)、招行与主流游戏 CDN，`hosts` 补齐 `dns.pub`。
+- **故障快速切换 & 纯净可读排版**：
+  - 全部 `7` 个自动测速/容灾策略组显式配置 `timeout: 4000`；所有注释统一保持于对应代码上一行（`inline_comments=0`）。
+
+---
+
 ## [无损精简与低内存优化] `.mrs` 升级、规则去重与 256px 矢量图标 - 2026-12-27
 
 ### Changed
