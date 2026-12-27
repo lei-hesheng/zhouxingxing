@@ -62,7 +62,7 @@ flowchart TD
 
 ```text
 zhouxingxing/
-├── zhouxingxing.yaml   # Stash 主配置母本（含 #SUBSCRIBED 首行与完整分段注释）
+├── zhouxingxing.yaml   # Stash 主配置母本（顶部集中核心说明与纯配置正文完全分离）
 ├── icons/              # 24 个统一 256×256 纯矢量 iOS 连续圆角策略组图标（UI 解码内存仅 6 MB，按 commit SHA 固化防旧缓存）
 ├── README.md           # 项目说明文档、使用指南、策略组与规则集清单
 ├── CHANGELOG.md        # 配置与架构演进变更记录
@@ -109,7 +109,7 @@ proxy-providers:
 
 ### 方式二：本地修改直接启用内置模板
 
-若不打算跟随远程 `#SUBSCRIBED` 自动更新，可下载 [zhouxingxing.yaml](./zhouxingxing.yaml) 至本地（或从 iCloud 导入），找到第 5 节 `proxies: []`，删掉或保留空列表后取消下方 `# proxy-providers:` 区块注释，填入你的机场订阅 URL 即可。
+若不打算跟随远程 `#SUBSCRIBED` 自动更新，可下载 [zhouxingxing.yaml](./zhouxingxing.yaml) 至本地（或从 iCloud 导入），保留 `proxies: []` 并在文件末尾找到「本地节点接入模板」，将 `# proxy-providers:` 区块移到正文中取消注释并填入你的机场订阅 URL 即可。
 
 ---
 
