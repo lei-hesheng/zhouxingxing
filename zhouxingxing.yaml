@@ -838,13 +838,10 @@ rules:
 - DOMAIN,international-gfe.download.nvidia.com,🎯 全球直连
 - AND,((NETWORK,UDP),(DST-PORT,443),(NOT,((OR,((RULE-SET,中国大陆域名),(RULE-SET,中国大陆IP段,no-resolve),(GEOIP,CN,no-resolve)))))),REJECT,no-track
 
-# 6. 高频海外业务（O(L) .mrs + 8 条独有 AI + 流媒体）
+# 6. 高频海外业务（O(L) .mrs + 独有 AI / Gemini 补充 + 流媒体）
 - DOMAIN,www.bing.com,🚀 默认代理
 - DOMAIN-SUFFIX,copilot.microsoft.com,🤖 AI服务
 - DOMAIN,steamcommunity.com,🚀 默认代理
-- DOMAIN,services.googleapis.cn,🔍 谷歌服务
-- DOMAIN-SUFFIX,googleapis.cn,🔍 谷歌服务
-- DOMAIN-SUFFIX,gstatic.com,🔍 谷歌服务
 - RULE-SET,AI国际域名,🤖 AI服务
 - DOMAIN-SUFFIX,ai.com,🤖 AI服务
 - DOMAIN-KEYWORD,openai,🤖 AI服务
@@ -854,8 +851,19 @@ rules:
 - AND,((DOMAIN-SUFFIX,run.app),(DOMAIN-KEYWORD,antigravity-)),🤖 AI服务
 - DOMAIN,autopush-cloudcode-pa.googleapis.com,🤖 AI服务
 - DOMAIN,sandbox-cloudcode-pa.googleapis.com,🤖 AI服务
+- DOMAIN,webchannel-robinfrontend-pa.googleapis.com,🤖 AI服务
+- DOMAIN,robinfrontend-pa.clients.google.com,🤖 AI服务
+- DOMAIN,robinfrontend-pa.clients6.google.com,🤖 AI服务
+- DOMAIN,webchannel-geminiweb-pa.clients.google.com,🤖 AI服务
+- DOMAIN,webchannel-geminiweb-pa.clients6.google.com,🤖 AI服务
+- DOMAIN,webchannel-proactivebackend-pa.googleapis.com,🤖 AI服务
+- DOMAIN,proactivebackend-pa.clients6.google.com,🤖 AI服务
+- DOMAIN,alkalimaker-pa.googleapis.com,🤖 AI服务
 - IP-CIDR,160.79.104.0/21,🤖 AI服务,no-resolve
 - IP-CIDR6,2607:6bc0::/32,🤖 AI服务,no-resolve
+- DOMAIN,services.googleapis.cn,🔍 谷歌服务
+- DOMAIN-SUFFIX,googleapis.cn,🔍 谷歌服务
+- DOMAIN-SUFFIX,gstatic.com,🔍 谷歌服务
 - RULE-SET,海外即时通讯,💬 即时通讯
 - RULE-SET,海外社交媒体,📸 社交媒体
 - RULE-SET,GitHub服务,🐱 GitHub

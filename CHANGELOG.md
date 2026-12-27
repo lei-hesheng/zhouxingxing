@@ -2,6 +2,12 @@
 
 本项目重要架构与配置演进记录（依据 GitHub 提交历史整理）。
 
+## [Gemini 防香港漏流修复] 修复 `gstatic.com` 遮蔽并补全 WebChannel 接口 - 2026-12-27
+
+### Fixed
+- **消除 `gstatic.com` 对 `gemini.gstatic.com` 的规则遮蔽**：将 Stage 6 的 `services.googleapis.cn`、`googleapis.cn`、`gstatic.com` 下移至 `🤖 AI服务` 区块之后，确保 `AI国际域名`（`category-ai-!cn.mrs`）内置的 `+.gemini.gstatic.com` 优先命中 `🤖 AI服务`（`🔒 非港容灾`），不再被提前截胡到 `🔍 谷歌服务`（默认香港节点）。
+- **补全 Gemini App / WebChannel 漏网域名**：补充 `webchannel-robinfrontend-pa.googleapis.com`、`robinfrontend-pa.clients*.google.com`、`webchannel-geminiweb-pa.clients*.google.com`、`webchannel-proactivebackend-pa.googleapis.com`、`proactivebackend-pa.clients6.google.com` 与 `alkalimaker-pa.googleapis.com` 走 `🤖 AI服务`，防止跌入 `谷歌服务域名` 误走香港出口。
+
 ## [100% 二进制 `.mrs` 编译与内存/加载全量优化] 消除全量 `classical` 规则集 - 2026-12-27
 
 ### Changed

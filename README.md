@@ -46,7 +46,7 @@ flowchart TD
     Stage4 -->|STUN / WebRTC / DoT| Drop1["REJECT-DROP (no-track)"]
     Stage4 -->|正常流量| Stage5["5. 系统探活 / 推送与同步 / VoWiFi / 国内 CDN & QUIC 阻断"]
     Stage5 -->|海外 UDP:443| RejectQ["QUIC REJECT (豁免国内域名/IP)"]
-    Stage5 -->|TCP 或 已放行| Stage6["6. 高频海外核心服务 (O(L) .mrs + 8 条独有 AI + 流媒体)"]
+    Stage5 -->|TCP 或 已放行| Stage6["6. 高频海外核心服务 (O(L) .mrs + 独有 AI/Gemini 补充 + 流媒体)"]
     Stage6 -->|命中海外业务| Proxy["对应业务策略组"]
     Stage6 -->|未命中| Stage7CN["7a. 中国大陆域名 (cn.mrs O(L) 提前截断)"]
     Stage7CN -->|国内流量| Direct2["🎯 全球直连"]
