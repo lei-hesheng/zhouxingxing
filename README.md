@@ -6,7 +6,7 @@
 
 [![Client](https://img.shields.io/badge/Client-Stash-blue?style=flat-square)](https://stash.ws/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
-[![Rule Providers](https://img.shields.io/badge/Rule%20Providers-36%20(100%25%20.mrs)-orange?style=flat-square)](#六36-项远程规则集与错峰周期)
+[![Rule Providers](https://img.shields.io/badge/Rule%20Providers-38%20(100%25%20.mrs)-orange?style=flat-square)](#六38-项远程规则集与错峰周期)
 [![Proxy Groups](https://img.shields.io/badge/Proxy%20Groups-24-purple?style=flat-square)](#五24-个策略组架构说明)
 
 </div>
@@ -17,8 +17,8 @@
 
 `zhouxingxing` 是一个专为 **iOS 端 [Stash](https://stash.ws/)**（同时兼容 macOS / Apple 生态）设计的**低功耗、可长期 7×24 小时免人工干预稳定运行**的开源分流配置模板（**不含任何私人机场节点**）。配置内置全链路 DoH 加密解析与国内外 DNS 自动智能分流机制，在性能、续航功耗与隐私防泄露之间做了深度工程平衡：
 
-- **🚀 8 阶段规则引擎漏斗（100% 二进制 `.mrs` · 零 `classical` 解析）**
-  - 全部 `36` 项远程规则集 **100% 采用二进制 `.mrs` 格式**（`domain` Radix Trie $O(L)$ + `ipcidr` 有序区间二分查找 $O(\log N)$），将原 `5` 项 `classical` 开源文本/YAML 规则集（`43,100 B` / `1,217` 条规则）去重编译为 `6` 个纯二进制 `.mrs`（合计 `5,578 B`，体积直降 **`87.1%`**），彻底消除 YAML 解析、macOS 无效 `PROCESS-NAME`（`36` 条）、冗余 `IP-ASN`（已在 Stage 6 覆盖 Anthropic 前缀）与未门控通配符扫描，显著降低 iOS 50 MB NetworkExtension 内存占用并加速启动加载。
+- **🚀 8 阶段规则引擎漏斗（100% 二进制 `.mrs` · 零 `classical` 解析 · 仅 `132` 条主规则）**
+  - 全部 `38` 项远程规则集 **100% 采用二进制 `.mrs` 格式**（`domain` Radix Trie $O(L)$ + `ipcidr` 有序区间二分查找 $O(\log N)$）。其中 `8` 枚由本仓库 GitHub Actions 每周自动拉取上游并去重编译（`HTTPDNS`、`PCDN`、`遥测`、`Sukka直连`、`AI语音IP`、`AI补充域名`、`国外媒体优先`），彻底消除 YAML/文本 `classical` 解析、macOS 无效 `PROCESS-NAME`（`36` 条）与未门控通配符扫描，显著降低 iOS 50 MB NetworkExtension 内存占用并加速启动加载。
   - 通过 `中国大陆域名`（`cn.mrs`）在中段提前截断 80%+ 国内常见流量，绕开后方 `国际游戏平台`、`3` 条补充 IP 检测域名与 `Sukka直连规则`；`AI语音IP段`（`ai_voice_ip.mrs`，`2,305 B`）位于所有 `.mrs` IP 段与 `GEOIP,CN` 之后，日常流量零触发。
   - 彻底清除热路径上的独立 `DOMAIN-REGEX` 与裸 `DOMAIN-WILDCARD` / `DOMAIN-KEYWORD`，全部受限匹配均置入 `DOMAIN-SUFFIX` / `DOMAIN-KEYWORD` 门控 `AND` 条件中（如 `pull.yximgs.com`、`douyucdn.cn`、`qq.com`、`bilivideo.com`、`grammarly.io`、`turn`），99%+ 日常流量短路跳过。
 - **🔒 全天候 DNS / WebRTC / HTTPDNS / PCDN / DoT 旁路防泄露**
@@ -26,11 +26,11 @@
   - 精细划分 `default-nameserver`、`proxy-server-nameserver`、海外 `nameserver` 与 `42` 条 `nameserver-policy`，配合 `63` 项 `fake-ip-filter`（含 `国内银行金融`、`gov.cn`、`12306.cn` 等）跳过局域网、APNs 推送、iOS 时间同步 (`time-ios.apple.com`)、Apple OTA (`mesu`/`sw*`)、运营商 VoWiFi (`3gppnetwork.org`)、主流银行政务券商、NAS 与主机联机域名。
   - Stage 3 集成融合去重版 `HTTPDNS拦截`（MetaCubeX + VirgilClyne `58` 域名 `.mrs`）+ `HTTPDNS拦截IP`（`28` CIDR 合并 `.mrs` + `no-resolve`）、`PCDN拦截`（`39` 域 `.mrs` + 4 条后缀门控通配符）与后台遥测 `遥测丢弃`（`30` 域 `.mrs` + `grammarly.io` 门控通配符 `REJECT-DROP,no-track`）；Stage 4 除全套 WebRTC 防泄露外同步合并阻断非局域网第三方 DoT/DoQ 旁路（`853` 端口），并在 Stage 2 先按端口 `3478/3479` 前置短路再精准豁免 Apple `17.0.0.0/8` 官方 FaceTime / Game Center STUN。
   - `QUIC`（`UDP/443`）规则将 `NETWORK == UDP` 放在首条件，90%+ TCP 连接在 ~2ns 内短路跳过，且自动豁免国内域名与国内 IP。
-- **🔋 36 项远程规则错峰更新（1 ~ 14 天）+ `4000ms` 快速容灾**
-  - 全部 `36` 个 `rule-providers` 的 `interval` 从 `86400s`（1 天）到 `1209600s`（14 天）按步长错峰分布，**任意两项更新间隔至少相差 `28800s`（8 小时）**，避免移动端并发拉取超时或电量突耗；`7` 个自动选优/容灾组均配置 `timeout: 4000` 加速死节点故障切换。
-- **🎯 隐私安全与自动/手动双轨选路**
-  - 仓库母本保持 `proxies: []` 纯净结构；全部地区节点组均开启 `include-all-proxies: true` 与 `include-all-providers: true`，并内置公告/无效条目正则过滤；五大常用地区自动选优组（`url-test`，`10 分钟`静默懒加载、`10ms` 容差）额外自动过滤 `>=1.5x` 高倍率节点。
-  - 顶层 `🚀 默认代理` 默认指向 `🛡️ 自动容灾`（`50ms` 容差防频繁断流）；同时新增专供 AI / TikTok 的 `🔒 非港容灾`（`type: fallback`），首选台湾正常时死守不跳 IP 防风控，整区故障才自动顺延日/新/美。
+- **🔋 38 项远程规则错峰更新（16 小时 ~ 14 天）+ `3000ms` 快速容灾**
+  - 全部 `38` 个 `rule-providers` 的 `interval` 从 `57600s`（16 小时）到 `1209600s`（14 天）按步长错峰分布，**任意两项更新间隔至少相差 `28800s`（8 小时）**，避免移动端并发拉取超时或电量突耗；`7` 个自动选优/容灾组均配置 `timeout: 3000` + `lazy: true`，加速启动重载与死节点淘汰。
+- **🎯 防跳 IP 锁区、隐私安全与自动/手动双轨选路**
+  - 仓库母本保持 `proxies: []` 纯净结构；全部地区节点组均开启 `include-all-proxies: true` 与 `include-all-providers: true`，并内置公告/无效条目正则过滤；五大常用地区自动选优组（`url-test`，`1800s` 静默懒加载、`150ms` 防抖锁 IP 容差）额外自动排除 `>=1.5x` 高倍率及标注 `不支持AI` / `广播` 的节点。
+  - 顶层 `🚀 默认代理` 默认指向 `🛡️ 自动容灾`（`150ms` 容差防频繁断流）；专供 AI / TikTok 的 `🔒 非港容灾`（`type: fallback`）采用 **`🇸🇬 新加坡 → 🇯🇵 日本 → 🇺🇸 美国 → 🇹🇼 台湾`** 顺位，正常时死守出口不跳 IP 防风控，整区故障才自动顺延，并配合 `AI补充域名` 统一 `challenges.cloudflare.com` / `arkoselabs.com` 登录人机验证出口，规避 `unknown_country` 与双出口分裂。
 
 ---
 
@@ -123,9 +123,9 @@ proxy-providers:
 | 策略组 | 类型 | 测速 / 筛选机制 | 说明与默认倾向 |
 | :--- | :--- | :--- | :--- |
 | `🚀 默认代理` | `select` | 手选总控（默认 `🛡️ 自动容灾`） | 控制常规代理、常见海外站点、DNS 出口与 IP 检测；切到某地区、`🔒 非港容灾` 或 `📡 全部节点` 可一键全局锁定不跑偏 |
-| `🛡️ 自动容灾` | `url-test` | `interval: 1800s` · `timeout: 4000ms` · `tolerance: 150ms` · `lazy: true` | 聚合 5 大常用地区组，24 小时自动保持低抖动高可用切换 |
-| `🔒 非港容灾` | `fallback` | `interval: 1800s` · `timeout: 4000ms` · `lazy: true`（台→日→新→美） | 防风控跨区故障顺延组，配合地区组 150ms 容差尽量锁死出口 IP；已作为 AI/TikTok 首选并接入全部业务组与总控 |
-| `🤖 AI服务` | `select` | 手选（默认 `🔒 非港容灾`，可选各非港地区与单节点） | 覆盖 OpenAI/ChatGPT、Claude、Gemini/Antigravity 等（平时稳锁台湾，台湾全挂自动顺延日/新/美，绝不切港） |
+| `🛡️ 自动容灾` | `url-test` | `interval: 1800s` · `timeout: 3000ms` · `tolerance: 150ms` · `lazy: true` | 聚合 5 大常用地区组，24 小时自动保持低抖动高可用切换 |
+| `🔒 非港容灾` | `fallback` | `interval: 1800s` · `timeout: 3000ms` · `lazy: true`（新→日→美→台） | 防风控跨区故障顺延组，配合地区组 150ms 容差尽量锁死出口 IP；已作为 AI/TikTok 首选并接入全部业务组与总控 |
+| `🤖 AI服务` | `select` | 手选（默认 `🔒 非港容灾`，可选各非港地区与单节点） | 覆盖 OpenAI/ChatGPT、Claude、Gemini、Perplexity、Grok、Runway 及登录人机验证（默认新→日→美→台顺延，绝不切港） |
 | `💬 即时通讯` | `select` | 手选（默认 `🚀 默认代理`，可选非港容灾/地区/单节点） | Telegram（含 IP 段）、Discord、WhatsApp 等海外通讯工具 |
 | `🔍 谷歌服务` | `select` | 手选（默认 `🚀 默认代理`，可独选各组与单节点） | Google Search、Google Play、Firebase、`services.googleapis.cn` 与 Google IP 段 |
 | `▶️ YouTube` | `select` | 手选（默认 `🚀 默认代理`，可独选各组与单节点） | YouTube 主站、音频、CDN 与相关媒体播放 |
@@ -133,11 +133,11 @@ proxy-providers:
 | `🎵 TikTok` | `select` | 手选（默认 `🔒 非港容灾`，可选各非港地区与单节点） | TikTok 专用分流组（自动故障顺延且绝不切港） |
 | `🐱 GitHub` | `select` | 手选（默认 `🚀 默认代理`，可选非港容灾/地区/单节点） | GitHub 主站、Raw、Releases 与 GitHub API |
 | `🐟 漏网之鱼` | `select` | 手选（默认代理 / 直连 / 容灾 / 非港容灾 / 地区 / 全部） | 未被前置规则、CN 域名及 CN GeoIP 匹配的最终兜底流量 |
-| `🇭🇰 香港节点` | `url-test` | `interval: 1800s` · `timeout: 4000ms` · `tolerance: 150ms` · `lazy: true` | 自动选优香港节点，150ms 防抖锁 IP，屏蔽公告信息及 `>=1.5x` 高倍率节点 |
-| `🇸🇬 新加坡节点` | `url-test` | `interval: 1800s` · `timeout: 4000ms` · `tolerance: 150ms` · `lazy: true` | 自动选优新加坡/狮城节点，150ms 防抖锁 IP，屏蔽公告信息及 `>=1.5x` 高倍率节点 |
-| `🇯🇵 日本节点` | `url-test` | `interval: 1800s` · `timeout: 4000ms` · `tolerance: 150ms` · `lazy: true` | 自动选优日本节点，150ms 防抖锁 IP，屏蔽公告信息及 `>=1.5x` 高倍率节点 |
-| `🇹🇼 台湾节点` | `url-test` | `interval: 1800s` · `timeout: 4000ms` · `tolerance: 150ms` · `lazy: true` | 自动选优台湾/台北/新北节点，150ms 防抖锁 IP，屏蔽公告信息及 `>=1.5x` 高倍率节点 |
-| `🇺🇸 美国节点` | `url-test` | `interval: 1800s` · `timeout: 4000ms` · `tolerance: 150ms` · `lazy: true` | 自动选优美国节点，150ms 防抖锁 IP，屏蔽公告信息及 `>=1.5x` 高倍率节点 |
+| `🇭🇰 香港节点` | `url-test` | `interval: 1800s` · `timeout: 3000ms` · `tolerance: 150ms` · `lazy: true` | 自动选优香港节点，150ms 防抖锁 IP，屏蔽公告、`不支持AI`/`广播` 及 `>=1.5x` 高倍率节点 |
+| `🇸🇬 新加坡节点` | `url-test` | `interval: 1800s` · `timeout: 3000ms` · `tolerance: 150ms` · `lazy: true` | 自动选优新加坡/狮城节点，150ms 防抖锁 IP，屏蔽公告、`不支持AI`/`广播` 及 `>=1.5x` 高倍率节点 |
+| `🇯🇵 日本节点` | `url-test` | `interval: 1800s` · `timeout: 3000ms` · `tolerance: 150ms` · `lazy: true` | 自动选优日本节点，150ms 防抖锁 IP，屏蔽公告、`不支持AI`/`广播` 及 `>=1.5x` 高倍率节点 |
+| `🇹🇼 台湾节点` | `url-test` | `interval: 1800s` · `timeout: 3000ms` · `tolerance: 150ms` · `lazy: true` | 自动选优台湾/台北/新北节点，150ms 防抖锁 IP，屏蔽公告、`不支持AI`/`广播` 及 `>=1.5x` 高倍率节点 |
+| `🇺🇸 美国节点` | `url-test` | `interval: 1800s` · `timeout: 3000ms` · `tolerance: 150ms` · `lazy: true` | 自动选优美国节点，150ms 防抖锁 IP，屏蔽公告、`不支持AI`/`广播` 及 `>=1.5x` 高倍率节点 |
 | `📺 国外媒体` | `select` | 手选（默认 `🚀 默认代理`，可独选各组与单节点） | 整合 Netflix、Disney+、HBO/Max、Prime Video、Spotify、Hulu、巴哈姆特（需看动画疯时可在组内切换 `🇹🇼 台湾节点`）、Apple TV+ 等 |
 | `🍎 苹果服务` | `select` | 手选（默认直连，支持切换总控/容灾/地区/单节点） | Apple 国际与商店非 CDN 核心域名（`苹果国内CDN` 已先行直连；`push.apple.com` 已跳过 Fake-IP） |
 | `🎮 游戏平台` | `select` | 手选（默认直连，支持切换总控/容灾/地区/单节点） | Steam / Epic / Xbox / PlayStation 等海外游戏商店与联机（已先行跳过 CN 游戏域名） |
@@ -149,15 +149,15 @@ proxy-providers:
 
 ---
 
-## 六、36 项远程规则集与错峰周期
+## 六、38 项远程规则集与错峰周期
 
-所有规则集最小更新时间差为 **`28800s`（8 小时）**，分布区间为 **1 天 ~ 14 天**（**全部 `36` 项均为 `.mrs` 二进制格式，0 项 `classical` 规则集**）：
+所有规则集最小更新时间差为 **`28800s`（8 小时）**，分布区间为 **16 小时 ~ 14 天**（**全部 `38` 项均为 `.mrs` 二进制格式，0 项 `classical` 规则集**）：
 
 | 规则集名称 | 上游来源 | 格式 / 行为 | 更新周期 | 主要用途 |
 | :--- | :--- | :--- | :--- | :--- |
+| `AI补充域名` | Sukka `ai.txt` + 本仓库（编译 `.mrs`） | `domain` / `mrs` | `57600s` (16 小时) | `22` 条 AI 补充与登录人机验证域（`challenges.cloudflare.com` / `arkoselabs.com` / Runway / Gemini 端点，自动同步上游） |
 | `秋风去广告` | AWAvenue | `domain` / `mrs` | `86400s` (1 天) | 拦截国内常用 App 开屏广告与内置广告 SDK |
 | `全局广告规则` | MetaCubeX | `domain` / `mrs` | `129600s` (1.5 天) | 全球通用广告与追踪域名拦截 |
-| `AI补充域名` | 本仓库自维护（编译 `.mrs`） | `domain` / `mrs` | `57600s` (16 小时) | `16` 条 AI 补充与登录人机验证域（`challenges.cloudflare.com` / `arkoselabs.com` / Gemini 端点等，远程自动更新） |
 | `AI语音IP段` | Sukka（去重编译 `.mrs`） | `ipcidr` / `mrs` | `172800s` (2 天) | ChatGPT Voice 等 `853` 个实时语音底层 UDP CIDR（由 `31.3 KB` 压至 `2.3 KB`，阶段 8 末位执行） |
 | `HTTPDNS拦截` | MetaCubeX + VirgilClyne（合并 `.mrs`） | `domain` / `mrs` | `201600s` (2.3 天) | 合并两家 `58` 个 HTTPDNS 域名，阻止 App 绕过 Fake-IP 与广告分流 |
 | `AI国际域名` | MetaCubeX | `domain` / `mrs` | `230400s` (2.7 天) | 国际主流生成式 AI 域名 |
@@ -200,8 +200,8 @@ proxy-providers:
 
 1. **为什么更新订阅后，Stash 里策略组的图标还是旧的？**
    Stash 对同名图片 URL 有较强本地缓存；本仓库已将策略组 `icon` 地址绑定至固定 GitHub Commit Hash（如 `.../1c8ae0d2.../icons/...`）。如仍显示旧图，可在 Stash 设置中清理资源缓存并重新拉取配置文件。
-2. **如何手动锁定指定单节点，或避免自动选到高倍率节点？**
-   - **自动模式**：五个地区自动组（`url-test`，`tolerance: 10`）已自动排除 `>=1.5x` 高倍率节点；`🛡️ 自动容灾` 设置 `tolerance: 50` 防止频繁跨区切线。
+2. **如何手动锁定指定单节点，或避免自动选到高倍率/不解锁节点？**
+   - **自动模式**：五个地区自动组（`url-test`，`interval: 1800s`、`timeout: 3000ms`、`tolerance: 150ms`）已自动排除 `>=1.5x` 高倍率及标注 `不支持AI`/`广播` 的节点；`🛡️ 自动容灾` 同样采用 `150ms` 容差与 `30 分钟`周期防止频繁跳 IP。
    - **手动全球切换**：在顶层 `🚀 默认代理` 直接选择目标地区，或选 `📡 全部节点` 并在 `📡 全部节点` 中锁定某颗单节点（包括高倍率节点），常规出海、DNS 与 IP 检测站会同步生效。
    - **单独为某个业务指定**：进入 `🤖 AI服务`、`▶️ YouTube`、`💬 即时通讯` 等任意业务组，均可单独切地区、选 `🌍 其它节点` 或切入 `📡 全部节点`。切组后若浏览同一已打开网页，建议断开旧连接或稍等重开以免浏览器复用旧长连接。
 3. **为什么 `dns.nameserver-policy` 里没有列所有海外域名，海外域名会不会 DNS 泄露？**
@@ -209,7 +209,7 @@ proxy-providers:
 4. **打开国内网银、群晖 QuickConnect 或 ToDesk 会受 Fake-IP 影响吗？**
    `fake-ip-filter` 与 `nameserver-policy`、`rules` 已同步加入微信/支付宝/银联、三大运营商认证、115、ToDesk、Synology、UGREEN 等常见非 `.cn` 国内域名，直接返回真实 IP 并直连放行。
 5. **为什么「巴哈姆特动画疯」走 `📺 国外媒体` 而不直接写死 `🇹🇼 台湾节点`？**
-   Stage 6 中的 `bahamut.com.tw` / `gamer.com.tw` 等 `5` 条规则刻意保留在 `📺 国外媒体`（其默认第 1 顺位是 `🚀 默认代理`），是为了保持你在 `📺 国外媒体` 内统一手动选节点及故障兜底的能力——如果直接写死 `🇹🇼 台湾节点`，虽然免切组但台湾节点全挂或想手工切节点时会失去灵活性。平时观看动画疯只需在 `📺 国外媒体` 中点选 `🇹🇼 台湾节点`；若确认无需手动切区，也可按配置中该段前置注释提示直接将那 5 行策略改为 `🇹🇼 台湾节点`。
+   巴哈姆特已与其他主流流媒体合并编译为远程自动更新的 `国外媒体优先`（`mrs/media_extra.mrs`）并统一走 `📺 国外媒体`，以保持你在 `📺 国外媒体` 内统一手动选节点及故障兜底的能力。平时观看动画疯只需在 `📺 国外媒体` 中点选 `🇹🇼 台湾节点`。
 
 ---
 
@@ -218,8 +218,8 @@ proxy-providers:
 本配置模板的规则体系、矢量图标资产与工程参考得益于以下优秀的开源项目与维护者，特此致谢：
 
 ### 1. 规则与分流数据上游（38 项 `.mrs` `rule-providers`）
-- **[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)** — 提供 `29` 项官方直连 `.mrs` 规则集及 `httpdns.list` 域名源（与 VirgilClyne HTTPDNS 合并去重为 `mrs/httpdns.mrs`）
-- **[Sukka Ruleset (`ruleset.skk.moe`)](https://ruleset.skk.moe/)** / **[SukkaW/Surge](https://github.com/SukkaW/Surge)** — 提供 `PCDN拦截`（`reject-no-drop`）、`遥测丢弃`（`reject-drop`）、`Sukka直连规则`、`AI语音IP段` 与独立 AI 域名补充参考
+- **[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)** — 提供 `30` 项官方直连 `.mrs` 规则集、`httpdns.list`（与 VirgilClyne 合并为 `mrs/httpdns.mrs`）及 `7` 份流媒体列表（合并编译为 `mrs/media_extra.mrs`）
+- **[Sukka Ruleset (`ruleset.skk.moe`)](https://ruleset.skk.moe/)** / **[SukkaW/Surge](https://github.com/SukkaW/Surge)** — 提供 `PCDN拦截`（`reject-no-drop`）、`遥测丢弃`（`reject-drop`）、`Sukka直连规则`、`AI语音IP段` 与 `ai.txt`（自动去重同步至 `mrs/ai_extra.mrs`）
 - **[VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries)** — 提供 `HTTPDNS拦截`（`HTTPDNS.Block.yaml`），阻断常见 App 绕过 DNS 直连解析的行为
 - **[TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)** — 提供高精准度「秋风去广告」`.mrs` 规则，专注拦截国内常用 App 开屏广告与内置追踪 SDK
 
