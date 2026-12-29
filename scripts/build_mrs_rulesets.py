@@ -64,6 +64,25 @@ EXPECTED_SUKKA_KEYWORDS = {
 }
 EXPECTED_AI_NON_IP = {"IP-ASN,399358"}
 
+AI_EXTRA_DOMAINS = [
+    "+.ai.com",
+    "+.challenges.cloudflare.com",
+    "+.arkoselabs.com",
+    "+.jetski-webchannel.googleapis.com",
+    "daily-cloudcode-pa.sandbox.googleapis.com",
+    "cloud.zed.dev",
+    "autopush-cloudcode-pa.googleapis.com",
+    "sandbox-cloudcode-pa.googleapis.com",
+    "webchannel-robinfrontend-pa.googleapis.com",
+    "robinfrontend-pa.clients.google.com",
+    "robinfrontend-pa.clients6.google.com",
+    "webchannel-geminiweb-pa.clients.google.com",
+    "webchannel-geminiweb-pa.clients6.google.com",
+    "webchannel-proactivebackend-pa.googleapis.com",
+    "proactivebackend-pa.clients6.google.com",
+    "alkalimaker-pa.googleapis.com",
+]
+
 
 def zstd_compress(data: bytes) -> bytes:
     if _stdlib_zstd is not None:
@@ -367,6 +386,7 @@ def build_all(
         "telemetry.mrs": encode_mrs_domain(tel_dom_list),
         "sukka_direct.mrs": encode_mrs_domain(dir_dom_list),
         "ai_voice_ip.mrs": encode_mrs_ipcidr(ai_ips),
+        "ai_extra.mrs": encode_mrs_domain(_dedup_domain_patterns(set(AI_EXTRA_DOMAINS))),
     }
 
     summary_lines = [

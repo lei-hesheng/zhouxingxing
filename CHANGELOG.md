@@ -2,6 +2,11 @@
 
 本项目重要架构与配置演进记录（依据 GitHub 提交历史整理）。
 
+## [AI 补充域名远程 `.mrs` 化与登录验证统一出口] - 2026-12-29
+
+### Added & Changed
+- **新增 `AI补充域名` 远程二进制规则集（`36` → `37` 项 `100% .mrs`，错峰 `57600s` / 16 小时自动更新）**：新增 `mrs/ai_extra.mrs`（`348 B`，`16` 条域名），统一收编 Stage 6 中的 `challenges.cloudflare.com`、`arkoselabs.com`（修复 OpenAI 登录 `auth.openai.com` 因人机验证走香港出口导致的 `unknown_country` 问题）以及 Gemini App / WebChannel、CloudCode、Zed、`ai.com` 等纯域名规则，后续增删 AI 补充域名由 Stash 后台自动拉取，无需手动更新主配置。
+
 ## [非港容灾与地区组防跳 IP 优化] 150ms 容差与 1800s 探测周期 - 2026-12-29
 
 ### Changed

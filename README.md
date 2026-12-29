@@ -63,7 +63,7 @@ flowchart TD
 ```text
 zhouxingxing/
 ├── zhouxingxing.yaml                  # Stash 主配置母本（含 #SUBSCRIBED 首行与逐段独立前置注释）
-├── mrs/                               # 6 个去重编译的二进制 .mrs 规则集（HTTPDNS/PCDN/遥测/Sukka直连/AI语音IP，100% .mrs）
+├── mrs/                               # 7 个去重编译的二进制 .mrs 规则集（HTTPDNS/PCDN/遥测/Sukka直连/AI语音IP/AI补充域名，100% .mrs）
 ├── icons/                             # 24 个统一 256×256 纯矢量 iOS 连续圆角策略组图标（UI 解码内存仅 6 MB，按 commit SHA 固化防旧缓存）
 ├── scripts/build_mrs_rulesets.py      # 上游非 .mrs 规则集去重编译与残留规则检测脚本
 ├── .github/workflows/update-mrs.yml   # GitHub Actions 每周定时同步并重编 mrs/*.mrs（免人工维护）
@@ -157,6 +157,7 @@ proxy-providers:
 | :--- | :--- | :--- | :--- | :--- |
 | `秋风去广告` | AWAvenue | `domain` / `mrs` | `86400s` (1 天) | 拦截国内常用 App 开屏广告与内置广告 SDK |
 | `全局广告规则` | MetaCubeX | `domain` / `mrs` | `129600s` (1.5 天) | 全球通用广告与追踪域名拦截 |
+| `AI补充域名` | 本仓库自维护（编译 `.mrs`） | `domain` / `mrs` | `57600s` (16 小时) | `16` 条 AI 补充与登录人机验证域（`challenges.cloudflare.com` / `arkoselabs.com` / Gemini 端点等，远程自动更新） |
 | `AI语音IP段` | Sukka（去重编译 `.mrs`） | `ipcidr` / `mrs` | `172800s` (2 天) | ChatGPT Voice 等 `853` 个实时语音底层 UDP CIDR（由 `31.3 KB` 压至 `2.3 KB`，阶段 8 末位执行） |
 | `HTTPDNS拦截` | MetaCubeX + VirgilClyne（合并 `.mrs`） | `domain` / `mrs` | `201600s` (2.3 天) | 合并两家 `58` 个 HTTPDNS 域名，阻止 App 绕过 Fake-IP 与广告分流 |
 | `AI国际域名` | MetaCubeX | `domain` / `mrs` | `230400s` (2.7 天) | 国际主流生成式 AI 域名 |
@@ -215,7 +216,7 @@ proxy-providers:
 
 本配置模板的规则体系、矢量图标资产与工程参考得益于以下优秀的开源项目与维护者，特此致谢：
 
-### 1. 规则与分流数据上游（36 项 `.mrs` `rule-providers`）
+### 1. 规则与分流数据上游（37 项 `.mrs` `rule-providers`）
 - **[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)** — 提供 `29` 项官方直连 `.mrs` 规则集及 `httpdns.list` 域名源（与 VirgilClyne HTTPDNS 合并去重为 `mrs/httpdns.mrs`）
 - **[Sukka Ruleset (`ruleset.skk.moe`)](https://ruleset.skk.moe/)** / **[SukkaW/Surge](https://github.com/SukkaW/Surge)** — 提供 `PCDN拦截`（`reject-no-drop`）、`遥测丢弃`（`reject-drop`）、`Sukka直连规则`、`AI语音IP段` 与独立 AI 域名补充参考
 - **[VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries)** — 提供 `HTTPDNS拦截`（`HTTPDNS.Block.yaml`），阻断常见 App 绕过 DNS 直连解析的行为
