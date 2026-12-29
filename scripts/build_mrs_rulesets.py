@@ -26,6 +26,13 @@ URLS = {
     "sk_ai_ip": "https://ruleset.skk.moe/Clash/ip/ai.txt",
     "sk_ai": "https://ruleset.skk.moe/Clash/non_ip/ai.txt",
     "mc_ai": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list",
+    "mc_netflix": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.list",
+    "mc_disney": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney.list",
+    "mc_spotify": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.list",
+    "mc_hbo": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/hbo.list",
+    "mc_hulu": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/hulu.list",
+    "mc_primevideo": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/primevideo.list",
+    "mc_bahamut": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bahamut.list",
     "mc_ads": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list",
     "awavenue": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.yaml",
     "mc_private": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.list",
@@ -402,11 +409,19 @@ def build_all(
             sk_ai_other.add(s)
     ai_extra_list = _dedup_domain_patterns(ai_extra_doms)
 
+    media_doms: set[str] = {"+.fxnetworks.com", "+.max.com", "+.amazonvideo.com"}
+    for mk in ("mc_netflix", "mc_disney", "mc_spotify", "mc_hbo", "mc_hulu", "mc_primevideo", "mc_bahamut"):
+        for l in raw[mk].splitlines():
+            s = l.strip().lower()
+            if s and not s.startswith("#"):
+                media_doms.add(s)
+    media_extra_list = _dedup_domain_patterns(media_doms)
+
     # Guard against truncated or HTML error upstream payloads before touching disk
     assert len(httpdns_dom_list) >= 30 and len(httpdns_ips) >= 15
     assert len(pcdn_dom_list) >= 20 and len(tel_dom_list) >= 15
     assert len(dir_dom_list) >= 80 and len(ai_ips) >= 500
-    assert len(ai_extra_list) >= 15
+    assert len(ai_extra_list) >= 15 and len(media_extra_list) >= 300
 
     outputs = {
         "httpdns.mrs": encode_mrs_domain(httpdns_dom_list),
@@ -416,6 +431,7 @@ def build_all(
         "sukka_direct.mrs": encode_mrs_domain(dir_dom_list),
         "ai_voice_ip.mrs": encode_mrs_ipcidr(ai_ips),
         "ai_extra.mrs": encode_mrs_domain(ai_extra_list),
+        "media_extra.mrs": encode_mrs_domain(media_extra_list),
     }
 
     summary_lines = [

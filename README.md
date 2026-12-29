@@ -63,7 +63,7 @@ flowchart TD
 ```text
 zhouxingxing/
 ├── zhouxingxing.yaml                  # Stash 主配置母本（含 #SUBSCRIBED 首行与逐段独立前置注释）
-├── mrs/                               # 7 个去重编译的二进制 .mrs 规则集（HTTPDNS/PCDN/遥测/Sukka直连/AI语音IP/AI补充域名，100% .mrs）
+├── mrs/                               # 8 个去重编译的二进制 .mrs 规则集（HTTPDNS/PCDN/遥测/Sukka直连/AI语音IP/AI补充域名/国外媒体优先，100% .mrs）
 ├── icons/                             # 24 个统一 256×256 纯矢量 iOS 连续圆角策略组图标（UI 解码内存仅 6 MB，按 commit SHA 固化防旧缓存）
 ├── scripts/build_mrs_rulesets.py      # 上游非 .mrs 规则集去重编译与残留规则检测脚本
 ├── .github/workflows/update-mrs.yml   # GitHub Actions 每周定时同步并重编 mrs/*.mrs（免人工维护）
@@ -190,6 +190,7 @@ proxy-providers:
 | `AppleTV流媒体` | MetaCubeX | `domain` / `mrs` | `1008000s` (11.7 天) | Apple TV+ 流媒体相关域名 |
 | `国内银行金融` | MetaCubeX (`category-bank-cn`) | `domain` / `mrs` | `1036800s` (12 天) | `140` 家国内主流银行/银联/支付域名直连并跳过 Fake-IP，防金融 App 检测 |
 | `BT下载Tracker` | MetaCubeX | `domain` / `mrs` | `1065600s` (12.3 天) | 公共 BT Tracker 列表直连（避免 P2P 耗尽机场流量） |
+| `国外媒体优先` | MetaCubeX（7 合 1 编译 `.mrs`） | `domain` / `mrs` | `1094400s` (12.7 天) | 自动合并同步 Netflix / Disney+ / HBO / Hulu / Prime Video / Spotify / 巴哈姆特域名（阶段 6 优先分流） |
 | `NTP授时服务` | MetaCubeX | `domain` / `mrs` | `1123200s` (13 天) | 系统时钟同步服务器直连 |
 | `局域网与私有域` | MetaCubeX | `domain` / `mrs` | `1209600s` (14 天) | 内网及私有域名快速放行 |
 
@@ -216,7 +217,7 @@ proxy-providers:
 
 本配置模板的规则体系、矢量图标资产与工程参考得益于以下优秀的开源项目与维护者，特此致谢：
 
-### 1. 规则与分流数据上游（37 项 `.mrs` `rule-providers`）
+### 1. 规则与分流数据上游（38 项 `.mrs` `rule-providers`）
 - **[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)** — 提供 `29` 项官方直连 `.mrs` 规则集及 `httpdns.list` 域名源（与 VirgilClyne HTTPDNS 合并去重为 `mrs/httpdns.mrs`）
 - **[Sukka Ruleset (`ruleset.skk.moe`)](https://ruleset.skk.moe/)** / **[SukkaW/Surge](https://github.com/SukkaW/Surge)** — 提供 `PCDN拦截`（`reject-no-drop`）、`遥测丢弃`（`reject-drop`）、`Sukka直连规则`、`AI语音IP段` 与独立 AI 域名补充参考
 - **[VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries)** — 提供 `HTTPDNS拦截`（`HTTPDNS.Block.yaml`），阻断常见 App 绕过 DNS 直连解析的行为

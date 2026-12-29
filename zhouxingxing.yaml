@@ -178,7 +178,7 @@ dns:
     'rule-set:微软服务域名': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     'rule-set:BT下载Tracker': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
 
-# 4. 远程规则集（37 项全量 .mrs · 错峰间隔 >= 8h 防并发超时）
+# 4. 远程规则集（38 项全量 .mrs · 错峰间隔 >= 8h 防并发超时）
 rule-providers:
   # IP/ASN 检测
   IP归属地检测:
@@ -241,6 +241,13 @@ rule-providers:
     url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/ai_extra.mrs
     path: ./ruleset/zhouxingxing_ai_extra.mrs
     interval: 57600
+  国外媒体优先:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/media_extra.mrs
+    path: ./ruleset/zhouxingxing_media_extra.mrs
+    interval: 1094400
 
   # .mrs 二进制字典树（国内 / 广告 / 业务）
   苹果国内CDN:
@@ -884,29 +891,8 @@ rules:
 - RULE-SET,GitHub服务,🐱 GitHub
 - RULE-SET,TikTok服务,🎵 TikTok
 - RULE-SET,YouTube服务,▶️ YouTube
-- DOMAIN-SUFFIX,disneyplus.com,📺 国外媒体
-- DOMAIN-SUFFIX,hulu.com,📺 国外媒体
-- DOMAIN-SUFFIX,huluim.com,📺 国外媒体
-- DOMAIN-SUFFIX,fxnetworks.com,📺 国外媒体
-- DOMAIN-SUFFIX,hbo.com,📺 国外媒体
-- DOMAIN-SUFFIX,hbomax.com,📺 国外媒体
-- DOMAIN-SUFFIX,max.com,📺 国外媒体
-- DOMAIN-SUFFIX,primevideo.com,📺 国外媒体
-- DOMAIN-SUFFIX,amazonvideo.com,📺 国外媒体
-- DOMAIN-SUFFIX,spotify.com,📺 国外媒体
-- DOMAIN-SUFFIX,netflix.com,📺 国外媒体
-- DOMAIN-SUFFIX,netflix.net,📺 国外媒体
-- DOMAIN-SUFFIX,nflxext.com,📺 国外媒体
-- DOMAIN-SUFFIX,nflximg.com,📺 国外媒体
-- DOMAIN-SUFFIX,nflximg.net,📺 国外媒体
-- DOMAIN-SUFFIX,nflxso.net,📺 国外媒体
-- DOMAIN-SUFFIX,nflxvideo.net,📺 国外媒体
-# 巴哈姆特动画疯保留走 📺 国外媒体 以便手动切区与容灾；若需始终直锁台湾可改为 🇹🇼 台湾节点
-- DOMAIN-SUFFIX,bahamut.com.tw,📺 国外媒体
-- DOMAIN-SUFFIX,bahamut.akamaized.net,📺 国外媒体
-- DOMAIN-SUFFIX,gamer.com.tw,📺 国外媒体
-- DOMAIN,gamer-cds.cdn.hinet.net,📺 国外媒体
-- DOMAIN,gamer2-cds.cdn.hinet.net,📺 国外媒体
+# 合并 Netflix / Disney+ / HBO / Hulu / Prime Video / Spotify / 巴哈姆特（上游 MetaCubeX 自动同步 .mrs）
+- RULE-SET,国外媒体优先,📺 国外媒体
 - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,🔍 谷歌服务
 - RULE-SET,谷歌服务域名,🔍 谷歌服务
 - RULE-SET,网速测试服务,🏎️ 测速工具
