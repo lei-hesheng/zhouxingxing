@@ -1,5 +1,6 @@
 #SUBSCRIBED https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/zhouxingxing.yaml
 # zhouxingxing | Stash 24h 低功耗防泄露配置模板 (https://github.com/lei-hesheng/zhouxingxing)
+# 警告：本配置严禁在中国大陆地区传播或使用，相关法律责任与风险由使用者自行承担
 # 可直接在本地或第 5 节 proxy-providers 填写个人机场订阅
 
 # 1. 基础运行参数
