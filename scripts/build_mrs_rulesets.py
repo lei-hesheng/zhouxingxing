@@ -24,6 +24,8 @@ URLS = {
     "sk_telemetry": "https://ruleset.skk.moe/Clash/non_ip/reject-drop.txt",
     "sk_direct": "https://ruleset.skk.moe/Clash/non_ip/direct.txt",
     "sk_ai_ip": "https://ruleset.skk.moe/Clash/ip/ai.txt",
+    "sk_ai": "https://ruleset.skk.moe/Clash/non_ip/ai.txt",
+    "mc_ai": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list",
     "mc_ads": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list",
     "awavenue": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.yaml",
     "mc_private": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.list",
@@ -63,11 +65,18 @@ EXPECTED_SUKKA_KEYWORDS = {
     "DOMAIN-KEYWORD,westlawchina",
 }
 EXPECTED_AI_NON_IP = {"IP-ASN,399358"}
+EXPECTED_SK_AI_NON_DOMAIN = {
+    "DOMAIN-KEYWORD,alkalimakersuite-pa.clients6.google.com",
+    "DOMAIN-KEYWORD,openai",
+}
+AI_EXTRA_EXCLUDE = {"api.github.com"}
 
 AI_EXTRA_DOMAINS = [
     "+.ai.com",
     "+.challenges.cloudflare.com",
     "+.arkoselabs.com",
+    "+.runwayml.com",
+    "+.alkalimakersuite-pa.clients6.google.com",
     "+.jetski-webchannel.googleapis.com",
     "daily-cloudcode-pa.sandbox.googleapis.com",
     "cloud.zed.dev",
@@ -374,10 +383,30 @@ def build_all(
         else:
             ai_other.add(s)
 
+    mc_ai_ex, mc_ai_sf = _parse_domain_set({l.strip() for l in raw["mc_ai"].splitlines() if l.strip()})
+    ai_extra_doms: set[str] = set(AI_EXTRA_DOMAINS)
+    sk_ai_other: set[str] = set()
+    for l in raw["sk_ai"].splitlines():
+        s = l.strip()
+        if not s or s.startswith("#"):
+            continue
+        rtype, val = s.split(",", 1)
+        val_l = val.strip().lower()
+        if val_l in AI_EXTRA_EXCLUDE:
+            continue
+        if rtype in ("DOMAIN", "DOMAIN-SUFFIX"):
+            is_sf = rtype == "DOMAIN-SUFFIX"
+            if not _is_covered(val_l, is_sf, mc_ai_ex, mc_ai_sf):
+                ai_extra_doms.add(("+" + "." + val_l) if is_sf else val_l)
+        else:
+            sk_ai_other.add(s)
+    ai_extra_list = _dedup_domain_patterns(ai_extra_doms)
+
     # Guard against truncated or HTML error upstream payloads before touching disk
     assert len(httpdns_dom_list) >= 30 and len(httpdns_ips) >= 15
     assert len(pcdn_dom_list) >= 20 and len(tel_dom_list) >= 15
     assert len(dir_dom_list) >= 80 and len(ai_ips) >= 500
+    assert len(ai_extra_list) >= 15
 
     outputs = {
         "httpdns.mrs": encode_mrs_domain(httpdns_dom_list),
@@ -386,7 +415,7 @@ def build_all(
         "telemetry.mrs": encode_mrs_domain(tel_dom_list),
         "sukka_direct.mrs": encode_mrs_domain(dir_dom_list),
         "ai_voice_ip.mrs": encode_mrs_ipcidr(ai_ips),
-        "ai_extra.mrs": encode_mrs_domain(_dedup_domain_patterns(set(AI_EXTRA_DOMAINS))),
+        "ai_extra.mrs": encode_mrs_domain(ai_extra_list),
     }
 
     summary_lines = [
@@ -416,6 +445,7 @@ def build_all(
         ("Sukka keywords", dir_kw, EXPECTED_SUKKA_KEYWORDS),
         ("Sukka other", dir_other, set()),
         ("AI non-IP-CIDR", ai_other, EXPECTED_AI_NON_IP),
+        ("Sukka AI non-domain", sk_ai_other, EXPECTED_SK_AI_NON_DOMAIN),
     ]
     for label, current, expected in checks:
         added = sorted(current - expected)
