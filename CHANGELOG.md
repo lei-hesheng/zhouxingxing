@@ -2,10 +2,11 @@
 
 本项目重要架构与配置演进记录（依据 GitHub 提交历史整理）。
 
-## [AI 补充域名远程 `.mrs` 化与登录验证统一出口] - 2026-12-29
+## [AI 补充域名远程 `.mrs` 化与非港容灾防地区误判优化] - 2026-12-29
 
 ### Added & Changed
-- **新增 `AI补充域名` 远程二进制规则集（`36` → `37` 项 `100% .mrs`，错峰 `57600s` / 16 小时自动更新）**：新增 `mrs/ai_extra.mrs`（`348 B`，`16` 条域名），统一收编 Stage 6 中的 `challenges.cloudflare.com`、`arkoselabs.com`（修复 OpenAI 登录 `auth.openai.com` 因人机验证走香港出口导致的 `unknown_country` 问题）以及 Gemini App / WebChannel、CloudCode、Zed、`ai.com` 等纯域名规则，后续增删 AI 补充域名由 Stash 后台自动拉取，无需手动更新主配置。
+- **新增 `AI补充域名` 远程二进制规则集（`36` → `37` 项 `100% .mrs`，错峰 `57600s` / 16 小时自动更新）**：新增 `mrs/ai_extra.mrs`（`406 B`，`22` 条域名），由 GitHub Actions 自动同步 Sukka `ai.txt` 去重编译并合并 `challenges.cloudflare.com`、`arkoselabs.com`、`runwayml.com` 及 Gemini / CloudCode / Zed 端点，后续增删 AI 补充域名由 Stash 后台自动拉取。
+- **优化 `🔒 非港容灾` 地区顺位与不解锁节点过滤**：将 `🔒 非港容灾` 顺位调整为 `🇯🇵 日本节点 → 🇺🇸 美国节点 → 🇸🇬 新加坡节点 → 🇹🇼 台湾节点`（规避常见台湾广播 IP 触发 OpenAI `unknown_country`），并在五大地区自动组 `exclude-filter` 中新增排除 `不支持AI`、`广播` 节点。
 
 ## [非港容灾与地区组防跳 IP 优化] 150ms 容差与 1800s 探测周期 - 2026-12-29
 
