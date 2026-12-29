@@ -1,6 +1,6 @@
 #SUBSCRIBED https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/zhouxingxing.yaml
 # zhouxingxing | Stash 24h 低功耗防泄露配置模板 (https://github.com/lei-hesheng/zhouxingxing)
-# 建议配合 Stash 覆写 (.stoverride) 注入节点，或于第 5 节 proxy-providers 填写订阅
+# 可直接在本地或第 5 节 proxy-providers 填写个人机场订阅
 
 # 1. 基础运行参数
 mode: rule
@@ -455,7 +455,7 @@ rule-providers:
     interval: 864000
 
 # 5. 机场节点接入（母本留空，切勿提交个人订阅）
-# 推荐：保持 proxies: []，通过 Stash 覆写 (.stoverride) 注入机场；本地直用可取消下方注释
+# 说明：母本保持 proxies: []，本地直用可取消下方 proxy-providers 注释并填入订阅链接
 proxies: []
 
 # proxy-providers:

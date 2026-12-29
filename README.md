@@ -86,33 +86,11 @@ https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/zhouxingxing.yam
 > [!WARNING]
 > **切勿将带有你个人订阅 Token 的链接提交到任何公开 GitHub 仓库或 Gist！** 请仅在本地客户端（Stash 覆写 / 本地配置副本）中填入机场信息。
 
-### 方式一：远程订阅 + `.stoverride` 覆写注入机场（推荐）
-
-由于 [zhouxingxing.yaml](./zhouxingxing.yaml) 第 1 行带有 `#SUBSCRIBED` 托管标记，直接在 Stash 中远程更新配置会覆盖本地对主配置文件的手动修改。因此**最稳妥的方式是通过「覆写（Override）」单独注入你的机场订阅**，这样每次上游配置更新时，你的节点都不会被抹掉：
+### 导入与接入个人机场
 
 1. 在 Stash 中通过链接导入本配置（**配置文件 -> 从 URL 下载**）：
    `https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/zhouxingxing.yaml`
-2. 在 Stash **覆写（Override）** 页面新建一个 `.stoverride` 文件，粘贴以下内容并替换订阅链接，最后启用该覆写即可：
-
-```yaml
-name: 个人机场节点注入
-desc: 为 zhouxingxing 模板注入机场 proxy-providers，独立于远程主配置同步
-
-proxy-providers:
-  airport:
-    url: "https://这里替换为你自己的机场订阅链接"
-    interval: 43200
-    benchmark-url: http://www.gstatic.com/generate_204
-    benchmark-timeout: 5
-    headers:
-      User-Agent: Stash
-```
-
-> 所有地区组与筛选组已开启 `include-all-providers: true`，启用上述覆写并更新策略组后，机场节点会自动归类到对应地区与全量组中，无需手动修改策略组列表。
-
-### 方式二：本地修改直接启用内置模板
-
-若不打算跟随远程 `#SUBSCRIBED` 自动更新，可下载 [zhouxingxing.yaml](./zhouxingxing.yaml) 至本地（或从 iCloud 导入），找到第 5 节 `proxies: []`，删掉或保留空列表后取消下方 `# proxy-providers:` 区块注释，填入你的机场订阅 URL 即可。
+2. 如需本地直接启用内置机场模板，可编辑配置文件第 5 节 `proxies: []`，取消下方 `# proxy-providers:` 区块注释并填入你的机场订阅 URL；所有地区组与筛选组均已开启 `include-all-providers: true`，更新后机场节点会自动归类到对应地区与全量组中，无需手动修改策略组列表。
 
 ---
 
