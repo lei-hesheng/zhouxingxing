@@ -456,7 +456,7 @@ proxies: []
 
 # 6. 策略组（共 24 组）
 # 🚀 默认代理：总控（默认 🛡️ 自动容灾，切区/单节点后常规出海与 DNS 同步生效）
-# 🛡️ 自动容灾 (4000ms 超时 / 50ms 容差) · 🔒 非港容灾 (AI/TikTok 首选台湾防风控) · 地区组 (>=1.5x 过滤)
+# 🛡️ 自动容灾 (4000ms 超时 / 150ms 容差 / 1800s) · 🔒 非港容灾 (AI/TikTok 首选台湾防风控 / 1800s) · 地区组 (>=1.5x 过滤 / 150ms 容差)
 proxy-groups:
 # 核心总控与高频业务组
 - name: 🚀 默认代理
@@ -477,9 +477,9 @@ proxy-groups:
   type: url-test
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/1c8ae0d262993689702cd82156539246fa5b3c7d/icons/failover.png
   url: http://www.gstatic.com/generate_204
-  interval: 600
+  interval: 1800
   timeout: 4000
-  tolerance: 50
+  tolerance: 150
   lazy: true
   proxies:
   - 🇭🇰 香港节点
@@ -491,7 +491,7 @@ proxy-groups:
   type: fallback
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/1c8ae0d262993689702cd82156539246fa5b3c7d/icons/non_hk_failover.png
   url: http://www.gstatic.com/generate_204
-  interval: 600
+  interval: 1800
   timeout: 4000
   lazy: true
   proxies:
@@ -607,14 +607,14 @@ proxy-groups:
   - 🌍 其它节点
   - 📡 全部节点
 
-# 五大地区自动选优（10 分钟静默探测 · 屏蔽公告与 >=1.5x 高倍率节点）
+# 五大地区自动选优（30 分钟静默探测 · 150ms 防抖锁 IP · 屏蔽公告与 >=1.5x 高倍率节点）
 - name: 🇭🇰 香港节点
   type: url-test
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/1c8ae0d262993689702cd82156539246fa5b3c7d/icons/hk.png
   url: http://www.gstatic.com/generate_204
-  interval: 600
+  interval: 1800
   timeout: 4000
-  tolerance: 10
+  tolerance: 150
   lazy: true
   include-all-proxies: true
   include-all-providers: true
@@ -624,9 +624,9 @@ proxy-groups:
   type: url-test
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/1c8ae0d262993689702cd82156539246fa5b3c7d/icons/sg.png
   url: http://www.gstatic.com/generate_204
-  interval: 600
+  interval: 1800
   timeout: 4000
-  tolerance: 10
+  tolerance: 150
   lazy: true
   include-all-proxies: true
   include-all-providers: true
@@ -636,9 +636,9 @@ proxy-groups:
   type: url-test
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/1c8ae0d262993689702cd82156539246fa5b3c7d/icons/jp.png
   url: http://www.gstatic.com/generate_204
-  interval: 600
+  interval: 1800
   timeout: 4000
-  tolerance: 10
+  tolerance: 150
   lazy: true
   include-all-proxies: true
   include-all-providers: true
@@ -648,9 +648,9 @@ proxy-groups:
   type: url-test
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/1c8ae0d262993689702cd82156539246fa5b3c7d/icons/tw.png
   url: http://www.gstatic.com/generate_204
-  interval: 600
+  interval: 1800
   timeout: 4000
-  tolerance: 10
+  tolerance: 150
   lazy: true
   include-all-proxies: true
   include-all-providers: true
@@ -660,9 +660,9 @@ proxy-groups:
   type: url-test
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/1c8ae0d262993689702cd82156539246fa5b3c7d/icons/us.png
   url: http://www.gstatic.com/generate_204
-  interval: 600
+  interval: 1800
   timeout: 4000
-  tolerance: 10
+  tolerance: 150
   lazy: true
   include-all-proxies: true
   include-all-providers: true
