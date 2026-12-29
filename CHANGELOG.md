@@ -7,6 +7,7 @@
 ### Added & Changed
 - **新增 `AI补充域名` 远程二进制规则集（`36` → `37` 项 `100% .mrs`，错峰 `57600s` / 16 小时自动更新）**：新增 `mrs/ai_extra.mrs`（`406 B`，`22` 条域名），由 GitHub Actions 自动同步 Sukka `ai.txt` 去重编译并合并 `challenges.cloudflare.com`、`arkoselabs.com`、`runwayml.com` 及 Gemini / CloudCode / Zed 端点，后续增删 AI 补充域名由 Stash 后台自动拉取。
 - **新增 `国外媒体优先` 远程二进制规则集（`37` → `38` 项 `100% .mrs`，错峰 `1094400s`）**：将 Stage 6 原 `22` 条手写流媒体规则（Netflix / Disney+ / HBO / Hulu / Prime Video / Spotify / 巴哈姆特）全部迁移至 `mrs/media_extra.mrs`，由 GitHub Actions 自动同步 MetaCubeX 对应 `7` 份上游列表并去重编译，主配置规则进一步精简至 `132` 条。
+- **收紧自动探测组 `timeout` 至 `3000ms`**：将全部 `7` 个自动探测组（`🛡️ 自动容灾`、`🔒 非港容灾` 及五大地区组）的测速超时由 `4000ms` 调整为 `3000ms`，加快启动与重载配置时失效节点的淘汰速度。
 - **优化 `🔒 非港容灾` 地区顺位与不解锁节点过滤**：将 `🔒 非港容灾` 顺位调整为 `🇸🇬 新加坡节点 → 🇯🇵 日本节点 → 🇺🇸 美国节点 → 🇹🇼 台湾节点`（规避常见台湾广播 IP 触发 OpenAI `unknown_country`），并在五大地区自动组 `exclude-filter` 中新增排除 `不支持AI`、`广播` 节点。
 
 ## [非港容灾与地区组防跳 IP 优化] 150ms 容差与 1800s 探测周期 - 2026-12-29
