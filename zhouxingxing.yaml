@@ -473,21 +473,7 @@ proxies: []
 # 🚀 默认代理：总控（默认 🛡️ 自动容灾，切区/单节点后常规出海与 DNS 同步生效）
 # 🛡️ 自动容灾 (3000ms 超时 / 150ms 容差 / 1800s) · 🔒 非港容灾 (AI/TikTok 首选新加坡防风控 / 1800s) · 地区组 (>=1.5x 过滤 / 150ms 容差)
 proxy-groups:
-# 核心总控与高频业务组
-- name: 🚀 默认代理
-  type: select
-  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/1c8ae0d262993689702cd82156539246fa5b3c7d/icons/proxy.png
-  proxies:
-  - 🛡️ 自动容灾
-  - 🔒 非港容灾
-  - 🇭🇰 香港节点
-  - 🇸🇬 新加坡节点
-  - 🇯🇵 日本节点
-  - 🇹🇼 台湾节点
-  - 🇺🇸 美国节点
-  - 🌍 其它节点
-  - 📡 全部节点
-  - 🎯 全球直连
+# 核心容灾与高频业务组
 - name: 🛡️ 自动容灾
   type: url-test
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/1c8ae0d262993689702cd82156539246fa5b3c7d/icons/failover.png
@@ -744,6 +730,20 @@ proxy-groups:
   - 🇺🇸 美国节点
   - 🌍 其它节点
   - 📡 全部节点
+- name: 🚀 默认代理
+  type: select
+  icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/1c8ae0d262993689702cd82156539246fa5b3c7d/icons/proxy.png
+  proxies:
+  - 🛡️ 自动容灾
+  - 🔒 非港容灾
+  - 🇭🇰 香港节点
+  - 🇸🇬 新加坡节点
+  - 🇯🇵 日本节点
+  - 🇹🇼 台湾节点
+  - 🇺🇸 美国节点
+  - 🌍 其它节点
+  - 📡 全部节点
+  - 🎯 全球直连
 - name: 🌍 其它节点
   type: select
   icon: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/1c8ae0d262993689702cd82156539246fa5b3c7d/icons/global.png
