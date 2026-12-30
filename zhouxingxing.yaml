@@ -178,7 +178,7 @@ dns:
     'rule-set:微软服务域名': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     'rule-set:BT下载Tracker': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
 
-# 4. 远程规则集（37 项全量 .mrs · 错峰间隔 >= 8h 防并发超时）
+# 4. 远程规则集（38 项全量 .mrs · 错峰间隔 >= 8h 防并发超时）
 rule-providers:
   # IP/ASN 检测
   IP归属地检测:
@@ -278,6 +278,13 @@ rule-providers:
     url: https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.mrs
     path: ./ruleset/awavenue_ads.mrs
     interval: 86400
+  AdGuard去广告:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/adguard_extra.mrs
+    path: ./ruleset/zhouxingxing_adguard_extra.mrs
+    interval: 316800
   中国大陆域名:
     type: http
     behavior: domain
@@ -823,6 +830,7 @@ rules:
 - DOMAIN-SUFFIX,mask-api.icloud.com,REJECT,no-track
 - RULE-SET,秋风去广告,🚫 广告拦截
 - RULE-SET,全局广告规则,🚫 广告拦截
+- RULE-SET,AdGuard去广告,🚫 广告拦截
 - RULE-SET,HTTPDNS与PCDN拦截,🚫 广告拦截
 - RULE-SET,HTTPDNS拦截IP,🚫 广告拦截,no-resolve
 - AND,((DOMAIN-SUFFIX,pull.yximgs.com),(OR,((DOMAIN-KEYWORD,-p2p-v2.pull.yximgs.com),(DOMAIN-KEYWORD,-p2p.pull.yximgs.com)))),🚫 广告拦截

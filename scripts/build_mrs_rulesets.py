@@ -3,6 +3,7 @@
 import argparse
 import ipaddress
 import pathlib
+import re
 import struct
 import sys
 import time
@@ -35,6 +36,7 @@ URLS = {
     "mc_bahamut": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bahamut.list",
     "mc_ads": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list",
     "awavenue": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.yaml",
+    "adguard_sdns": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
     "mc_private": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.list",
     "mc_ntp": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ntp.list",
     "mc_apple_cn": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-cn.list",
@@ -417,11 +419,42 @@ def build_all(
                 media_doms.add(s)
     media_extra_list = _dedup_domain_patterns(media_doms)
 
+    # AdGuard SDNS Filter: extract pure domains, drop whitelists/directs and existing ads/httpdns/pcdn/telemetry duplicates
+    adg_allow: set[str] = set()
+    adg_block: set[str] = set()
+    dom_re = re.compile(r"^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$")
+    for l in raw["adguard_sdns"].splitlines():
+        s = l.strip()
+        if not s or s.startswith(("!", "#")):
+            continue
+        if s.startswith("@@||"):
+            d = s[4:].split("^", 1)[0].split("$", 1)[0].lower()
+            if dom_re.match(d):
+                adg_allow.add(d)
+        elif s.startswith("||") and "^" in s:
+            d, mod = s[2:].split("^", 1)
+            d = d.lower()
+            if mod and not mod.startswith("$important"):
+                continue
+            if dom_re.match(d):
+                adg_block.add(d)
+    adg_block -= adg_allow
+    hp_tel_ex, hp_tel_sf = _parse_domain_set(set(httpdns_pcdn_list) | set(tel_dom_list))
+    adg_dedup_input = {
+        "+." + d
+        for d in adg_block
+        if not _is_covered(d, True, ads_ex, ads_sf)
+        and not _is_covered(d, True, hp_tel_ex, hp_tel_sf)
+        and not _is_covered(d, True, prior_ex, prior_sf)
+    }
+    adguard_extra_list = _dedup_domain_patterns(adg_dedup_input)
+
     # Guard against truncated or HTML error upstream payloads before touching disk
     assert len(httpdns_pcdn_list) >= 50 and len(httpdns_ips) >= 15
     assert len(tel_dom_list) >= 15
     assert len(dir_dom_list) >= 80 and len(ai_ips) >= 500
     assert len(ai_extra_list) >= 15 and len(media_extra_list) >= 300
+    assert len(adguard_extra_list) >= 50000
 
     outputs = {
         "httpdns_pcdn.mrs": encode_mrs_domain(httpdns_pcdn_list),
@@ -431,6 +464,7 @@ def build_all(
         "ai_voice_ip.mrs": encode_mrs_ipcidr(ai_ips),
         "ai_extra.mrs": encode_mrs_domain(ai_extra_list),
         "media_extra.mrs": encode_mrs_domain(media_extra_list),
+        "adguard_extra.mrs": encode_mrs_domain(adguard_extra_list),
     }
 
     summary_lines = [

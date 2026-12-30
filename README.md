@@ -6,7 +6,7 @@
 
 [![Client](https://img.shields.io/badge/Client-Stash-blue?style=flat-square)](https://stash.ws/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
-[![Rule Providers](https://img.shields.io/badge/Rule%20Providers-37%20(100%25%20.mrs)-orange?style=flat-square)](#六37-项远程规则集与错峰周期)
+[![Rule Providers](https://img.shields.io/badge/Rule%20Providers-38%20(100%25%20.mrs)-orange?style=flat-square)](#六38-项远程规则集与错峰周期)
 [![Proxy Groups](https://img.shields.io/badge/Proxy%20Groups-24-purple?style=flat-square)](#五24-个策略组架构说明)
 
 </div>
@@ -17,8 +17,8 @@
 
 `zhouxingxing` 是一个专为 **iOS 端 [Stash](https://stash.ws/)**（同时兼容 macOS / Apple 生态）设计的**低功耗、可长期 7×24 小时免人工干预稳定运行**的开源分流配置模板（**不含任何私人机场节点**）。配置内置全链路 DoH 加密解析与国内外 DNS 自动智能分流机制，在性能、续航功耗与隐私防泄露之间做了深度工程平衡：
 
-- **🚀 8 阶段规则引擎漏斗（100% 二进制 `.mrs` · 零 `classical` 解析 · 仅 `130` 条主规则）**
-  - 全部 `37` 项远程规则集 **100% 采用二进制 `.mrs` 格式**（`domain` Radix Trie $O(L)$ + `ipcidr` 有序区间二分查找 $O(\log N)$）。其中 `7` 枚由本仓库 GitHub Actions 每周自动拉取上游并去重编译（`HTTPDNS与PCDN`、`遥测`、`Sukka直连`、`AI语音IP`、`AI补充域名`、`国外媒体优先`），彻底消除 YAML/文本 `classical` 解析、macOS 无效 `PROCESS-NAME`（`36` 条）与未门控通配符扫描，显著降低 iOS 50 MB NetworkExtension 内存占用并加速启动加载。
+- **🚀 8 阶段规则引擎漏斗（100% 二进制 `.mrs` · 零 `classical` 解析 · 仅 `131` 条主规则）**
+  - 全部 `38` 项远程规则集 **100% 采用二进制 `.mrs` 格式**（`domain` Radix Trie $O(L)$ + `ipcidr` 有序区间二分查找 $O(\log N)$）。其中 `8` 枚由本仓库 GitHub Actions 每周自动拉取上游并去重编译（`AdGuard去广告`、`HTTPDNS与PCDN`、`遥测`、`Sukka直连`、`AI语音IP`、`AI补充域名`、`国外媒体优先`），彻底消除 YAML/文本 `classical` 解析、macOS 无效 `PROCESS-NAME`（`36` 条）与未门控通配符扫描，显著降低 iOS 50 MB NetworkExtension 内存占用并加速启动加载。
   - 通过 `中国大陆域名`（`cn.mrs`）在中段提前截断 80%+ 国内常见流量，绕开后方 `国际游戏平台`、`3` 条补充 IP 检测域名与 `Sukka直连规则`；`AI语音IP段`（`ai_voice_ip.mrs`，`2,305 B`）位于所有 `.mrs` IP 段与 `GEOIP,CN` 之后，日常流量零触发。
   - 彻底清除热路径上的独立 `DOMAIN-REGEX` 与裸 `DOMAIN-WILDCARD` / `DOMAIN-KEYWORD`，全部受限匹配均置入 `DOMAIN-SUFFIX` / `DOMAIN-KEYWORD` 门控 `AND` 条件中（如 `pull.yximgs.com`、`douyucdn.cn`、`qq.com`、`bilivideo.com`、`grammarly.io`、`turn`），99%+ 日常流量短路跳过。
 - **🔒 全天候 DNS / WebRTC / HTTPDNS / PCDN / DoT 旁路防泄露**
@@ -26,8 +26,8 @@
   - 精细划分 `default-nameserver`、`proxy-server-nameserver`、海外 `nameserver` 与 `42` 条 `nameserver-policy`，配合 `63` 项 `fake-ip-filter`（含 `国内银行金融`、`gov.cn`、`12306.cn` 等）跳过局域网、APNs 推送、iOS 时间同步 (`time-ios.apple.com`)、Apple OTA (`mesu`/`sw*`)、运营商 VoWiFi (`3gppnetwork.org`)、主流银行政务券商、NAS 与主机联机域名。
   - Stage 3 集成融合去重版 `HTTPDNS拦截`（MetaCubeX + VirgilClyne `58` 域名 `.mrs`）+ `HTTPDNS拦截IP`（`28` CIDR 合并 `.mrs` + `no-resolve`）、`PCDN拦截`（`39` 域 `.mrs` + 4 条后缀门控通配符）与后台遥测 `遥测丢弃`（`30` 域 `.mrs` + `grammarly.io` 门控通配符 `REJECT-DROP,no-track`）；Stage 4 除全套 WebRTC 防泄露外同步合并阻断非局域网第三方 DoT/DoQ 旁路（`853` 端口），并在 Stage 2 先按端口 `3478/3479` 前置短路再精准豁免 Apple `17.0.0.0/8` 官方 FaceTime / Game Center STUN。
   - `QUIC`（`UDP/443`）规则将 `NETWORK == UDP` 放在首条件，90%+ TCP 连接在 ~2ns 内短路跳过，且自动豁免国内域名与国内 IP。
-- **🔋 37 项远程规则错峰更新（16 小时 ~ 14 天）+ `3000ms` 快速容灾**
-  - 全部 `37` 个 `rule-providers` 的 `interval` 从 `57600s`（16 小时）到 `1209600s`（14 天）按步长错峰分布，**任意两项更新间隔至少相差 `28800s`（8 小时）**，避免移动端并发拉取超时或电量突耗；`7` 个自动选优/容灾组均配置 `timeout: 3000` + `lazy: true`，加速启动重载与死节点淘汰。
+- **🔋 38 项远程规则错峰更新（16 小时 ~ 14 天）+ `3000ms` 快速容灾**
+  - 全部 `38` 个 `rule-providers` 的 `interval` 从 `57600s`（16 小时）到 `1209600s`（14 天）按步长错峰分布，**任意两项更新间隔至少相差 `28800s`（8 小时）**，避免移动端并发拉取超时或电量突耗；`7` 个自动选优/容灾组均配置 `timeout: 3000` + `lazy: true`，加速启动重载与死节点淘汰。
 - **🎯 防跳 IP 锁区、隐私安全与自动/手动双轨选路**
   - 仓库母本保持 `proxies: []` 纯净结构；全部地区节点组均开启 `include-all-proxies: true` 与 `include-all-providers: true`，并内置公告/无效条目正则过滤；五大常用地区自动选优组（`url-test`，`1800s` 静默懒加载、`150ms` 防抖锁 IP 容差）额外自动排除 `>=1.5x` 高倍率及标注 `不支持AI` / `广播` 的节点。
   - 顶层 `🚀 默认代理` 默认指向 `🛡️ 自动容灾`（`150ms` 容差防频繁断流）；专供 AI / TikTok 的 `🔒 非港容灾`（`type: fallback`）采用 **`🇸🇬 新加坡 → 🇯🇵 日本 → 🇺🇸 美国 → 🇹🇼 台湾`** 顺位，正常时死守出口不跳 IP 防风控，整区故障才自动顺延，并配合 `AI补充域名` 统一 `challenges.cloudflare.com` / `arkoselabs.com` 登录人机验证出口，规避 `unknown_country` 与双出口分裂。
@@ -63,7 +63,7 @@ flowchart TD
 ```text
 zhouxingxing/
 ├── zhouxingxing.yaml                  # Stash 主配置母本（含 #SUBSCRIBED 首行与逐段独立前置注释）
-├── mrs/                               # 7 个去重编译的二进制 .mrs 规则集（HTTPDNS与PCDN/遥测/Sukka直连/AI语音IP/AI补充域名/国外媒体优先，100% .mrs）
+├── mrs/                               # 8 个去重编译的二进制 .mrs 规则集（AdGuard/HTTPDNS与PCDN/遥测/Sukka直连/AI语音IP/AI补充域名/国外媒体优先，100% .mrs）
 ├── icons/                             # 24 个统一 256×256 纯矢量 iOS 连续圆角策略组图标（UI 解码内存仅 6 MB，按 commit SHA 固化防旧缓存）
 ├── scripts/build_mrs_rulesets.py      # 上游非 .mrs 规则集去重编译与残留规则检测脚本
 ├── .github/workflows/update-mrs.yml   # GitHub Actions 每周定时同步并重编 mrs/*.mrs（免人工维护）
@@ -127,9 +127,9 @@ https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/zhouxingxing.yam
 
 ---
 
-## 六、37 项远程规则集与错峰周期
+## 六、38 项远程规则集与错峰周期
 
-所有规则集最小更新时间差为 **`28800s`（8 小时）**，分布区间为 **16 小时 ~ 14 天**（**全部 `37` 项均为 `.mrs` 二进制格式，0 项 `classical` 规则集**）：
+所有规则集最小更新时间差为 **`28800s`（8 小时）**，分布区间为 **16 小时 ~ 14 天**（**全部 `38` 项均为 `.mrs` 二进制格式，0 项 `classical` 规则集**）：
 
 | 规则集名称 | 上游来源 | 格式 / 行为 | 更新周期 | 主要用途 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -141,6 +141,7 @@ https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/zhouxingxing.yam
 | `AI国际域名` | MetaCubeX | `domain` / `mrs` | `230400s` (2.7 天) | 国际主流生成式 AI 域名 |
 | `Sukka直连规则` | Sukka（精简编译 `.mrs`） | `domain` / `mrs` | `259200s` (3 天) | 剔除 `36` 条 macOS 进程与 `38` 条重复域后的 `135` 条补充直连域（阶段 7 执行） |
 | `苹果国内CDN` | MetaCubeX (`apple-cn`) | `domain` / `mrs` | `288000s` (3.3 天) | Apple 国内分发节点高速直连（二进制 `.mrs` 自动同步） |
+| `AdGuard去广告` | AdGuard SDNS（去重编译 `.mrs`） | `domain` / `mrs` | `316800s` (3.7 天) | 基于 AdGuard 官方 DNS 规则提取纯域名，剔除白名单/直连及与已有广告/遥测重复项 |
 | `常见代理域名` | MetaCubeX (`gfw`) | `domain` / `mrs` | `345600s` (4 天) | 常见受限海外域名（位于 `中国大陆域名` 之前保底代理） |
 | `中国大陆域名` | MetaCubeX (`cn`) | `domain` / `mrs` | `374400s` (4.3 天) | 核心国内域名集（中段提前截断 80%+ 流量） |
 | `中国大陆IP段` | MetaCubeX (`geoip/cn`) | `ipcidr` / `mrs` | `403200s` (4.7 天) | 国内 IP 段兜底直连与 QUIC 豁免（全 `no-resolve`） |
@@ -194,7 +195,8 @@ https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/zhouxingxing.yam
 
 本配置模板的规则体系、矢量图标资产与工程参考得益于以下优秀的开源项目与维护者，特此致谢：
 
-### 1. 规则与分流数据上游（37 项 `.mrs` `rule-providers`）
+### 1. 规则与分流数据上游（38 项 `.mrs` `rule-providers`）
+- **[AdguardTeam/AdGuardSDNSFilter](https://github.com/AdguardTeam/AdguardSDNSFilter)** — 提供官方开源 AdGuard DNS 过滤列表，经脚本剔除白名单、直连及与已有广告/遥测集重复域后编译为 `mrs/adguard_extra.mrs`
 - **[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)** — 提供 `30` 项官方直连 `.mrs` 规则集、`httpdns.list`（与 VirgilClyne 合并为 `mrs/httpdns.mrs`）及 `7` 份流媒体列表（合并编译为 `mrs/media_extra.mrs`）
 - **[Sukka Ruleset (`ruleset.skk.moe`)](https://ruleset.skk.moe/)** / **[SukkaW/Surge](https://github.com/SukkaW/Surge)** — 提供 `PCDN拦截`（`reject-no-drop`）、`遥测丢弃`（`reject-drop`）、`Sukka直连规则`、`AI语音IP段` 与 `ai.txt`（自动去重同步至 `mrs/ai_extra.mrs`）
 - **[VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries)** — 提供 `HTTPDNS拦截`（`HTTPDNS.Block.yaml`），阻断常见 App 绕过 DNS 直连解析的行为
