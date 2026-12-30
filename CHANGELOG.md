@@ -2,6 +2,12 @@
 
 本项目重要架构与配置演进记录（依据 GitHub 提交历史整理）。
 
+## [合并 `.mrs` 规则集与配置去重] - 2026-12-30
+
+### Changed & Removed
+- **合并 `HTTPDNS拦截` 与 `PCDN拦截` 为 `HTTPDNS与PCDN拦截`（`mrs/httpdns_pcdn.mrs`，`38` → `37` 项 `100% .mrs`）**：将同属 `domain` 行为且同走 `🚫 广告拦截` 的 `httpdns.mrs` 与 `pcdn.mrs` 合并去重编译，减少一次 `RULE-SET` 字典树查找并移除冗余 `.mrs` 文件。
+- **清理配置内联重复项（`132` → `130` 条主规则）**：移除 `nameserver-policy` 与 Stage 6 中已被 `googleapis.cn` 后缀规则完全覆盖的 `services.googleapis.cn`。
+
 ## [AI 补充域名远程 `.mrs` 化与非港容灾防地区误判优化] - 2026-12-29
 
 ### Added & Changed

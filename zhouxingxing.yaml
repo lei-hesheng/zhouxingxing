@@ -132,7 +132,6 @@ dns:
     '*.home.arpa': system
 
     # 代理优先（高于下方苹果直连 / +.cn）
-    'services.googleapis.cn': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
     '+.googleapis.cn': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
     '+.gstatic.com': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
     'guzzoni.apple.com': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
@@ -179,7 +178,7 @@ dns:
     'rule-set:微软服务域名': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     'rule-set:BT下载Tracker': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
 
-# 4. 远程规则集（38 项全量 .mrs · 错峰间隔 >= 8h 防并发超时）
+# 4. 远程规则集（37 项全量 .mrs · 错峰间隔 >= 8h 防并发超时）
 rule-providers:
   # IP/ASN 检测
   IP归属地检测:
@@ -190,13 +189,13 @@ rule-providers:
     path: ./ruleset/geosite_ip_geo_detect.mrs
     interval: 806400
 
-  # HTTPDNS / PCDN / 遥测二进制 .mrs 拦截（已去重编译，消除 classical 解析与线性扫描）
-  HTTPDNS拦截:
+  # HTTPDNS / PCDN / 遥测二进制 .mrs 拦截（已合并去重编译，消除 classical 解析与线性扫描）
+  HTTPDNS与PCDN拦截:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/httpdns.mrs
-    path: ./ruleset/zhouxingxing_httpdns.mrs
+    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/httpdns_pcdn.mrs
+    path: ./ruleset/zhouxingxing_httpdns_pcdn.mrs
     interval: 201600
   HTTPDNS拦截IP:
     type: http
@@ -205,13 +204,6 @@ rule-providers:
     url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/httpdns_ip.mrs
     path: ./ruleset/zhouxingxing_httpdns_ip.mrs
     interval: 979200
-  PCDN拦截:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/pcdn.mrs
-    path: ./ruleset/zhouxingxing_pcdn.mrs
-    interval: 316800
   遥测丢弃:
     type: http
     behavior: domain
@@ -831,9 +823,8 @@ rules:
 - DOMAIN-SUFFIX,mask-api.icloud.com,REJECT,no-track
 - RULE-SET,秋风去广告,🚫 广告拦截
 - RULE-SET,全局广告规则,🚫 广告拦截
-- RULE-SET,HTTPDNS拦截,🚫 广告拦截
+- RULE-SET,HTTPDNS与PCDN拦截,🚫 广告拦截
 - RULE-SET,HTTPDNS拦截IP,🚫 广告拦截,no-resolve
-- RULE-SET,PCDN拦截,🚫 广告拦截
 - AND,((DOMAIN-SUFFIX,pull.yximgs.com),(OR,((DOMAIN-KEYWORD,-p2p-v2.pull.yximgs.com),(DOMAIN-KEYWORD,-p2p.pull.yximgs.com)))),🚫 广告拦截
 - AND,((DOMAIN-SUFFIX,douyucdn.cn),(OR,((DOMAIN-WILDCARD,dyp2p-*.douyucdn.cn),(DOMAIN-WILDCARD,p2p-*.douyucdn.cn),(DOMAIN-WILDCARD,p2pchunk-*.douyucdn.cn),(DOMAIN-WILDCARD,p2plive-*.douyucdn.cn),(DOMAIN-WILDCARD,stun*.douyucdn.cn)))),🚫 广告拦截
 - AND,((DOMAIN-SUFFIX,qq.com),(DOMAIN-WILDCARD,p2p*.qq.com)),🚫 广告拦截
@@ -884,7 +875,6 @@ rules:
 - AND,((DOMAIN-SUFFIX,run.app),(DOMAIN-KEYWORD,antigravity-)),🤖 AI服务
 - IP-CIDR,160.79.104.0/21,🤖 AI服务,no-resolve
 - IP-CIDR6,2607:6bc0::/32,🤖 AI服务,no-resolve
-- DOMAIN,services.googleapis.cn,🔍 谷歌服务
 - DOMAIN-SUFFIX,googleapis.cn,🔍 谷歌服务
 - DOMAIN-SUFFIX,gstatic.com,🔍 谷歌服务
 - RULE-SET,海外即时通讯,💬 即时通讯

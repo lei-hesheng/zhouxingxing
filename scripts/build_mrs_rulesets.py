@@ -342,7 +342,7 @@ def build_all(
                 pcdn_doms.add(("+" + "." + val.lower()) if is_sf else val.lower())
         else:
             pcdn_other.add(s)
-    pcdn_dom_list = _dedup_domain_patterns(pcdn_doms)
+    httpdns_pcdn_list = _dedup_domain_patterns(httpdns_doms | pcdn_doms)
 
     tel_doms: set[str] = set()
     tel_other: set[str] = set()
@@ -418,15 +418,14 @@ def build_all(
     media_extra_list = _dedup_domain_patterns(media_doms)
 
     # Guard against truncated or HTML error upstream payloads before touching disk
-    assert len(httpdns_dom_list) >= 30 and len(httpdns_ips) >= 15
-    assert len(pcdn_dom_list) >= 20 and len(tel_dom_list) >= 15
+    assert len(httpdns_pcdn_list) >= 50 and len(httpdns_ips) >= 15
+    assert len(tel_dom_list) >= 15
     assert len(dir_dom_list) >= 80 and len(ai_ips) >= 500
     assert len(ai_extra_list) >= 15 and len(media_extra_list) >= 300
 
     outputs = {
-        "httpdns.mrs": encode_mrs_domain(httpdns_dom_list),
+        "httpdns_pcdn.mrs": encode_mrs_domain(httpdns_pcdn_list),
         "httpdns_ip.mrs": encode_mrs_ipcidr(httpdns_ips),
-        "pcdn.mrs": encode_mrs_domain(pcdn_dom_list),
         "telemetry.mrs": encode_mrs_domain(tel_dom_list),
         "sukka_direct.mrs": encode_mrs_domain(dir_dom_list),
         "ai_voice_ip.mrs": encode_mrs_ipcidr(ai_ips),
