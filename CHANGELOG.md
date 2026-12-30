@@ -5,7 +5,7 @@
 ## [合并 `.mrs` 规则集与配置去重] - 2026-12-30
 
 ### Changed & Removed
-- **新增 `AdGuard去广告` 开源二进制规则集（`mrs/adguard_extra.mrs`，`37` → `38` 项 `100% .mrs`，错峰 `316800s`）**：基于官方开源 `AdGuardSDNSFilter` 提取纯域名拦截规则，自动剔除白名单（`@@||`）、直连/苹果/微软/国内银行域名及与 `秋风去广告`/`全局广告规则`/`HTTPDNS与PCDN拦截`/`遥测丢弃` 重复的条目后编译为 `.mrs`，由 GitHub Actions 每周自动同步去重。
+- **精简 `AdGuard去广告` 为浏览器核心规则（`mrs/adguard_extra.mrs`，约 `2.0 MB` → `~570 KB`）**：改用官方开源 `AdGuard Base` + `AdGuard Chinese`（`filter_2_Base` + `filter_224_Chinese`）严格全域名网页去广告规则，剔除 `$third-party` 等上下文限定、白名单与已有重复规则，大幅降低 iOS 内存占用。
 - **合并 `HTTPDNS拦截` 与 `PCDN拦截` 为 `HTTPDNS与PCDN拦截`（`mrs/httpdns_pcdn.mrs`，`38` → `37` 项 `100% .mrs`）**：将同属 `domain` 行为且同走 `🚫 广告拦截` 的 `httpdns.mrs` 与 `pcdn.mrs` 合并去重编译，减少一次 `RULE-SET` 字典树查找并移除冗余 `.mrs` 文件。
 - **清理配置内联重复项（`132` → `130` 条主规则）**：移除 `nameserver-policy` 与 Stage 6 中已被 `googleapis.cn` 后缀规则完全覆盖的 `services.googleapis.cn`。
 

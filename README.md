@@ -141,7 +141,7 @@ https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/zhouxingxing.yam
 | `AI国际域名` | MetaCubeX | `domain` / `mrs` | `230400s` (2.7 天) | 国际主流生成式 AI 域名 |
 | `Sukka直连规则` | Sukka（精简编译 `.mrs`） | `domain` / `mrs` | `259200s` (3 天) | 剔除 `36` 条 macOS 进程与 `38` 条重复域后的 `135` 条补充直连域（阶段 7 执行） |
 | `苹果国内CDN` | MetaCubeX (`apple-cn`) | `domain` / `mrs` | `288000s` (3.3 天) | Apple 国内分发节点高速直连（二进制 `.mrs` 自动同步） |
-| `AdGuard去广告` | AdGuard SDNS（去重编译 `.mrs`） | `domain` / `mrs` | `316800s` (3.7 天) | 基于 AdGuard 官方 DNS 规则提取纯域名，剔除白名单/直连及与已有广告/遥测重复项 |
+| `AdGuard去广告` | AdGuard Base + 中文（去重编译 `.mrs`） | `domain` / `mrs` | `316800s` (3.7 天) | 保留 AdGuard 浏览器网页去广告核心域名（Base + Chinese），剔除白名单/直连及已有广告重复项 |
 | `常见代理域名` | MetaCubeX (`gfw`) | `domain` / `mrs` | `345600s` (4 天) | 常见受限海外域名（位于 `中国大陆域名` 之前保底代理） |
 | `中国大陆域名` | MetaCubeX (`cn`) | `domain` / `mrs` | `374400s` (4.3 天) | 核心国内域名集（中段提前截断 80%+ 流量） |
 | `中国大陆IP段` | MetaCubeX (`geoip/cn`) | `ipcidr` / `mrs` | `403200s` (4.7 天) | 国内 IP 段兜底直连与 QUIC 豁免（全 `no-resolve`） |

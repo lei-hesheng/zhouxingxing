@@ -36,7 +36,8 @@ URLS = {
     "mc_bahamut": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bahamut.list",
     "mc_ads": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list",
     "awavenue": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.yaml",
-    "adguard_sdns": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
+    "adguard_base": "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_2_Base/filter.txt",
+    "adguard_cn": "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_224_Chinese/filter.txt",
     "mc_private": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.list",
     "mc_ntp": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ntp.list",
     "mc_apple_cn": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-cn.list",
@@ -419,25 +420,26 @@ def build_all(
                 media_doms.add(s)
     media_extra_list = _dedup_domain_patterns(media_doms)
 
-    # AdGuard SDNS Filter: extract pure domains, drop whitelists/directs and existing ads/httpdns/pcdn/telemetry duplicates
+    # AdGuard Browser Ads (Base + Chinese): extract strict whole-domain rules, drop whitelists/directs and existing duplicates
     adg_allow: set[str] = set()
     adg_block: set[str] = set()
     dom_re = re.compile(r"^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$")
-    for l in raw["adguard_sdns"].splitlines():
-        s = l.strip()
-        if not s or s.startswith(("!", "#")):
-            continue
-        if s.startswith("@@||"):
-            d = s[4:].split("^", 1)[0].split("$", 1)[0].lower()
-            if dom_re.match(d):
-                adg_allow.add(d)
-        elif s.startswith("||") and "^" in s:
-            d, mod = s[2:].split("^", 1)
-            d = d.lower()
-            if mod and not mod.startswith("$important"):
+    for txt in (raw["adguard_base"], raw["adguard_cn"]):
+        for l in txt.splitlines():
+            s = l.strip()
+            if not s or s.startswith(("!", "#")):
                 continue
-            if dom_re.match(d):
-                adg_block.add(d)
+            if s.startswith("@@||"):
+                d = s[4:].split("^", 1)[0].split("$", 1)[0].lower()
+                if dom_re.match(d):
+                    adg_allow.add(d)
+            elif s.startswith("||") and "^" in s:
+                d, mod = s[2:].split("^", 1)
+                d = d.lower()
+                if mod and not mod.startswith(("$important", "$all", "$popup", "$document")):
+                    continue
+                if dom_re.match(d):
+                    adg_block.add(d)
     adg_block -= adg_allow
     hp_tel_ex, hp_tel_sf = _parse_domain_set(set(httpdns_pcdn_list) | set(tel_dom_list))
     adg_dedup_input = {
@@ -454,7 +456,7 @@ def build_all(
     assert len(tel_dom_list) >= 15
     assert len(dir_dom_list) >= 80 and len(ai_ips) >= 500
     assert len(ai_extra_list) >= 15 and len(media_extra_list) >= 300
-    assert len(adguard_extra_list) >= 50000
+    assert len(adguard_extra_list) >= 30000
 
     outputs = {
         "httpdns_pcdn.mrs": encode_mrs_domain(httpdns_pcdn_list),
