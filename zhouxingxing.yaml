@@ -176,7 +176,7 @@ dns:
     'rule-set:微软服务域名': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     'rule-set:BT下载Tracker': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
 
-# 4. 远程规则集（31 项全量 .mrs · 错峰间隔 >= 8h 防并发超时）
+# 4. 远程规则集（32 项全量 .mrs · 错峰间隔 >= 8h 防并发超时）
 rule-providers:
   # IP/ASN 检测
   IP归属地检测:
@@ -239,6 +239,13 @@ rule-providers:
     url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/media_extra.mrs
     path: ./ruleset/zhouxingxing_media_extra.mrs
     interval: 1094400
+  境外热门应用:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/overseas_apps.mrs
+    path: ./ruleset/zhouxingxing_overseas_apps.mrs
+    interval: 144000
 
   # .mrs 二进制字典树（国内 / 业务）
   国内直连加速:
@@ -828,7 +835,14 @@ rules:
 - DOMAIN-SUFFIX,googleapis.cn,🔍 谷歌服务
 - DOMAIN-SUFFIX,gstatic.com,🔍 谷歌服务
 - RULE-SET,海外即时通讯,💬 即时通讯
+- DOMAIN-SUFFIX,zoom.us,💬 即时通讯
 - RULE-SET,海外社交媒体,📸 社交媒体
+- DOMAIN-SUFFIX,reddit.com,📸 社交媒体
+- DOMAIN-SUFFIX,redd.it,📸 社交媒体
+- DOMAIN-SUFFIX,pinterest.com,📸 社交媒体
+- DOMAIN-SUFFIX,snapchat.com,📸 社交媒体
+- DOMAIN-SUFFIX,tumblr.com,📸 社交媒体
+- DOMAIN-SUFFIX,quora.com,📸 社交媒体
 - RULE-SET,GitHub服务,🐱 GitHub
 - RULE-SET,TikTok服务,🎵 TikTok
 - RULE-SET,YouTube服务,▶️ YouTube
@@ -837,8 +851,7 @@ rules:
 - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,🔍 谷歌服务
 - RULE-SET,谷歌服务域名,🔍 谷歌服务
 - RULE-SET,网速测试服务,🏎️ 测速工具
-- DOMAIN-SUFFIX,tailscale.com,🚀 默认代理
-- DOMAIN-SUFFIX,ts.net,🚀 默认代理
+- RULE-SET,境外热门应用,🚀 默认代理
 - RULE-SET,常见代理域名,🚀 默认代理
 - RULE-SET,苹果服务域名,🍎 苹果服务
 

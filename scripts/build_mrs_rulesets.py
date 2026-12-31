@@ -413,7 +413,15 @@ def build_all(
             sk_ai_other.add(s)
     ai_all_list = _dedup_domain_patterns(ai_all_doms)
 
-    cn_cdn_doms: set[str] = set()
+    cn_cdn_doms: set[str] = {
+        "+.115.com",
+        "+.alipan.com",
+        "+.aliyundrive.com",
+        "+.123pan.com",
+        "+.123pan.cn",
+        "+.quark.cn",
+        "+.baidupcs.com",
+    }
     for ck in ("mc_ms_cn", "mc_games_cn", "mc_game_dl", "mc_apple_cn"):
         for l in raw[ck].splitlines():
             s = l.strip().lower()
@@ -421,13 +429,42 @@ def build_all(
                 cn_cdn_doms.add(s)
     cn_direct_cdn_list = _dedup_domain_patterns(cn_cdn_doms)
 
-    media_doms: set[str] = {"+.fxnetworks.com", "+.max.com", "+.amazonvideo.com"}
+    media_doms: set[str] = {
+        "+.fxnetworks.com",
+        "+.max.com",
+        "+.amazonvideo.com",
+        "+.bilibili.tv",
+        "+.niconico.jp",
+        "+.nicovideo.jp",
+        "+.twitch.tv",
+        "+.ttvnw.net",
+        "+.crunchyroll.com",
+        "+.soundcloud.com",
+    }
     for mk in ("mc_netflix", "mc_disney", "mc_spotify", "mc_hbo", "mc_hulu", "mc_primevideo", "mc_bahamut"):
         for l in raw[mk].splitlines():
             s = l.strip().lower()
             if s and not s.startswith("#"):
                 media_doms.add(s)
     media_extra_list = _dedup_domain_patterns(media_doms)
+
+    overseas_apps_list = _dedup_domain_patterns({
+        "+.notion.so",
+        "+.notion.site",
+        "+.figma.com",
+        "+.1password.com",
+        "+.bitwarden.com",
+        "+.raycast.com",
+        "+.linear.app",
+        "+.vercel.com",
+        "+.supabase.com",
+        "+.grammarly.com",
+        "+.deepl.com",
+        "+.duolingo.com",
+        "+.obsidian.md",
+        "+.tailscale.com",
+        "+.ts.net",
+    })
 
     # Merged Ads + HTTPDNS + PCDN (AWAvenue + MetaCubeX ads + AdGuard Base/CN + HTTPDNS + Sukka PCDN)
     adg_allow: set[str] = set()
@@ -461,7 +498,7 @@ def build_all(
     assert len(ads_all_list) >= 60000 and len(httpdns_ips) >= 15
     assert len(tel_dom_list) >= 15
     assert len(dir_dom_list) >= 80 and len(ai_ips) >= 500
-    assert len(ai_all_list) >= 200 and len(cn_direct_cdn_list) >= 150 and len(media_extra_list) >= 300
+    assert len(ai_all_list) >= 200 and len(cn_direct_cdn_list) >= 150 and len(media_extra_list) >= 300 and len(overseas_apps_list) >= 10
 
     outputs = {
         "ads_all.mrs": encode_mrs_domain(ads_all_list),
@@ -472,6 +509,7 @@ def build_all(
         "ai_all.mrs": encode_mrs_domain(ai_all_list),
         "cn_direct_cdn.mrs": encode_mrs_domain(cn_direct_cdn_list),
         "media_extra.mrs": encode_mrs_domain(media_extra_list),
+        "overseas_apps.mrs": encode_mrs_domain(overseas_apps_list),
     }
 
     summary_lines = [

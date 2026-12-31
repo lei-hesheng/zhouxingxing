@@ -2,6 +2,14 @@
 
 本项目重要架构与配置演进记录（依据 GitHub 提交历史整理）。
 
+## [补充国内网盘直连与境外热门软件分流优化] - 2026-12-31
+
+### Added & Changed
+- **补充国内主流网盘高速直连**：在 `国内直连加速`（`mrs/cn_direct_cdn.mrs`）中补充阿里云盘（`alipan.com`/`aliyundrive.com`）、123 云盘（`123pan.com`/`123pan.cn`）、夸克网盘（`quark.cn`）、115 网盘（`115.com`）与百度网盘下载域（`baidupcs.com`），在 Stage 5 先行直连放行。
+- **补全境外热门软件与社交/流媒体分流**：
+  - 新增 `境外热门应用`（`mrs/overseas_apps.mrs`，`144000s`），覆盖 Notion、Figma、1Password、Bitwarden、Raycast、Linear、Vercel、Supabase、Grammarly、DeepL、Duolingo、Obsidian 与 Tailscale 走 `🚀 默认代理`。
+  - 在 Stage 6 补充 `zoom.us`（`💬 即时通讯`）、`reddit.com`/`redd.it`/`pinterest.com`/`snapchat.com`/`tumblr.com`/`quora.com`（`📸 社交媒体`），并在 `国外媒体优先`（`mrs/media_extra.mrs`）补充 Twitch、Crunchyroll、SoundCloud、Bilibili 海外版与 Niconico。
+
 ## [同类业务规则集合并去重编译 `.mrs`] - 2026-12-31
 
 ### Changed & Removed
