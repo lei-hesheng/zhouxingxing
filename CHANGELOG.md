@@ -2,6 +2,12 @@
 
 本项目重要架构与配置演进记录（依据 GitHub 提交历史整理）。
 
+## [同类业务规则集合并去重编译 `.mrs`] - 2026-12-31
+
+### Changed & Removed
+- **合并 Stage 6 `AI国际域名` 与 `AI补充域名` 为 `AI服务域名`（`mrs/ai_all.mrs`）**：合并 MetaCubeX `category-ai-!cn`、Sukka `ai.txt`、登录人机验证与 Gemini 端点并跨源去重。
+- **合并 Stage 5 四套国内直连为 `国内直连加速`（`mrs/cn_direct_cdn.mrs`）**：合并 `微软中国服务`、`国内游戏平台`、`游戏下载CDN` 与 `苹果国内CDN` 并去重编译；`rule-providers` 精简至 `31` 项（`100% .mrs`），主规则精简至 `124` 条，移除 `mrs/ai_extra.mrs`。
+
 ## [四合一去广告合并编译 `.mrs`] - 2026-12-31
 
 ### Changed & Removed

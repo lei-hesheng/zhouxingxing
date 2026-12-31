@@ -44,6 +44,7 @@ URLS = {
     "mc_apple": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.list",
     "mc_cn": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.list",
     "mc_ms": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.list",
+    "mc_ms_cn": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft@cn.list",
     "mc_games_cn": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games@cn.list",
     "mc_game_dl": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-game-platforms-download.list",
     "mc_tracker": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-public-tracker.list",
@@ -394,8 +395,7 @@ def build_all(
         else:
             ai_other.add(s)
 
-    mc_ai_ex, mc_ai_sf = _parse_domain_set({l.strip() for l in raw["mc_ai"].splitlines() if l.strip()})
-    ai_extra_doms: set[str] = set(AI_EXTRA_DOMAINS)
+    ai_all_doms: set[str] = {l.strip().lower() for l in raw["mc_ai"].splitlines() if l.strip()} | set(AI_EXTRA_DOMAINS)
     sk_ai_other: set[str] = set()
     for l in raw["sk_ai"].splitlines():
         s = l.strip()
@@ -405,13 +405,21 @@ def build_all(
         val_l = val.strip().lower()
         if val_l in AI_EXTRA_EXCLUDE:
             continue
-        if rtype in ("DOMAIN", "DOMAIN-SUFFIX"):
-            is_sf = rtype == "DOMAIN-SUFFIX"
-            if not _is_covered(val_l, is_sf, mc_ai_ex, mc_ai_sf):
-                ai_extra_doms.add(("+" + "." + val_l) if is_sf else val_l)
+        if rtype == "DOMAIN":
+            ai_all_doms.add(val_l)
+        elif rtype == "DOMAIN-SUFFIX":
+            ai_all_doms.add("+." + val_l)
         else:
             sk_ai_other.add(s)
-    ai_extra_list = _dedup_domain_patterns(ai_extra_doms)
+    ai_all_list = _dedup_domain_patterns(ai_all_doms)
+
+    cn_cdn_doms: set[str] = set()
+    for ck in ("mc_ms_cn", "mc_games_cn", "mc_game_dl", "mc_apple_cn"):
+        for l in raw[ck].splitlines():
+            s = l.strip().lower()
+            if s and not s.startswith("#"):
+                cn_cdn_doms.add(s)
+    cn_direct_cdn_list = _dedup_domain_patterns(cn_cdn_doms)
 
     media_doms: set[str] = {"+.fxnetworks.com", "+.max.com", "+.amazonvideo.com"}
     for mk in ("mc_netflix", "mc_disney", "mc_spotify", "mc_hbo", "mc_hulu", "mc_primevideo", "mc_bahamut"):
@@ -453,7 +461,7 @@ def build_all(
     assert len(ads_all_list) >= 60000 and len(httpdns_ips) >= 15
     assert len(tel_dom_list) >= 15
     assert len(dir_dom_list) >= 80 and len(ai_ips) >= 500
-    assert len(ai_extra_list) >= 15 and len(media_extra_list) >= 300
+    assert len(ai_all_list) >= 200 and len(cn_direct_cdn_list) >= 150 and len(media_extra_list) >= 300
 
     outputs = {
         "ads_all.mrs": encode_mrs_domain(ads_all_list),
@@ -461,7 +469,8 @@ def build_all(
         "telemetry.mrs": encode_mrs_domain(tel_dom_list),
         "sukka_direct.mrs": encode_mrs_domain(dir_dom_list),
         "ai_voice_ip.mrs": encode_mrs_ipcidr(ai_ips),
-        "ai_extra.mrs": encode_mrs_domain(ai_extra_list),
+        "ai_all.mrs": encode_mrs_domain(ai_all_list),
+        "cn_direct_cdn.mrs": encode_mrs_domain(cn_direct_cdn_list),
         "media_extra.mrs": encode_mrs_domain(media_extra_list),
     }
 

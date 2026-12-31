@@ -171,14 +171,12 @@ dns:
     'rule-set:NTP授时服务': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     'rule-set:中国大陆域名': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     'rule-set:国内银行金融': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
-    'rule-set:国内游戏平台': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
-    'rule-set:游戏下载CDN': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
-    'rule-set:苹果国内CDN': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
+    'rule-set:国内直连加速': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     'rule-set:苹果服务域名': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     'rule-set:微软服务域名': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     'rule-set:BT下载Tracker': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
 
-# 4. 远程规则集（35 项全量 .mrs · 错峰间隔 >= 8h 防并发超时）
+# 4. 远程规则集（31 项全量 .mrs · 错峰间隔 >= 8h 防并发超时）
 rule-providers:
   # IP/ASN 检测
   IP归属地检测:
@@ -227,12 +225,12 @@ rule-providers:
     url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/ai_voice_ip.mrs
     path: ./ruleset/zhouxingxing_ai_voice_ip.mrs
     interval: 172800
-  AI补充域名:
+  AI服务域名:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/ai_extra.mrs
-    path: ./ruleset/zhouxingxing_ai_extra.mrs
+    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/ai_all.mrs
+    path: ./ruleset/zhouxingxing_ai_all.mrs
     interval: 57600
   国外媒体优先:
     type: http
@@ -242,13 +240,13 @@ rule-providers:
     path: ./ruleset/zhouxingxing_media_extra.mrs
     interval: 1094400
 
-  # .mrs 二进制字典树（国内 / 广告 / 业务）
-  苹果国内CDN:
+  # .mrs 二进制字典树（国内 / 业务）
+  国内直连加速:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-cn.mrs
-    path: ./ruleset/geosite_apple_cn.mrs
+    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/cn_direct_cdn.mrs
+    path: ./ruleset/zhouxingxing_cn_direct_cdn.mrs
     interval: 288000
   局域网与私有域:
     type: http
@@ -285,20 +283,6 @@ rule-providers:
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/gfw.mrs
     path: ./ruleset/geosite_gfw.mrs
     interval: 345600
-  微软中国服务:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft@cn.mrs
-    path: ./ruleset/geosite_microsoft_cn.mrs
-    interval: 777600
-  国内游戏平台:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games@cn.mrs
-    path: ./ruleset/geosite_games_cn.mrs
-    interval: 662400
   国内银行金融:
     type: http
     behavior: domain
@@ -306,13 +290,6 @@ rule-providers:
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-bank-cn.mrs
     path: ./ruleset/geosite_bank_cn.mrs
     interval: 1036800
-  游戏下载CDN:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-game-platforms-download.mrs
-    path: ./ruleset/geosite_game_download.mrs
-    interval: 691200
   BT下载Tracker:
     type: http
     behavior: domain
@@ -320,13 +297,6 @@ rule-providers:
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-public-tracker.mrs
     path: ./ruleset/geosite_public_tracker.mrs
     interval: 1065600
-  AI国际域名:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs
-    path: ./ruleset/geosite_ai.mrs
-    interval: 230400
   苹果智能AI:
     type: http
     behavior: domain
@@ -835,10 +805,7 @@ rules:
 - DOMAIN-SUFFIX,msftncsi.com,🎯 全球直连
 - RULE-SET,苹果智能AI,🤖 AI服务
 - RULE-SET,AppleTV流媒体,📺 国外媒体
-- RULE-SET,微软中国服务,🎯 全球直连
-- RULE-SET,国内游戏平台,🎯 全球直连
-- RULE-SET,游戏下载CDN,🎯 全球直连
-- RULE-SET,苹果国内CDN,🎯 全球直连
+- RULE-SET,国内直连加速,🎯 全球直连
 - RULE-SET,国内银行金融,🎯 全球直连
 - DOMAIN-SUFFIX,95559.com,🎯 全球直连
 - RULE-SET,BT下载Tracker,🎯 全球直连
@@ -852,9 +819,8 @@ rules:
 - DOMAIN,www.bing.com,🚀 默认代理
 - DOMAIN-SUFFIX,copilot.microsoft.com,🤖 AI服务
 - DOMAIN,steamcommunity.com,🚀 默认代理
-- RULE-SET,AI国际域名,🤖 AI服务
-# 远程可自动更新的 AI 补充域（含登录人机验证 challenges.cloudflare.com / arkoselabs.com 与 Gemini 端点）
-- RULE-SET,AI补充域名,🤖 AI服务
+# 合并 MetaCubeX AI + Sukka ai.txt + 登录人机验证 + Gemini/CloudCode/Zed 端点（自动同步上游 .mrs）
+- RULE-SET,AI服务域名,🤖 AI服务
 - DOMAIN-KEYWORD,openai,🤖 AI服务
 - AND,((DOMAIN-SUFFIX,run.app),(DOMAIN-KEYWORD,antigravity-)),🤖 AI服务
 - IP-CIDR,160.79.104.0/21,🤖 AI服务,no-resolve
