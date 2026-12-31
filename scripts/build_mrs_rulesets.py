@@ -346,6 +346,7 @@ def build_all(
         else:
             pcdn_other.add(s)
     httpdns_pcdn_list = _dedup_domain_patterns(httpdns_doms | pcdn_doms)
+    assert len(httpdns_pcdn_list) >= 50
 
     tel_doms: set[str] = set()
     tel_other: set[str] = set()
@@ -420,7 +421,7 @@ def build_all(
                 media_doms.add(s)
     media_extra_list = _dedup_domain_patterns(media_doms)
 
-    # AdGuard Browser Ads (Base + Chinese): extract strict whole-domain rules, drop whitelists/directs and existing duplicates
+    # Merged Ads + HTTPDNS + PCDN (AWAvenue + MetaCubeX ads + AdGuard Base/CN + HTTPDNS + Sukka PCDN)
     adg_allow: set[str] = set()
     adg_block: set[str] = set()
     dom_re = re.compile(r"^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$")
@@ -441,32 +442,27 @@ def build_all(
                 if dom_re.match(d):
                     adg_block.add(d)
     adg_block -= adg_allow
-    hp_tel_ex, hp_tel_sf = _parse_domain_set(set(httpdns_pcdn_list) | set(tel_dom_list))
-    adg_dedup_input = {
-        "+." + d
-        for d in adg_block
-        if not _is_covered(d, True, ads_ex, ads_sf)
-        and not _is_covered(d, True, hp_tel_ex, hp_tel_sf)
-        and not _is_covered(d, True, prior_ex, prior_sf)
-    }
-    adguard_extra_list = _dedup_domain_patterns(adg_dedup_input)
+    hp_tel_ex, hp_tel_sf = _parse_domain_set(httpdns_doms | pcdn_doms | set(tel_dom_list))
+    merged_ads_doms: set[str] = set(ads_lines) | httpdns_doms | pcdn_doms
+    for d in adg_block:
+        if not _is_covered(d, True, hp_tel_ex, hp_tel_sf) and not _is_covered(d, True, prior_ex, prior_sf):
+            merged_ads_doms.add("+." + d)
+    ads_all_list = _dedup_domain_patterns({p.lower() for p in merged_ads_doms if p.strip()})
 
     # Guard against truncated or HTML error upstream payloads before touching disk
-    assert len(httpdns_pcdn_list) >= 50 and len(httpdns_ips) >= 15
+    assert len(ads_all_list) >= 60000 and len(httpdns_ips) >= 15
     assert len(tel_dom_list) >= 15
     assert len(dir_dom_list) >= 80 and len(ai_ips) >= 500
     assert len(ai_extra_list) >= 15 and len(media_extra_list) >= 300
-    assert len(adguard_extra_list) >= 30000
 
     outputs = {
-        "httpdns_pcdn.mrs": encode_mrs_domain(httpdns_pcdn_list),
+        "ads_all.mrs": encode_mrs_domain(ads_all_list),
         "httpdns_ip.mrs": encode_mrs_ipcidr(httpdns_ips),
         "telemetry.mrs": encode_mrs_domain(tel_dom_list),
         "sukka_direct.mrs": encode_mrs_domain(dir_dom_list),
         "ai_voice_ip.mrs": encode_mrs_ipcidr(ai_ips),
         "ai_extra.mrs": encode_mrs_domain(ai_extra_list),
         "media_extra.mrs": encode_mrs_domain(media_extra_list),
-        "adguard_extra.mrs": encode_mrs_domain(adguard_extra_list),
     }
 
     summary_lines = [

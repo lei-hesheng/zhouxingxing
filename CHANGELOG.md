@@ -2,6 +2,11 @@
 
 本项目重要架构与配置演进记录（依据 GitHub 提交历史整理）。
 
+## [四合一去广告合并编译 `.mrs`] - 2026-12-31
+
+### Changed & Removed
+- **合并全部域名级去广告规则为单一 `去广告合集`（`mrs/ads_all.mrs`，`38` → `35` 项 `100% .mrs`，`131` → `128` 条主规则）**：将 `秋风去广告`（AWAvenue）、`全局广告规则`（MetaCubeX）、`AdGuard去广告`（Base + Chinese 浏览器规则）与 `HTTPDNS与PCDN拦截` 统一在 GitHub Actions 中自动拉取上游、剔除白名单/直连并跨源去重后编译为单棵二进制 `.mrs` 字典树，减少 3 次 `RULE-SET` 查找并移除 `mrs/httpdns_pcdn.mrs` 与 `mrs/adguard_extra.mrs`。
+
 ## [合并 `.mrs` 规则集与配置去重] - 2026-12-30
 
 ### Changed & Removed

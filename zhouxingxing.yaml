@@ -178,7 +178,7 @@ dns:
     'rule-set:微软服务域名': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     'rule-set:BT下载Tracker': ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
 
-# 4. 远程规则集（38 项全量 .mrs · 错峰间隔 >= 8h 防并发超时）
+# 4. 远程规则集（35 项全量 .mrs · 错峰间隔 >= 8h 防并发超时）
 rule-providers:
   # IP/ASN 检测
   IP归属地检测:
@@ -189,14 +189,14 @@ rule-providers:
     path: ./ruleset/geosite_ip_geo_detect.mrs
     interval: 806400
 
-  # HTTPDNS / PCDN / 遥测二进制 .mrs 拦截（已合并去重编译，消除 classical 解析与线性扫描）
-  HTTPDNS与PCDN拦截:
+  # 合并去广告 / HTTPDNS / PCDN / 遥测二进制 .mrs 拦截（已去重编译，消除 classical 解析与重复查找）
+  去广告合集:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/httpdns_pcdn.mrs
-    path: ./ruleset/zhouxingxing_httpdns_pcdn.mrs
-    interval: 201600
+    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/ads_all.mrs
+    path: ./ruleset/zhouxingxing_ads_all.mrs
+    interval: 86400
   HTTPDNS拦截IP:
     type: http
     behavior: ipcidr
@@ -264,27 +264,6 @@ rule-providers:
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ntp.mrs
     path: ./ruleset/geosite_ntp.mrs
     interval: 1123200
-  全局广告规则:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.mrs
-    path: ./ruleset/geosite_ads.mrs
-    interval: 129600
-  秋风去广告:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.mrs
-    path: ./ruleset/awavenue_ads.mrs
-    interval: 86400
-  AdGuard去广告:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/adguard_extra.mrs
-    path: ./ruleset/zhouxingxing_adguard_extra.mrs
-    interval: 316800
   中国大陆域名:
     type: http
     behavior: domain
@@ -828,10 +807,7 @@ rules:
 - DOMAIN-SUFFIX,mask.icloud.com,REJECT,no-track
 - DOMAIN-SUFFIX,mask-h2.icloud.com,REJECT,no-track
 - DOMAIN-SUFFIX,mask-api.icloud.com,REJECT,no-track
-- RULE-SET,秋风去广告,🚫 广告拦截
-- RULE-SET,全局广告规则,🚫 广告拦截
-- RULE-SET,AdGuard去广告,🚫 广告拦截
-- RULE-SET,HTTPDNS与PCDN拦截,🚫 广告拦截
+- RULE-SET,去广告合集,🚫 广告拦截
 - RULE-SET,HTTPDNS拦截IP,🚫 广告拦截,no-resolve
 - AND,((DOMAIN-SUFFIX,pull.yximgs.com),(OR,((DOMAIN-KEYWORD,-p2p-v2.pull.yximgs.com),(DOMAIN-KEYWORD,-p2p.pull.yximgs.com)))),🚫 广告拦截
 - AND,((DOMAIN-SUFFIX,douyucdn.cn),(OR,((DOMAIN-WILDCARD,dyp2p-*.douyucdn.cn),(DOMAIN-WILDCARD,p2p-*.douyucdn.cn),(DOMAIN-WILDCARD,p2pchunk-*.douyucdn.cn),(DOMAIN-WILDCARD,p2plive-*.douyucdn.cn),(DOMAIN-WILDCARD,stun*.douyucdn.cn)))),🚫 广告拦截
