@@ -499,14 +499,14 @@ def build_all(
     assert len(ai_all_list) >= 200 and len(cn_direct_cdn_list) >= 150 and len(media_extra_list) >= 300 and len(overseas_apps_list) >= 10
 
     outputs = {
-        "ads_all.mrs": encode_mrs_domain(ads_all_list),
-        "httpdns_ip.mrs": encode_mrs_ipcidr(httpdns_ips),
-        "telemetry.mrs": encode_mrs_domain(tel_dom_list),
+        "adblock_merged.mrs": encode_mrs_domain(ads_all_list),
+        "httpdns_block_ip.mrs": encode_mrs_ipcidr(httpdns_ips),
+        "telemetry_block.mrs": encode_mrs_domain(tel_dom_list),
         "sukka_direct.mrs": encode_mrs_domain(dir_dom_list),
         "ai_voice_ip.mrs": encode_mrs_ipcidr(ai_ips),
-        "ai_all.mrs": encode_mrs_domain(ai_all_list),
+        "ai_domains.mrs": encode_mrs_domain(ai_all_list),
         "cn_direct_cdn.mrs": encode_mrs_domain(cn_direct_cdn_list),
-        "media_extra.mrs": encode_mrs_domain(media_extra_list),
+        "streaming_media.mrs": encode_mrs_domain(media_extra_list),
         "overseas_apps.mrs": encode_mrs_domain(overseas_apps_list),
     }
 

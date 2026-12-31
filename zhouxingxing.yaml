@@ -192,22 +192,22 @@ rule-providers:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/ads_all.mrs
-    path: ./ruleset/zhouxingxing_ads_all.mrs
+    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/adblock_merged.mrs
+    path: ./ruleset/zhouxingxing_adblock_merged.mrs
     interval: 86400
   HTTPDNS拦截IP:
     type: http
     behavior: ipcidr
     format: mrs
-    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/httpdns_ip.mrs
-    path: ./ruleset/zhouxingxing_httpdns_ip.mrs
+    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/httpdns_block_ip.mrs
+    path: ./ruleset/zhouxingxing_httpdns_block_ip.mrs
     interval: 1022400
   遥测丢弃:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/telemetry.mrs
-    path: ./ruleset/zhouxingxing_telemetry.mrs
+    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/telemetry_block.mrs
+    path: ./ruleset/zhouxingxing_telemetry_block.mrs
     interval: 842400
 
   # Sukka 精简编译 .mrs（已剔除 iOS 无效进程规则、重复域与冗余 ASN，后置执行）
@@ -229,15 +229,15 @@ rule-providers:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/ai_all.mrs
-    path: ./ruleset/zhouxingxing_ai_all.mrs
+    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/ai_domains.mrs
+    path: ./ruleset/zhouxingxing_ai_domains.mrs
     interval: 57600
   国外媒体优先:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/media_extra.mrs
-    path: ./ruleset/zhouxingxing_media_extra.mrs
+    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/streaming_media.mrs
+    path: ./ruleset/zhouxingxing_streaming_media.mrs
     interval: 266400
   境外热门应用:
     type: http

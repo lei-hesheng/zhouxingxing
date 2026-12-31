@@ -2,6 +2,11 @@
 
 本项目重要架构与配置演进记录（依据 GitHub 提交历史整理）。
 
+## [规范 `mrs/` 规则集文件名以便辨认] - 2026-12-31
+
+### Changed
+- **统一规范仓库 `mrs/` 文件命名**：移除模糊的 `_extra` / `_all` 后缀，重命名为语义更清晰的 `adblock_merged.mrs`（原 `ads_all.mrs`）、`httpdns_block_ip.mrs`（原 `httpdns_ip.mrs`）、`telemetry_block.mrs`（原 `telemetry.mrs`）、`ai_domains.mrs`（原 `ai_all.mrs`）与 `streaming_media.mrs`（原 `media_extra.mrs`），并同步更新主配置、`build_mrs_rulesets.py` 与 `README.md`。
+
 ## [精简去广告合集体积（-90.6%）] - 2026-12-31
 
 ### Changed
