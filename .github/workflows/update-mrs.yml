@@ -2,7 +2,8 @@ name: Update Binary MRS Rulesets
 
 on:
   schedule:
-    - cron: "17 4 * * 0"
+    # 每天 UTC 17:23（北京时间凌晨 01:23，避开整点拥堵，落于 01:00~03:00）
+    - cron: "23 17 * * *"
   workflow_dispatch:
 
 permissions:

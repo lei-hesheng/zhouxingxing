@@ -18,7 +18,7 @@
 `zhouxingxing` 是一个专为 **iOS 端 [Stash](https://stash.ws/)**（同时兼容 macOS / Apple 生态）设计的**低功耗、可长期 7×24 小时免人工干预稳定运行**的开源分流配置模板（**不含任何私人机场节点**）。配置内置全链路 DoH 加密解析与国内外 DNS 自动智能分流机制，在性能、续航功耗与隐私防泄露之间做了深度工程平衡：
 
 - **🚀 8 阶段规则引擎漏斗（100% 二进制 `.mrs` · 零 `classical` 解析 · 仅 `130` 条主规则）**
-  - 全部 `32` 项远程规则集 **100% 采用二进制 `.mrs` 格式**（`domain` Radix Trie $O(L)$ + `ipcidr` 有序区间二分查找 $O(\log N)$）。其中 `9` 枚由本仓库 GitHub Actions 每周自动拉取上游并跨源去重编译（`去广告合集`、`HTTPDNS拦截IP`、`遥测`、`Sukka直连`、`AI语音IP`、`AI服务域名`、`国内直连加速`、`国外媒体优先`、`境外热门应用`），彻底消除 YAML/文本 `classical` 解析、macOS 无效 `PROCESS-NAME`（`36` 条）与未门控通配符扫描，显著降低 iOS 50 MB NetworkExtension 内存占用并加速启动加载。
+  - 全部 `32` 项远程规则集 **100% 采用二进制 `.mrs` 格式**（`domain` Radix Trie $O(L)$ + `ipcidr` 有序区间二分查找 $O(\log N)$）。其中 `9` 枚由本仓库 GitHub Actions 每日凌晨 `01:23`（北京时间）自动拉取上游并跨源去重编译（`去广告合集`、`HTTPDNS拦截IP`、`遥测`、`Sukka直连`、`AI语音IP`、`AI服务域名`、`国内直连加速`、`国外媒体优先`、`境外热门应用`），彻底消除 YAML/文本 `classical` 解析、macOS 无效 `PROCESS-NAME`（`36` 条）与未门控通配符扫描，显著降低 iOS 50 MB NetworkExtension 内存占用并加速启动加载。
   - 通过 `中国大陆域名`（`cn.mrs`）在中段提前截断 80%+ 国内常见流量，绕开后方 `国际游戏平台`、`3` 条补充 IP 检测域名与 `Sukka直连规则`；`AI语音IP段`（`ai_voice_ip.mrs`，`2,305 B`）位于所有 `.mrs` IP 段与 `GEOIP,CN` 之后，日常流量零触发。
   - 彻底清除热路径上的独立 `DOMAIN-REGEX` 与裸 `DOMAIN-WILDCARD` / `DOMAIN-KEYWORD`，全部受限匹配均置入 `DOMAIN-SUFFIX` / `DOMAIN-KEYWORD` 门控 `AND` 条件中（如 `pull.yximgs.com`、`douyucdn.cn`、`qq.com`、`bilivideo.com`、`grammarly.io`、`turn`），99%+ 日常流量短路跳过。
 - **🔒 全天候 DNS / WebRTC / HTTPDNS / PCDN / DoT 旁路防泄露**
@@ -66,7 +66,7 @@ zhouxingxing/
 ├── mrs/                               # 9 个去重编译的二进制 .mrs 规则集（去广告合集/HTTPDNS_IP/遥测/Sukka直连/AI语音IP/AI服务域名/国内直连加速/国外媒体优先/境外热门应用，100% .mrs）
 ├── icons/                             # 24 个统一 256×256 纯矢量 iOS 连续圆角策略组图标（UI 解码内存仅 6 MB，按 commit SHA 固化防旧缓存）
 ├── scripts/build_mrs_rulesets.py      # 上游非 .mrs 规则集去重编译与残留规则检测脚本
-├── .github/workflows/update-mrs.yml   # GitHub Actions 每周定时同步并重编 mrs/*.mrs（免人工维护）
+├── .github/workflows/update-mrs.yml   # GitHub Actions 每日凌晨 01:23 自动同步并重编 mrs/*.mrs（免人工维护）
 ├── README.md                          # 项目说明文档、使用指南、策略组与规则集清单
 ├── CHANGELOG.md                       # 配置与架构演进变更记录
 ├── LICENSE                            # MIT 开源许可证
