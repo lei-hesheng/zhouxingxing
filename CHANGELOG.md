@@ -2,6 +2,11 @@
 
 本项目重要架构与配置演进记录（依据 GitHub 提交历史整理）。
 
+## [精简去广告合集体积（-90.6%）] - 2026-12-31
+
+### Changed
+- **剔除臃肿的 `AdGuard Base`，保留全部核心去广告与中文网页拦截**：`去广告合集`（`mrs/ads_all.mrs`）保留 `秋风去广告`、`MetaCubeX category-ads-all`、`AdGuard 中文浏览器规则`（`filter_224_Chinese`）与 `HTTPDNS/PCDN`，规则体积由 `596 KB`（`68,929` 条）降至约 `55 KB`（约 `7,200` 条），大幅节省 iOS 内存。
+
 ## [补充国内网盘直连与境外热门软件分流优化] - 2026-12-31
 
 ### Added & Changed

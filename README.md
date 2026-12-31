@@ -134,7 +134,7 @@ https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/zhouxingxing.yam
 | 规则集名称 | 上游来源 | 格式 / 行为 | 更新周期 | 主要用途 |
 | :--- | :--- | :--- | :--- | :--- |
 | `AI服务域名` | MetaCubeX + Sukka `ai.txt` + 本仓库（合并 `.mrs`） | `domain` / `mrs` | `57600s` (16 小时) | 合并国际 AI 域名、`ai.txt`、登录人机验证（`challenges.cloudflare.com` / `arkoselabs.com`）与 Gemini 端点 |
-| `去广告合集` | AWAvenue + MetaCubeX + AdGuard Base/中文 + HTTPDNS + PCDN（合并 `.mrs`） | `domain` / `mrs` | `86400s` (1 天) | 四合一共用单棵字典树去重编译，统一拦截 App 开屏/网页广告、HTTPDNS 与 PCDN 域名 |
+| `去广告合集` | AWAvenue + MetaCubeX + AdGuard 中文 + HTTPDNS + PCDN（合并 `.mrs`） | `domain` / `mrs` | `86400s` (1 天) | 四合一共用单棵字典树去重编译，统一拦截 App 开屏/中文网页广告、HTTPDNS 与 PCDN 域名 |
 | `常见代理域名` | MetaCubeX (`gfw`) | `domain` / `mrs` | `122400s` (1.4 天) | 常见受限海外域名（位于 `中国大陆域名` 之前保底代理） |
 | `中国大陆域名` | MetaCubeX (`cn`) | `domain` / `mrs` | `158400s` (1.8 天) | 核心国内域名集（中段提前截断 80%+ 流量） |
 | `境外热门应用` | 本仓库维护（编译 `.mrs`） | `domain` / `mrs` | `194400s` (2.3 天) | 覆盖 Notion、Figma、1Password、Bitwarden、Raycast、Linear、Vercel、Supabase、DeepL、Obsidian、Tailscale 等境外热门生产力/效率软件 |

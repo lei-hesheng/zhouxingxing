@@ -36,7 +36,6 @@ URLS = {
     "mc_bahamut": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bahamut.list",
     "mc_ads": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list",
     "awavenue": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.yaml",
-    "adguard_base": "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_2_Base/filter.txt",
     "adguard_cn": "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_224_Chinese/filter.txt",
     "mc_private": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.list",
     "mc_ntp": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ntp.list",
@@ -466,26 +465,25 @@ def build_all(
         "+.ts.net",
     })
 
-    # Merged Ads + HTTPDNS + PCDN (AWAvenue + MetaCubeX ads + AdGuard Base/CN + HTTPDNS + Sukka PCDN)
+    # Merged Ads + HTTPDNS + PCDN (AWAvenue + MetaCubeX ads + AdGuard CN + HTTPDNS + Sukka PCDN)
     adg_allow: set[str] = set()
     adg_block: set[str] = set()
     dom_re = re.compile(r"^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$")
-    for txt in (raw["adguard_base"], raw["adguard_cn"]):
-        for l in txt.splitlines():
-            s = l.strip()
-            if not s or s.startswith(("!", "#")):
+    for l in raw["adguard_cn"].splitlines():
+        s = l.strip()
+        if not s or s.startswith(("!", "#")):
+            continue
+        if s.startswith("@@||"):
+            d = s[4:].split("^", 1)[0].split("$", 1)[0].lower()
+            if dom_re.match(d):
+                adg_allow.add(d)
+        elif s.startswith("||") and "^" in s:
+            d, mod = s[2:].split("^", 1)
+            d = d.lower()
+            if mod and not mod.startswith(("$important", "$all", "$popup", "$document")):
                 continue
-            if s.startswith("@@||"):
-                d = s[4:].split("^", 1)[0].split("$", 1)[0].lower()
-                if dom_re.match(d):
-                    adg_allow.add(d)
-            elif s.startswith("||") and "^" in s:
-                d, mod = s[2:].split("^", 1)
-                d = d.lower()
-                if mod and not mod.startswith(("$important", "$all", "$popup", "$document")):
-                    continue
-                if dom_re.match(d):
-                    adg_block.add(d)
+            if dom_re.match(d):
+                adg_block.add(d)
     adg_block -= adg_allow
     hp_tel_ex, hp_tel_sf = _parse_domain_set(httpdns_doms | pcdn_doms | set(tel_dom_list))
     merged_ads_doms: set[str] = set(ads_lines) | httpdns_doms | pcdn_doms
@@ -495,7 +493,7 @@ def build_all(
     ads_all_list = _dedup_domain_patterns({p.lower() for p in merged_ads_doms if p.strip()})
 
     # Guard against truncated or HTML error upstream payloads before touching disk
-    assert len(ads_all_list) >= 60000 and len(httpdns_ips) >= 15
+    assert len(ads_all_list) >= 5000 and len(httpdns_ips) >= 15
     assert len(tel_dom_list) >= 15
     assert len(dir_dom_list) >= 80 and len(ai_ips) >= 500
     assert len(ai_all_list) >= 200 and len(cn_direct_cdn_list) >= 150 and len(media_extra_list) >= 300 and len(overseas_apps_list) >= 10
