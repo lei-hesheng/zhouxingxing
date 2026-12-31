@@ -135,36 +135,36 @@ https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/zhouxingxing.yam
 | :--- | :--- | :--- | :--- | :--- |
 | `AI服务域名` | MetaCubeX + Sukka `ai.txt` + 本仓库（合并 `.mrs`） | `domain` / `mrs` | `57600s` (16 小时) | 合并国际 AI 域名、`ai.txt`、登录人机验证（`challenges.cloudflare.com` / `arkoselabs.com`）与 Gemini 端点 |
 | `去广告合集` | AWAvenue + MetaCubeX + AdGuard Base/中文 + HTTPDNS + PCDN（合并 `.mrs`） | `domain` / `mrs` | `86400s` (1 天) | 四合一共用单棵字典树去重编译，统一拦截 App 开屏/网页广告、HTTPDNS 与 PCDN 域名 |
-| `境外热门应用` | 本仓库维护（编译 `.mrs`） | `domain` / `mrs` | `144000s` (1.7 天) | 覆盖 Notion、Figma、1Password、Bitwarden、Raycast、Linear、Vercel、Supabase、DeepL、Obsidian、Tailscale 等境外热门生产力/效率软件 |
-| `AI语音IP段` | Sukka（去重编译 `.mrs`） | `ipcidr` / `mrs` | `172800s` (2 天) | ChatGPT Voice 等 `853` 个实时语音底层 UDP CIDR（由 `31.3 KB` 压至 `2.3 KB`，阶段 8 末位执行） |
-| `Sukka直连规则` | Sukka（精简编译 `.mrs`） | `domain` / `mrs` | `259200s` (3 天) | 剔除 `36` 条 macOS 进程与 `38` 条重复域后的 `135` 条补充直连域（阶段 7 执行） |
-| `国内直连加速` | MetaCubeX（4 合 1 编译 `.mrs`） | `domain` / `mrs` | `288000s` (3.3 天) | 合并 `microsoft@cn`、`games@cn`、游戏下载 CDN 与 `apple-cn` 四套直连域名集并去重（阶段 5 执行） |
-| `常见代理域名` | MetaCubeX (`gfw`) | `domain` / `mrs` | `345600s` (4 天) | 常见受限海外域名（位于 `中国大陆域名` 之前保底代理） |
-| `中国大陆域名` | MetaCubeX (`cn`) | `domain` / `mrs` | `374400s` (4.3 天) | 核心国内域名集（中段提前截断 80%+ 流量） |
-| `中国大陆IP段` | MetaCubeX (`geoip/cn`) | `ipcidr` / `mrs` | `403200s` (4.7 天) | 国内 IP 段兜底直连与 QUIC 豁免（全 `no-resolve`） |
-| `海外即时通讯` | MetaCubeX | `domain` / `mrs` | `432000s` (5 天) | Telegram、Discord、Slack、WhatsApp 等域名 |
-| `海外社交媒体` | MetaCubeX | `domain` / `mrs` | `460800s` (5.3 天) | X、Instagram、Facebook、Reddit 等非国内社交域 |
-| `GitHub服务` | MetaCubeX | `domain` / `mrs` | `489600s` (5.7 天) | GitHub 相关域名 |
-| `YouTube服务` | MetaCubeX | `domain` / `mrs` | `518400s` (6 天) | YouTube 相关域名 |
-| `TikTok服务` | MetaCubeX | `domain` / `mrs` | `547200s` (6.3 天) | TikTok 相关域名 |
-| `谷歌服务域名` | MetaCubeX | `domain` / `mrs` | `576000s` (6.7 天) | Google 主站与服务域名 |
-| `国外流媒体合集` | MetaCubeX | `domain` / `mrs` | `604800s` (7 天) | 全球娱乐/视频流媒体兜底集合 |
-| `国际游戏平台` | MetaCubeX | `domain` / `mrs` | `633600s` (7.3 天) | 游戏发行商与国际联机服务域名 |
-| `苹果服务域名` | MetaCubeX | `domain` / `mrs` | `720000s` (8.3 天) | Apple 非 CDN 核心服务域名 |
-| `微软服务域名` | MetaCubeX | `domain` / `mrs` | `748800s` (8.7 天) | Microsoft 常规域直连（`www.bing.com` 与 `copilot` 已先行特例分流） |
-| `IP归属地检测` | MetaCubeX | `domain` / `mrs` | `806400s` (9.3 天) | 常见 IP 与 ASN 查询类站点 |
-| `网速测试服务` | MetaCubeX | `domain` / `mrs` | `835200s` (9.7 天) | 国际测速平台与测速节点域名 |
-| `谷歌服务IP段` | MetaCubeX (`geoip/google`) | `ipcidr` / `mrs` | `864000s` (10 天) | Google 无域名直连 IP 兜底 |
-| `TelegramIP段` | MetaCubeX (`geoip/telegram`) | `ipcidr` / `mrs` | `892800s` (10.3 天) | Telegram MTProto 直连 IP 段兜底 |
-| `遥测丢弃` | Sukka（编译 `.mrs`） | `domain` / `mrs` | `921600s` (10.7 天) | 静默丢弃 `30` 个后台打点遥测域（`REJECT-DROP,no-track`），防重试风暴耗电 |
-| `苹果智能AI` | MetaCubeX | `domain` / `mrs` | `950400s` (11 天) | Apple Intelligence 相关 AI 服务域名 |
-| `HTTPDNS拦截IP` | VirgilClyne（编译 `.mrs`） | `ipcidr` / `mrs` | `979200s` (11.3 天) | `28` 条 HTTPDNS 直连 IPv4/IPv6 CIDR 二分拦截（`188 B`，带 `no-resolve`） |
-| `AppleTV流媒体` | MetaCubeX | `domain` / `mrs` | `1008000s` (11.7 天) | Apple TV+ 流媒体相关域名 |
-| `国内银行金融` | MetaCubeX (`category-bank-cn`) | `domain` / `mrs` | `1036800s` (12 天) | `140` 家国内主流银行/银联/支付域名直连并跳过 Fake-IP，防金融 App 检测 |
-| `BT下载Tracker` | MetaCubeX | `domain` / `mrs` | `1065600s` (12.3 天) | 公共 BT Tracker 列表直连（避免 P2P 耗尽机场流量） |
-| `国外媒体优先` | MetaCubeX（7 合 1 编译 `.mrs`） | `domain` / `mrs` | `1094400s` (12.7 天) | 自动合并同步 Netflix / Disney+ / HBO / Hulu / Prime Video / Spotify / 巴哈姆特域名（阶段 6 优先分流） |
-| `NTP授时服务` | MetaCubeX | `domain` / `mrs` | `1123200s` (13 天) | 系统时钟同步服务器直连 |
-| `局域网与私有域` | MetaCubeX | `domain` / `mrs` | `1209600s` (14 天) | 内网及私有域名快速放行 |
+| `常见代理域名` | MetaCubeX (`gfw`) | `domain` / `mrs` | `122400s` (1.4 天) | 常见受限海外域名（位于 `中国大陆域名` 之前保底代理） |
+| `中国大陆域名` | MetaCubeX (`cn`) | `domain` / `mrs` | `158400s` (1.8 天) | 核心国内域名集（中段提前截断 80%+ 流量） |
+| `境外热门应用` | 本仓库维护（编译 `.mrs`） | `domain` / `mrs` | `194400s` (2.3 天) | 覆盖 Notion、Figma、1Password、Bitwarden、Raycast、Linear、Vercel、Supabase、DeepL、Obsidian、Tailscale 等境外热门生产力/效率软件 |
+| `中国大陆IP段` | MetaCubeX (`geoip/cn`) | `ipcidr` / `mrs` | `230400s` (2.7 天) | 国内 IP 段兜底直连与 QUIC 豁免（全 `no-resolve`） |
+| `国外媒体优先` | MetaCubeX（7 合 1 编译 `.mrs`） | `domain` / `mrs` | `266400s` (3.1 天) | 自动合并同步 Netflix / Disney+ / HBO / Hulu / Prime Video / Spotify / 巴哈姆特 / Twitch / Crunchyroll 等流媒体（阶段 6 优先分流） |
+| `海外即时通讯` | MetaCubeX | `domain` / `mrs` | `302400s` (3.5 天) | Telegram、Discord、Slack、WhatsApp 等域名 |
+| `海外社交媒体` | MetaCubeX | `domain` / `mrs` | `338400s` (3.9 天) | X、Instagram、Facebook、Threads 等非国内社交域 |
+| `YouTube服务` | MetaCubeX | `domain` / `mrs` | `374400s` (4.3 天) | YouTube 相关域名 |
+| `TikTok服务` | MetaCubeX | `domain` / `mrs` | `410400s` (4.8 天) | TikTok 相关域名 |
+| `GitHub服务` | MetaCubeX | `domain` / `mrs` | `446400s` (5.2 天) | GitHub 相关域名 |
+| `谷歌服务域名` | MetaCubeX | `domain` / `mrs` | `482400s` (5.6 天) | Google 主站与服务域名 |
+| `国内直连加速` | MetaCubeX + 国内网盘（合并 `.mrs`） | `domain` / `mrs` | `518400s` (6.0 天) | 合并 `microsoft@cn`、`games@cn`、游戏下载 CDN、`apple-cn` 与主流网盘并去重（阶段 5 执行） |
+| `Sukka直连规则` | Sukka（精简编译 `.mrs`） | `domain` / `mrs` | `554400s` (6.4 天) | 剔除 `36` 条 macOS 进程与 `38` 条重复域后的 `135` 条补充直连域（阶段 7 执行） |
+| `AI语音IP段` | Sukka（去重编译 `.mrs`） | `ipcidr` / `mrs` | `590400s` (6.8 天) | ChatGPT Voice 等 `853` 个实时语音底层 UDP CIDR（由 `31.3 KB` 压至 `2.3 KB`，阶段 8 末位执行） |
+| `国外流媒体合集` | MetaCubeX | `domain` / `mrs` | `626400s` (7.3 天) | 全球娱乐/视频流媒体兜底集合 |
+| `国际游戏平台` | MetaCubeX | `domain` / `mrs` | `662400s` (7.7 天) | 游戏发行商与国际联机服务域名 |
+| `苹果服务域名` | MetaCubeX | `domain` / `mrs` | `698400s` (8.1 天) | Apple 非 CDN 核心服务域名 |
+| `微软服务域名` | MetaCubeX | `domain` / `mrs` | `734400s` (8.5 天) | Microsoft 常规域直连（`www.bing.com` 与 `copilot` 已先行特例分流） |
+| `谷歌服务IP段` | MetaCubeX (`geoip/google`) | `ipcidr` / `mrs` | `770400s` (8.9 天) | Google 无域名直连 IP 兜底 |
+| `TelegramIP段` | MetaCubeX (`geoip/telegram`) | `ipcidr` / `mrs` | `806400s` (9.3 天) | Telegram MTProto 直连 IP 段兜底 |
+| `遥测丢弃` | Sukka（编译 `.mrs`） | `domain` / `mrs` | `842400s` (9.8 天) | 静默丢弃 `30` 个后台打点遥测域（`REJECT-DROP,no-track`），防重试风暴耗电 |
+| `IP归属地检测` | MetaCubeX | `domain` / `mrs` | `878400s` (10.2 天) | 常见 IP 与 ASN 查询类站点 |
+| `网速测试服务` | MetaCubeX | `domain` / `mrs` | `914400s` (10.6 天) | 国际测速平台与测速节点域名 |
+| `苹果智能AI` | MetaCubeX | `domain` / `mrs` | `950400s` (11.0 天) | Apple Intelligence 相关 AI 服务域名 |
+| `AppleTV流媒体` | MetaCubeX | `domain` / `mrs` | `986400s` (11.4 天) | Apple TV+ 流媒体相关域名 |
+| `HTTPDNS拦截IP` | VirgilClyne（编译 `.mrs`） | `ipcidr` / `mrs` | `1022400s` (11.8 天) | `28` 条 HTTPDNS 直连 IPv4/IPv6 CIDR 二分拦截（`188 B`，带 `no-resolve`） |
+| `国内银行金融` | MetaCubeX (`category-bank-cn`) | `domain` / `mrs` | `1058400s` (12.3 天) | `140` 家国内主流银行/银联/支付域名直连并跳过 Fake-IP，防金融 App 检测 |
+| `BT下载Tracker` | MetaCubeX | `domain` / `mrs` | `1101600s` (12.8 天) | 公共 BT Tracker 列表直连（避免 P2P 耗尽机场流量） |
+| `NTP授时服务` | MetaCubeX | `domain` / `mrs` | `1152000s` (13.3 天) | 系统时钟同步服务器直连 |
+| `局域网与私有域` | MetaCubeX | `domain` / `mrs` | `1209600s` (14.0 天) | 内网及私有域名快速放行 |
 
 ---
 

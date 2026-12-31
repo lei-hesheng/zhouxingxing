@@ -185,7 +185,7 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ip-geo-detect.mrs
     path: ./ruleset/geosite_ip_geo_detect.mrs
-    interval: 806400
+    interval: 878400
 
   # 合并去广告 / HTTPDNS / PCDN / 遥测二进制 .mrs 拦截（已去重编译，消除 classical 解析与重复查找）
   去广告合集:
@@ -201,14 +201,14 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/httpdns_ip.mrs
     path: ./ruleset/zhouxingxing_httpdns_ip.mrs
-    interval: 979200
+    interval: 1022400
   遥测丢弃:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/telemetry.mrs
     path: ./ruleset/zhouxingxing_telemetry.mrs
-    interval: 921600
+    interval: 842400
 
   # Sukka 精简编译 .mrs（已剔除 iOS 无效进程规则、重复域与冗余 ASN，后置执行）
   Sukka直连规则:
@@ -217,14 +217,14 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/sukka_direct.mrs
     path: ./ruleset/zhouxingxing_sukka_direct.mrs
-    interval: 259200
+    interval: 554400
   AI语音IP段:
     type: http
     behavior: ipcidr
     format: mrs
     url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/ai_voice_ip.mrs
     path: ./ruleset/zhouxingxing_ai_voice_ip.mrs
-    interval: 172800
+    interval: 590400
   AI服务域名:
     type: http
     behavior: domain
@@ -238,14 +238,14 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/media_extra.mrs
     path: ./ruleset/zhouxingxing_media_extra.mrs
-    interval: 1094400
+    interval: 266400
   境外热门应用:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/overseas_apps.mrs
     path: ./ruleset/zhouxingxing_overseas_apps.mrs
-    interval: 144000
+    interval: 194400
 
   # .mrs 二进制字典树（国内 / 业务）
   国内直连加速:
@@ -254,7 +254,7 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/cn_direct_cdn.mrs
     path: ./ruleset/zhouxingxing_cn_direct_cdn.mrs
-    interval: 288000
+    interval: 518400
   局域网与私有域:
     type: http
     behavior: domain
@@ -268,42 +268,42 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ntp.mrs
     path: ./ruleset/geosite_ntp.mrs
-    interval: 1123200
+    interval: 1152000
   中国大陆域名:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs
     path: ./ruleset/geosite_cn.mrs
-    interval: 374400
+    interval: 158400
   中国大陆IP段:
     type: http
     behavior: ipcidr
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs
     path: ./ruleset/geoip_cn.mrs
-    interval: 403200
+    interval: 230400
   常见代理域名:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/gfw.mrs
     path: ./ruleset/geosite_gfw.mrs
-    interval: 345600
+    interval: 122400
   国内银行金融:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-bank-cn.mrs
     path: ./ruleset/geosite_bank_cn.mrs
-    interval: 1036800
+    interval: 1058400
   BT下载Tracker:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-public-tracker.mrs
     path: ./ruleset/geosite_public_tracker.mrs
-    interval: 1065600
+    interval: 1101600
   苹果智能AI:
     type: http
     behavior: domain
@@ -317,98 +317,98 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-tvplus.mrs
     path: ./ruleset/geosite_apple_tvplus.mrs
-    interval: 1008000
+    interval: 986400
   海外即时通讯:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-communication.mrs
     path: ./ruleset/geosite_communication.mrs
-    interval: 432000
+    interval: 302400
   海外社交媒体:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-social-media-!cn.mrs
     path: ./ruleset/geosite_social_media.mrs
-    interval: 460800
+    interval: 338400
   GitHub服务:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs
     path: ./ruleset/geosite_github.mrs
-    interval: 489600
+    interval: 446400
   网速测试服务:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-speedtest.mrs
     path: ./ruleset/geosite_speedtest.mrs
-    interval: 835200
+    interval: 914400
   YouTube服务:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs
     path: ./ruleset/geosite_youtube.mrs
-    interval: 518400
+    interval: 374400
   苹果服务域名:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs
     path: ./ruleset/geosite_apple.mrs
-    interval: 720000
+    interval: 698400
   微软服务域名:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs
     path: ./ruleset/geosite_microsoft.mrs
-    interval: 748800
+    interval: 734400
   谷歌服务域名:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs
     path: ./ruleset/geosite_google.mrs
-    interval: 576000
+    interval: 482400
   TikTok服务:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs
     path: ./ruleset/geosite_tiktok.mrs
-    interval: 547200
+    interval: 410400
   国际游戏平台:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games.mrs
     path: ./ruleset/geosite_games.mrs
-    interval: 633600
+    interval: 662400
   国外流媒体合集:
     type: http
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-entertainment.mrs
     path: ./ruleset/geosite_entertainment.mrs
-    interval: 604800
+    interval: 626400
   TelegramIP段:
     type: http
     behavior: ipcidr
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs
     path: ./ruleset/geoip_telegram.mrs
-    interval: 892800
+    interval: 806400
   谷歌服务IP段:
     type: http
     behavior: ipcidr
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/google.mrs
     path: ./ruleset/geoip_google.mrs
-    interval: 864000
+    interval: 770400
 
 # 5. 机场节点接入（母本留空，切勿提交个人订阅）
 # 说明：母本保持 proxies: []，本地直用可取消下方 proxy-providers 注释并填入订阅链接
