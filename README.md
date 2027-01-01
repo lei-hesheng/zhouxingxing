@@ -5,7 +5,7 @@
 **专为 iOS 端 Stash 设计的低功耗长稳分流配置：7×24 小时免人工干预自动运行，内置全链路 DNS 加密与国内外 DNS 智能自动选择**
 
 [![Client](https://img.shields.io/badge/Client-Stash-blue?style=flat-square)](https://stash.ws/)
-[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
+[![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square)](./LICENSE)
 [![Rule Providers](https://img.shields.io/badge/Rule%20Providers-32%20(100%25%20.mrs)-orange?style=flat-square)](#六32-项远程规则集与错峰周期)
 [![Proxy Groups](https://img.shields.io/badge/Proxy%20Groups-24-purple?style=flat-square)](#五24-个策略组架构说明)
 
@@ -69,7 +69,7 @@ zhouxingxing/
 ├── .github/workflows/update-mrs.yml   # GitHub Actions 每日凌晨 01:23 自动同步并重编 mrs/*.mrs（免人工维护）
 ├── README.md                          # 项目说明文档、使用指南、策略组与规则集清单
 ├── CHANGELOG.md                       # 配置与架构演进变更记录
-├── LICENSE                            # MIT 开源许可证
+├── LICENSE                            # GNU GPL v3.0 开源许可证
 └── .gitignore                         # 本地私有配置与缓存目录忽略规则
 ```
 
@@ -219,4 +219,4 @@ https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/zhouxingxing.yam
 
 ### License
 
-本项目基于 [MIT License](./LICENSE) 开源。
+本项目基于 [GNU General Public License v3.0 (GPL-3.0)](./LICENSE) 开源：任何衍生修改、二次分发或打包发布均须保留原作者署名与本声明，并须以相同的 GPL-3.0 协议开放源代码与规则。
