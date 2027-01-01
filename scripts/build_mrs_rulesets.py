@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Compile and deduplicate non-.mrs open-source rulesets into binary MRSv1 files."""
 
 import argparse
