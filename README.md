@@ -63,7 +63,6 @@ flowchart TD
 ```text
 zhouxingxing/
 ├── zhouxingxing.yaml                  # Stash 主配置母本（含 #SUBSCRIBED 首行与逐段独立前置注释）
-├── mrs/                               # 9 个去重编译的二进制 .mrs 规则集（去广告合集/HTTPDNS_IP/遥测/Sukka直连/AI语音IP/AI服务域名/国内直连加速/国外媒体优先/境外热门应用，100% .mrs）
 ├── icons/                             # 24 个统一 256×256 纯矢量 iOS 连续圆角策略组图标（UI 解码内存仅 6 MB，按 commit SHA 固化防旧缓存）
 ├── scripts/build_mrs_rulesets.py      # 上游规则集去重编译脚本（产物每日发布至 GitHub Release mrs-latest）
 ├── .github/workflows/update-mrs.yml   # GitHub Actions 每日凌晨 01:23 自动编译并发布至 Release mrs-latest（零 Git 历史膨胀）
@@ -181,7 +180,7 @@ https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/zhouxingxing.yam
 4. **打开国内网银、群晖 QuickConnect 或 ToDesk 会受 Fake-IP 影响吗？**
    `fake-ip-filter` 与 `nameserver-policy`、`rules` 已同步加入微信/支付宝/银联、三大运营商认证、115、ToDesk、Synology、UGREEN 等常见非 `.cn` 国内域名，直接返回真实 IP 并直连放行。
 5. **为什么「巴哈姆特动画疯」走 `📺 国外媒体` 而不直接写死 `🇹🇼 台湾节点`？**
-   巴哈姆特已与其他主流流媒体合并编译为远程自动更新的 `国外媒体优先`（`mrs/streaming_media.mrs`）并统一走 `📺 国外媒体`，以保持你在 `📺 国外媒体` 内统一手动选节点及故障兜底的能力。平时观看动画疯只需在 `📺 国外媒体` 中点选 `🇹🇼 台湾节点`。
+   巴哈姆特已与其他主流流媒体合并编译为远程自动更新的 `国外媒体优先`（Release `mrs-latest/streaming_media.mrs`）并统一走 `📺 国外媒体`，以保持你在 `📺 国外媒体` 内统一手动选节点及故障兜底的能力。平时观看动画疯只需在 `📺 国外媒体` 中点选 `🇹🇼 台湾节点`。
 
 ---
 
@@ -190,9 +189,9 @@ https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/zhouxingxing.yam
 本配置模板的规则体系、矢量图标资产与工程参考得益于以下优秀的开源项目与维护者，特此致谢：
 
 ### 1. 规则与分流数据上游（32 项 `.mrs` `rule-providers`）
-- **[AdguardTeam/AdGuardSDNSFilter](https://github.com/AdguardTeam/AdguardSDNSFilter)** — 提供官方开源 AdGuard DNS 过滤列表，经脚本剔除白名单、直连及与已有广告/遥测集重复域后编译为 `mrs/adguard_extra.mrs`
-- **[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)** — 提供 `30` 项官方直连 `.mrs` 规则集、`httpdns.list`（与 VirgilClyne 合并为 `mrs/adblock_merged.mrs`）及 `7` 份流媒体列表（合并编译为 `mrs/streaming_media.mrs`）
-- **[Sukka Ruleset (`ruleset.skk.moe`)](https://ruleset.skk.moe/)** / **[SukkaW/Surge](https://github.com/SukkaW/Surge)** — 提供 `PCDN拦截`（`reject-no-drop`）、`遥测丢弃`（`reject-drop`）、`Sukka直连规则`、`AI语音IP段` 与 `ai.txt`（自动去重同步至 `mrs/ai_domains.mrs`）
+- **[AdguardTeam/FiltersRegistry](https://github.com/AdguardTeam/FiltersRegistry)**（`filter_224_Chinese`）、**[Cats-Team/AdRules](https://github.com/Cats-Team/AdRules)**（`adblock_lite.txt`）与 **[xinggsf/Adblock-Plus-Rule](https://github.com/xinggsf/Adblock-Plus-Rule)**（`rule.txt` / `mv.txt`） — 提供中文网页与视频去广告域名，经去重后合并编译至 Release `mrs-latest/adblock_merged.mrs`
+- **[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)** — 提供官方直连 `.mrs` 规则集、`httpdns.list`、`category-ai-!cn.list` 与 `7` 份流媒体列表（合并编译至 Release `mrs-latest`）
+- **[Sukka Ruleset (`ruleset.skk.moe`)](https://ruleset.skk.moe/)** / **[SukkaW/Surge](https://github.com/SukkaW/Surge)** — 提供 `PCDN`（`reject-no-drop`）、`遥测丢弃`（`reject-drop`）、`Sukka直连规则`、`AI语音IP段` 与 `ai.txt`（自动去重同步至 Release `mrs-latest`）
 - **[VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries)** — 提供 `HTTPDNS拦截`（`HTTPDNS.Block.yaml`），阻断常见 App 绕过 DNS 直连解析的行为
 - **[TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)** — 提供高精准度「秋风去广告」`.mrs` 规则，专注拦截国内常用 App 开屏广告与内置追踪 SDK
 
