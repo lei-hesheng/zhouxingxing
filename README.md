@@ -65,8 +65,8 @@ zhouxingxing/
 ├── zhouxingxing.yaml                  # Stash 主配置母本（含 #SUBSCRIBED 首行与逐段独立前置注释）
 ├── mrs/                               # 9 个去重编译的二进制 .mrs 规则集（去广告合集/HTTPDNS_IP/遥测/Sukka直连/AI语音IP/AI服务域名/国内直连加速/国外媒体优先/境外热门应用，100% .mrs）
 ├── icons/                             # 24 个统一 256×256 纯矢量 iOS 连续圆角策略组图标（UI 解码内存仅 6 MB，按 commit SHA 固化防旧缓存）
-├── scripts/build_mrs_rulesets.py      # 上游非 .mrs 规则集去重编译与残留规则检测脚本
-├── .github/workflows/update-mrs.yml   # GitHub Actions 每日凌晨 01:23 自动同步并重编 mrs/*.mrs（免人工维护）
+├── scripts/build_mrs_rulesets.py      # 上游规则集去重编译脚本（产物每日发布至 GitHub Release mrs-latest）
+├── .github/workflows/update-mrs.yml   # GitHub Actions 每日凌晨 01:23 自动编译并发布至 Release mrs-latest（零 Git 历史膨胀）
 ├── README.md                          # 项目说明文档、使用指南、策略组与规则集清单
 ├── CHANGELOG.md                       # 配置与架构演进变更记录
 ├── LICENSE                            # GNU GPL v3.0 开源许可证

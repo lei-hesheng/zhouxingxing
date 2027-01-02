@@ -193,21 +193,21 @@ rule-providers:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/adblock_merged.mrs
+    url: https://github.com/lei-hesheng/zhouxingxing/releases/download/mrs-latest/adblock_merged.mrs
     path: ./ruleset/zhouxingxing_adblock_merged.mrs
     interval: 86400
   HTTPDNS拦截IP:
     type: http
     behavior: ipcidr
     format: mrs
-    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/httpdns_block_ip.mrs
+    url: https://github.com/lei-hesheng/zhouxingxing/releases/download/mrs-latest/httpdns_block_ip.mrs
     path: ./ruleset/zhouxingxing_httpdns_block_ip.mrs
     interval: 1022400
   遥测丢弃:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/telemetry_block.mrs
+    url: https://github.com/lei-hesheng/zhouxingxing/releases/download/mrs-latest/telemetry_block.mrs
     path: ./ruleset/zhouxingxing_telemetry_block.mrs
     interval: 842400
 
@@ -216,35 +216,35 @@ rule-providers:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/sukka_direct.mrs
+    url: https://github.com/lei-hesheng/zhouxingxing/releases/download/mrs-latest/sukka_direct.mrs
     path: ./ruleset/zhouxingxing_sukka_direct.mrs
     interval: 554400
   AI语音IP段:
     type: http
     behavior: ipcidr
     format: mrs
-    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/ai_voice_ip.mrs
+    url: https://github.com/lei-hesheng/zhouxingxing/releases/download/mrs-latest/ai_voice_ip.mrs
     path: ./ruleset/zhouxingxing_ai_voice_ip.mrs
     interval: 590400
   AI服务域名:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/ai_domains.mrs
+    url: https://github.com/lei-hesheng/zhouxingxing/releases/download/mrs-latest/ai_domains.mrs
     path: ./ruleset/zhouxingxing_ai_domains.mrs
     interval: 57600
   国外媒体优先:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/streaming_media.mrs
+    url: https://github.com/lei-hesheng/zhouxingxing/releases/download/mrs-latest/streaming_media.mrs
     path: ./ruleset/zhouxingxing_streaming_media.mrs
     interval: 266400
   境外热门应用:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/overseas_apps.mrs
+    url: https://github.com/lei-hesheng/zhouxingxing/releases/download/mrs-latest/overseas_apps.mrs
     path: ./ruleset/zhouxingxing_overseas_apps.mrs
     interval: 194400
 
@@ -253,7 +253,7 @@ rule-providers:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/lei-hesheng/zhouxingxing/main/mrs/cn_direct_cdn.mrs
+    url: https://github.com/lei-hesheng/zhouxingxing/releases/download/mrs-latest/cn_direct_cdn.mrs
     path: ./ruleset/zhouxingxing_cn_direct_cdn.mrs
     interval: 518400
   局域网与私有域:

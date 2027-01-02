@@ -2,6 +2,12 @@
 
 本项目重要架构与配置演进记录（依据 GitHub 提交历史整理）。
 
+## [迁移 `.mrs` 编译产物至 GitHub Release（零 Git 历史膨胀）] - 2027-01-02
+
+### Changed & Removed
+- **每日 `.mrs` 编译产物改由 GitHub Release (`mrs-latest`) 托管**：`update-mrs.yml` 每日凌晨 `01:23` 编译完 `9` 枚 `.mrs` 后直接覆盖上传至固定 Release 标签 `mrs-latest`，不再向 `main` 分支提交二进制文件，彻底消除 Git 历史体积膨胀。
+- **主配置切换为 Release 固定下载链接**：`zhouxingxing.yaml` 中 `9` 项自编 `.mrs` 规则集统一指向 `https://github.com/lei-hesheng/zhouxingxing/releases/download/mrs-latest/*.mrs`，并从 `main` 分支移除冗余二进制 `mrs/*.mrs`。
+
 ## [整合 Cats-Team/AdRules Lite 与 xinggsf 去广告规则] - 2027-01-02
 
 ### Added & Changed

@@ -26,18 +26,19 @@ jobs:
         run: python -c "from compression import zstd" 2>/dev/null || pip install zstandard
 
       - name: Rebuild binary MRS rulesets
-        run: python scripts/build_mrs_rulesets.py --summary-file /tmp/mrs_summary.md --residual-flag /tmp/mrs_residuals.txt
+        run: python scripts/build_mrs_rulesets.py --out-dir /tmp/mrs_dist --summary-file /tmp/mrs_summary.md --residual-flag /tmp/mrs_residuals.txt
 
-      - name: Commit and push updated MRS files
+      - name: Upload MRS assets to mrs-latest Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -n "$(git status --porcelain mrs/)" ]; then
-            git add mrs/*.mrs
-            git commit -m "chore(mrs): sync and recompile binary .mrs rulesets"
-            git push
+          if gh release view mrs-latest --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload mrs-latest /tmp/mrs_dist/*.mrs --repo "${{ github.repository }}" --clobber
           else
-            echo "No MRS changes detected."
+            gh release create mrs-latest /tmp/mrs_dist/*.mrs \
+              --repo "${{ github.repository }}" \
+              --title "Latest Compiled MRS Rulesets" \
+              --notes "Automated daily build of binary .mrs rulesets (01:23 CST). Hosted via GitHub Releases to keep Git history bloat-free."
           fi
 
       - name: Publish summary and check new non-MRS rules
