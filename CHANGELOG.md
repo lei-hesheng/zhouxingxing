@@ -2,6 +2,11 @@
 
 本项目重要架构与配置演进记录（依据 GitHub 提交历史整理）。
 
+## [整合 Cats-Team/AdRules Lite 与 xinggsf 去广告规则] - 2027-01-02
+
+### Added & Changed
+- **整合 `Cats-Team/AdRules`（`adblock_lite.txt`）与 `xinggsf/Adblock-Plus-Rule`（`rule.txt` / `mv.txt`）**：提取严格全域名规则并与现有 `秋风去广告`、`MetaCubeX`、`AdGuard 中文`、`HTTPDNS/PCDN` 跨源去重（自动剔除路径/元素隐藏规则、白名单与国内直连域），统一编译入 `mrs/adblock_merged.mrs`（约 `126 KB`），每日凌晨 `01:23` 自动同步更新。
+
 ## [开源协议变更为 GNU GPL-3.0] - 2027-01-01
 
 ### Changed

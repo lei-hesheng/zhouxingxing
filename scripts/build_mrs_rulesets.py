@@ -38,6 +38,9 @@ URLS = {
     "mc_ads": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list",
     "awavenue": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.yaml",
     "adguard_cn": "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_224_Chinese/filter.txt",
+    "adrules_lite": "https://raw.githubusercontent.com/Cats-Team/AdRules/main/adblock_lite.txt",
+    "xinggsf_rule": "https://raw.githubusercontent.com/xinggsf/Adblock-Plus-Rule/master/rule.txt",
+    "xinggsf_mv": "https://raw.githubusercontent.com/xinggsf/Adblock-Plus-Rule/master/mv.txt",
     "mc_private": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.list",
     "mc_ntp": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ntp.list",
     "mc_apple_cn": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-cn.list",
@@ -466,25 +469,28 @@ def build_all(
         "+.ts.net",
     })
 
-    # Merged Ads + HTTPDNS + PCDN (AWAvenue + MetaCubeX ads + AdGuard CN + HTTPDNS + Sukka PCDN)
+    # Merged Ads + HTTPDNS + PCDN (AWAvenue + MetaCubeX + AdGuard CN + Cats-Team/AdRules Lite + xinggsf + HTTPDNS/PCDN)
     adg_allow: set[str] = set()
     adg_block: set[str] = set()
     dom_re = re.compile(r"^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$")
-    for l in raw["adguard_cn"].splitlines():
-        s = l.strip()
-        if not s or s.startswith(("!", "#")):
-            continue
-        if s.startswith("@@||"):
-            d = s[4:].split("^", 1)[0].split("$", 1)[0].lower()
-            if dom_re.match(d):
-                adg_allow.add(d)
-        elif s.startswith("||") and "^" in s:
-            d, mod = s[2:].split("^", 1)
-            d = d.lower()
-            if mod and not mod.startswith(("$important", "$all", "$popup", "$document")):
+    for txt in (raw["adguard_cn"], raw["adrules_lite"], raw["xinggsf_rule"], raw["xinggsf_mv"]):
+        for l in txt.splitlines():
+            s = l.strip()
+            if not s or s.startswith(("!", "#", "[")):
                 continue
-            if dom_re.match(d):
-                adg_block.add(d)
+            if s.startswith("@@||"):
+                d = s[4:].split("^", 1)[0].split("$", 1)[0].lower()
+                if dom_re.match(d):
+                    adg_allow.add(d)
+            elif s.startswith("||") and "^" in s:
+                d, mod = s[2:].split("^", 1)
+                d = d.lower()
+                if mod and not mod.startswith(("$important", "$all", "$popup", "$document")):
+                    continue
+                if dom_re.match(d):
+                    adg_block.add(d)
+            elif dom_re.match(s.lower()):
+                adg_block.add(s.lower())
     adg_block -= adg_allow
     hp_tel_ex, hp_tel_sf = _parse_domain_set(httpdns_doms | pcdn_doms | set(tel_dom_list))
     merged_ads_doms: set[str] = set(ads_lines) | httpdns_doms | pcdn_doms
