@@ -2,6 +2,12 @@
 
 本项目重要架构与配置演进记录（依据 GitHub 提交历史整理）。
 
+## [开启 IPv6 双栈接管同步加密防泄露] - 2027-01-02
+
+### Changed
+- **开启 `ipv6: true` 与 `dns.ipv6: true` 双栈同步加密**：由 Stash 接管系统 IPv6 路由与 AAAA 解析，防止移动/Wi-Fi 原生 IPv6（如 `2409:...`）绕过虚拟网卡直连导致 DNS 泄露。
+- **补充 `surfsharkdns.com` 检测域分流**：在 `nameserver-policy` 与 Stage 7 补充 `surfsharkdns.com` 走海外 DoH 与 `🚀 默认代理`。
+
 ## [迁移 `.mrs` 编译产物至 GitHub Release（零 Git 历史膨胀）] - 2027-01-02
 
 ### Changed & Removed

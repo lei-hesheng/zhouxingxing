@@ -9,8 +9,8 @@ mode: rule
 # 降日志省电
 log-level: warning
 allow-lan: false
-# 禁 IPv6 防双栈异常与泄露
-ipv6: false
+# 开启双栈接管与同步加密，防止系统 IPv6 旁路泄露
+ipv6: true
 tcp-concurrent: true
 
 # 2. 域名引导与重定向
@@ -35,7 +35,7 @@ dns:
   enable: true
   # 降低首包延迟
   enhanced-mode: fake-ip
-  ipv6: false
+  ipv6: true
   # 按分流规则决定解析出口，防 DNS 泄露
   follow-rule: true
   fake-ip-range: 198.18.0.1/16
@@ -156,6 +156,7 @@ dns:
 
     # 海外测速与 IP 检测
     '+.skk.moe': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
+    '+.surfsharkdns.com': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
     'rule-set:IP归属地检测': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
     'rule-set:网速测试服务': ['https://8.8.8.8/dns-query', 'https://1.1.1.1/dns-query']
 
@@ -861,6 +862,7 @@ rules:
 - RULE-SET,国际游戏平台,🎮 游戏平台
 - RULE-SET,微软服务域名,🎯 全球直连
 - DOMAIN-SUFFIX,ipleak.org,🚀 默认代理
+- DOMAIN-SUFFIX,surfsharkdns.com,🚀 默认代理
 - DOMAIN-SUFFIX,skk.moe,🚀 默认代理
 - DOMAIN-SUFFIX,ping.pe,🚀 默认代理
 - RULE-SET,IP归属地检测,🚀 默认代理
